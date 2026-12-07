@@ -1,128 +1,758 @@
 {
-  "version": 2,
+  "version": 1,
+  "app": "MealPlan iOS",
   "updatedAt": "2026-12-07",
   "recipes": {
+    "Spaghetti & Meat Sauce": {
+      "name": "Spaghetti & Meat Sauce",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Cardenas Markets"] },
+        { "name": "Spaghetti", "qty": 1, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Black olives", "qty": 0.25, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Sliced mushrooms", "qty": 1, "unit": "cup", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Cardenas Markets"] },
+        { "name": "Marinara sauce", "qty": 1, "unit": "jar", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Grated parmesan", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Beef Tacos & Spanish Rice": {
+      "name": "Beef Tacos & Spanish Rice",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Target"] },
+        { "name": "Corn/flour tortillas", "qty": 12, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Long-grain white rice", "qty": 1, "unit": "cup", "aisle": "Pantry & Grains", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] },
+        { "name": "Tomato sauce", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] },
+        { "name": "Chicken broth", "qty": 1, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Shredded cheddar", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Cilantro", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Whole Foods Market"] },
+        { "name": "Yellow onion", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's", "Lucky"] },
+        { "name": "Roma tomatoes", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Whole Foods Market"] }
+      ]
+    },
+    "Chicken Fajitas": {
+      "name": "Chicken Fajitas",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Chicken breast", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Target"] },
+        { "name": "Bell peppers", "qty": 3, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Large yellow onion", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's", "Lucky"] },
+        { "name": "Flour tortillas", "qty": 8, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Fajita seasoning", "qty": 1, "unit": "packet", "aisle": "Spices & Condiments", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Olive oil", "qty": 2, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Sour cream", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] }
+      ]
+    },
+    "Sheet-Pan Salmon & Asparagus": {
+      "name": "Sheet-Pan Salmon & Asparagus",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Salmon fillets", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Whole Foods Market", "Safeway", "Trader Joe's", "Lucky"] },
+        { "name": "Asparagus", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Baby potatoes", "qty": 1, "unit": "lb", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Olive oil", "qty": 2, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Lemon", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Lucky"] },
+        { "name": "Garlic", "qty": 3, "unit": "cloves", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] }
+      ]
+    },
+    "Classic Beef Burgers & Fries": {
+      "name": "Classic Beef Burgers & Fries",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef patties", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Target"] },
+        { "name": "Burger buns", "qty": 6, "unit": "whole", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Sliced cheddar cheese", "qty": 6, "unit": "slices", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Trader Joe's"] },
+        { "name": "Romaine lettuce", "qty": 1, "unit": "head", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Roma tomatoes", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's", "Target"] },
+        { "name": "Frozen french fries", "qty": 1, "unit": "bag", "aisle": "Frozen", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Chicken Stir-Fry with Rice": {
+      "name": "Chicken Stir-Fry with Rice",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Chicken breast", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Target"] },
+        { "name": "Stir-fry vegetable mix", "qty": 1, "unit": "bag", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Target", "Whole Foods Market"] },
+        { "name": "Jasmine rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Soy sauce", "qty": 0.33, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Garlic", "qty": 2, "unit": "cloves", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Sesame oil", "qty": 1, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Baked Chicken Thighs, Mac & Cheese & Broccoli": {
+      "name": "Baked Chicken Thighs, Mac & Cheese & Broccoli",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Bone-in chicken thighs", "qty": 2, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Whole Foods Market"] },
+        { "name": "Mac & cheese", "qty": 2, "unit": "boxes", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Broccoli crowns", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Butter", "qty": 2, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Milk", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] }
+      ]
+    },
+    "Classic Meatloaf & Mashed Potatoes": {
+      "name": "Classic Meatloaf & Mashed Potatoes",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef", "qty": 2, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Cardenas Markets", "Target"] },
+        { "name": "Breadcrumbs", "qty": 1, "unit": "cup", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Large eggs", "qty": 2, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Ketchup", "qty": 0.5, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Russet potatoes", "qty": 2.5, "unit": "lb", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Target"] },
+        { "name": "Butter", "qty": 4, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Milk", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] }
+      ]
+    },
+    "Carne Asada Burritos": {
+      "name": "Carne Asada Burritos",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Flank/skirt steak", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Cardenas Markets", "Safeway", "Whole Foods Market", "Lucky"] },
+        { "name": "Large flour tortillas", "qty": 6, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Pinto beans", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Long-grain white rice", "qty": 1, "unit": "cup", "aisle": "Pantry & Grains", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] },
+        { "name": "Pico de gallo", "qty": 1, "unit": "cup", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] },
+        { "name": "Shredded jack cheese", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] },
+        { "name": "Avocado", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] }
+      ]
+    },
+    "Teriyaki Beef & Broccoli Bowl": {
+      "name": "Teriyaki Beef & Broccoli Bowl",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Flank steak", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Whole Foods Market", "Lucky", "Cardenas Markets"] },
+        { "name": "Broccoli crowns", "qty": 3, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Long-grain white rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Teriyaki sauce", "qty": 0.5, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Trader Joe's", "Safeway", "Target", "Whole Foods Market"] },
+        { "name": "Sesame seeds", "qty": 1, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market"] }
+      ]
+    },
+    "Creamy Chicken Alfredo Pasta": {
+      "name": "Creamy Chicken Alfredo Pasta",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Chicken breast", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Target"] },
+        { "name": "Fettuccine pasta", "qty": 1, "unit": "lb", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Alfredo sauce", "qty": 1, "unit": "jar", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Grated parmesan", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Fresh parsley", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Safeway", "Whole Foods Market", "Cardenas Markets", "Lucky"] }
+      ]
+    },
+    "Pulled Pork Sandwiches & Coleslaw": {
+      "name": "Pulled Pork Sandwiches & Coleslaw",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Pork shoulder/tenderloin", "qty": 2.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "BBQ sauce", "qty": 1, "unit": "bottle", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Brioche buns", "qty": 6, "unit": "whole", "aisle": "Bakery", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Coleslaw mix", "qty": 1, "unit": "bag", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Mayonnaise", "qty": 0.5, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Chili Con Carne with Cornbread": {
+      "name": "Chili Con Carne with Cornbread",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Cardenas Markets", "Target"] },
+        { "name": "Kidney beans", "qty": 2, "unit": "cans", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Diced tomatoes", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Yellow onion", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Lucky"] },
+        { "name": "Chili seasoning", "qty": 1, "unit": "packet", "aisle": "Spices & Condiments", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Cornbread mix", "qty": 1, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Large eggs", "qty": 1, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Milk", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] }
+      ]
+    },
+    "Turkey Avocado Club Wraps": {
+      "name": "Turkey Avocado Club Wraps",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Deli sliced turkey", "qty": 0.75, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Large spinach/flour wraps", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Avocado", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] },
+        { "name": "Bacon", "qty": 6, "unit": "slices", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Romaine lettuce", "qty": 1, "unit": "head", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Roma tomatoes", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's", "Target"] }
+      ]
+    },
+    "Chicken Caesar Salad": {
+      "name": "Chicken Caesar Salad",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Grilled chicken strips", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Trader Joe's", "Safeway", "Target", "Whole Foods Market"] },
+        { "name": "Romaine lettuce", "qty": 2, "unit": "heads", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Caesar dressing", "qty": 0.5, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Croutons", "qty": 1, "unit": "cup", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Shaved parmesan", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Tuna Melt Sandwiches & Chips": {
+      "name": "Tuna Melt Sandwiches & Chips",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Albacore tuna", "qty": 3, "unit": "cans", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Sourdough bread", "qty": 8, "unit": "slices", "aisle": "Bakery", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Lucky"] },
+        { "name": "Sliced cheddar cheese", "qty": 4, "unit": "slices", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Trader Joe's"] },
+        { "name": "Mayonnaise", "qty": 0.33, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Kettle potato chips", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Loaded Chicken Quesadillas": {
+      "name": "Loaded Chicken Quesadillas",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Shredded rotisserie chicken", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Whole Foods Market", "Target"] },
+        { "name": "Large flour tortillas", "qty": 6, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Shredded Mexican blend cheese", "qty": 2, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Cardenas Markets", "Lucky"] },
+        { "name": "Salsa", "qty": 1, "unit": "jar", "aisle": "Canned & Jarred", "stores": ["Trader Joe's", "Safeway", "Cardenas Markets", "Target"] },
+        { "name": "Sour cream", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] }
+      ]
+    },
+    "Hearty Chicken Noodle Soup & Crackers": {
+      "name": "Hearty Chicken Noodle Soup & Crackers",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Chicken breast", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Target"] },
+        { "name": "Chicken broth", "qty": 6, "unit": "cups", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Carrots", "qty": 3, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Celery", "qty": 3, "unit": "stalks", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Egg noodles", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Safeway", "Target", "Lucky", "Whole Foods Market"] },
+        { "name": "Saltine crackers", "qty": 1, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Safeway", "Target", "Lucky"] }
+      ]
+    },
+    "Scrambled Eggs, Bacon & Toast": {
+      "name": "Scrambled Eggs, Bacon & Toast",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Large eggs", "qty": 8, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Bacon", "qty": 1, "unit": "pack", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Whole wheat bread", "qty": 8, "unit": "slices", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Butter", "qty": 2, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Fresh mixed berries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Pancakes & Breakfast Sausage": {
+      "name": "Pancakes & Breakfast Sausage",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Pancake mix", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Milk", "qty": 1.5, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Large eggs", "qty": 1, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Breakfast sausage links", "qty": 1, "unit": "pack", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Maple syrup", "qty": 0.5, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Greek Yogurt Berry Parfait & Granola": {
+      "name": "Greek Yogurt Berry Parfait & Granola",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Greek yogurt", "qty": 32, "unit": "oz", "aisle": "Dairy & Eggs", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Granola", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Strawberries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Cardenas Markets"] },
+        { "name": "Blueberries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Honey", "qty": 2, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Breakfast Burritos": {
+      "name": "Breakfast Burritos",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Large eggs", "qty": 8, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Breakfast chorizo/sausage", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Lucky"] },
+        { "name": "Large flour tortillas", "qty": 6, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Shredded cheddar", "qty": 1.5, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Refried pinto beans", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Cardenas Markets", "Safeway", "Target", "Lucky"] },
+        { "name": "Salsa", "qty": 1, "unit": "jar", "aisle": "Canned & Jarred", "stores": ["Trader Joe's", "Safeway", "Cardenas Markets", "Target"] }
+      ]
+    },
+    "Chips, Guacamole & Pico de Gallo": {
+      "name": "Chips, Guacamole & Pico de Gallo",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Tortilla chips", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Cardenas Markets", "Safeway", "Target"] },
+        { "name": "Avocado", "qty": 3, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] },
+        { "name": "Roma tomatoes", "qty": 3, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Jalapeno", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Whole Foods Market"] },
+        { "name": "Lime", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Lucky"] },
+        { "name": "Cilantro", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Whole Foods Market"] }
+      ]
+    },
+    "Apple Slices with Peanut Butter & Trail Mix": {
+      "name": "Apple Slices with Peanut Butter & Trail Mix",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Honeycrisp apples", "qty": 4, "unit": "whole", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Peanut butter", "qty": 0.5, "unit": "cup", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Trail mix", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Target", "Safeway", "Whole Foods Market"] }
+      ]
+    },
+    "Baked Ziti with Italian Sausage": {
+      "name": "Baked Ziti with Italian Sausage",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ziti pasta", "qty": 1, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Italian sausage", "qty": 1.25, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Marinara sauce", "qty": 1.5, "unit": "jars", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Shredded mozzarella", "qty": 2, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Ricotta cheese", "qty": 15, "unit": "oz", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market"] }
+      ]
+    },
+    "Chicken Enchiladas Verdes": {
+      "name": "Chicken Enchiladas Verdes",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Shredded rotisserie chicken", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Whole Foods Market"] },
+        { "name": "Corn tortillas", "qty": 10, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Green enchilada sauce", "qty": 2, "unit": "cans", "aisle": "Canned & Jarred", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Shredded jack cheese", "qty": 2, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Cardenas Markets", "Safeway", "Target", "Lucky"] },
+        { "name": "Cilantro", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Whole Foods Market"] }
+      ]
+    },
     "Garlic Butter Shrimp & Rice": {
       "name": "Garlic Butter Shrimp & Rice",
       "mealCategory": "Dinner",
-      "prepTime": "25 mins",
       "baseServings": 4,
-      "allergens": ["Shellfish", "Dairy"],
-      "instructions": [
-        "Rinse jasmine rice and simmer with water or broth until tender and fluffy.",
-        "Melt butter in a skillet over medium-high heat, add minced garlic, and sauté for 30 seconds until fragrant.",
-        "Add peeled shrimp, season with salt and pepper, and cook 3 to 4 minutes until pink and opaque.",
-        "Finish with a squeeze of fresh lemon and serve over warm jasmine rice."
-      ],
       "ingredients": [
-        {
-          "name": "Peeled shrimp",
-          "qty": 1.5,
-          "unit": "lb",
-          "aisle": "Meat & Seafood",
-          "stores": ["Safeway", "Target", "Whole Foods Market", "Lucky"],
-          "pack": { "label": "1 lb bag", "qty": 1, "unit": "lb", "price": 9.19 }
-        },
-        {
-          "name": "Jasmine rice",
-          "qty": 2,
-          "unit": "cups",
-          "aisle": "Pantry & Grains",
-          "stores": ["Safeway", "Target", "Trader Joe's", "Lucky"],
-          "pack": { "label": "2 lb (32 oz) bag", "qty": 16, "unit": "cups", "price": 4.89 }
-        },
-        {
-          "name": "Butter",
-          "qty": 3,
-          "unit": "tbsp",
-          "aisle": "Dairy & Eggs",
-          "stores": ["Safeway", "Target", "Whole Foods Market", "Lucky"],
-          "pack": { "label": "1 lb (4 sticks)", "qty": 32, "unit": "tbsp", "price": 4.99 }
-        },
-        {
-          "name": "Garlic",
-          "qty": 4,
-          "unit": "cloves",
-          "aisle": "Produce",
-          "stores": ["Safeway", "Target", "Whole Foods Market", "Cardenas Markets"],
-          "pack": { "label": "3-bulb pack", "qty": 30, "unit": "cloves", "price": 2.69 }
-        },
-        {
-          "name": "Lemon",
-          "qty": 1,
-          "unit": "whole",
-          "aisle": "Produce",
-          "stores": ["Safeway", "Trader Joe's", "Lucky", "Cardenas Markets"],
-          "pack": { "label": "1 each", "qty": 1, "unit": "whole", "price": 0.69 }
-        }
+        { "name": "Peeled shrimp", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Whole Foods Market", "Trader Joe's", "Lucky"] },
+        { "name": "Jasmine rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Butter", "qty": 3, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Garlic", "qty": 4, "unit": "cloves", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Lemon", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Lucky"] },
+        { "name": "Fresh parsley", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Safeway", "Whole Foods Market", "Cardenas Markets"] }
       ]
     },
-    "Greek Yogurt Berry Bowl": {
-      "name": "Greek Yogurt Berry Bowl",
-      "mealCategory": "Breakfast",
-      "prepTime": "10 mins",
-      "baseServings": 2,
-      "allergens": ["Dairy"],
-      "instructions": [
-        "Spoon plain Greek yogurt into two bowls.",
-        "Top with fresh berries and drizzle with honey if desired.",
-        "Serve immediately chilled."
-      ],
+    "BBQ Chicken, Corn on the Cob & Biscuits": {
+      "name": "BBQ Chicken, Corn on the Cob & Biscuits",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
       "ingredients": [
-        {
-          "name": "Plain Greek yogurt",
-          "qty": 2,
-          "unit": "cups",
-          "aisle": "Dairy & Eggs",
-          "stores": ["Safeway", "Target", "Whole Foods Market", "Trader Joe's"],
-          "pack": { "label": "32 oz tub", "qty": 4, "unit": "cups", "price": 7.99 }
-        },
-        {
-          "name": "Fresh strawberries",
-          "qty": 1,
-          "unit": "lb",
-          "aisle": "Produce",
-          "stores": ["Safeway", "Target", "Whole Foods Market", "Lucky"],
-          "pack": { "label": "1 lb clamshell", "qty": 1, "unit": "lb", "price": 3.99 }
-        }
+        { "name": "Chicken breast", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Target", "Cardenas Markets"] },
+        { "name": "BBQ sauce", "qty": 0.75, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Corn on the cob", "qty": 4, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Refrigerated biscuits", "qty": 1, "unit": "can", "aisle": "Bakery", "stores": ["Safeway", "Target", "Lucky"] },
+        { "name": "Butter", "qty": 2, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
       ]
     },
-    "Turkey & Avocado Wrap": {
-      "name": "Turkey & Avocado Wrap",
+    "Beef & Bean Nachos Grande": {
+      "name": "Beef & Bean Nachos Grande",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Tortilla chips", "qty": 1.5, "unit": "bags", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Cardenas Markets", "Safeway", "Target"] },
+        { "name": "Ground beef", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Target"] },
+        { "name": "Refried pinto beans", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Cardenas Markets", "Safeway", "Target", "Lucky"] },
+        { "name": "Shredded cheddar", "qty": 2, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Jalapeno", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's"] },
+        { "name": "Sour cream", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] }
+      ]
+    },
+    "Lemon Herb Chicken & Roasted Potatoes": {
+      "name": "Lemon Herb Chicken & Roasted Potatoes",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Bone-in chicken thighs", "qty": 2, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Whole Foods Market"] },
+        { "name": "Baby potatoes", "qty": 1.5, "unit": "lb", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Lemon", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets"] },
+        { "name": "Olive oil", "qty": 3, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Garlic", "qty": 3, "unit": "cloves", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets"] }
+      ]
+    },
+    "Pork Fried Rice": {
+      "name": "Pork Fried Rice",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Long-grain white rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Pork tenderloin", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Large eggs", "qty": 2, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Frozen peas & carrots", "qty": 1, "unit": "bag", "aisle": "Frozen", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Soy sauce", "qty": 0.25, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Sesame oil", "qty": 1, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market"] }
+      ]
+    },
+    "Sloppy Joes & Sweet Potato Fries": {
+      "name": "Sloppy Joes & Sweet Potato Fries",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Target", "Cardenas Markets"] },
+        { "name": "Tomato sauce", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Safeway", "Target", "Lucky"] },
+        { "name": "Ketchup", "qty": 0.25, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Burger buns", "qty": 6, "unit": "whole", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Frozen french fries", "qty": 1, "unit": "bag", "aisle": "Frozen", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Creamy Tuscan Chicken & Pasta": {
+      "name": "Creamy Tuscan Chicken & Pasta",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Chicken breast", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Target"] },
+        { "name": "Fettuccine pasta", "qty": 1, "unit": "lb", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Sliced mushrooms", "qty": 1.5, "unit": "cups", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market"] },
+        { "name": "Alfredo sauce", "qty": 1, "unit": "jar", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Grated parmesan", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Steak Fajita Bowls": {
+      "name": "Steak Fajita Bowls",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Flank/skirt steak", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Cardenas Markets", "Safeway", "Whole Foods Market", "Lucky"] },
+        { "name": "Jasmine rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Bell peppers", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Black olives", "qty": 0.25, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Lucky"] },
+        { "name": "Avocado", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] },
+        { "name": "Cilantro", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's"] }
+      ]
+    },
+    "Baked Cod, Rice Pilaf & Green Beans": {
+      "name": "Baked Cod, Rice Pilaf & Green Beans",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Cod fillets", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Whole Foods Market", "Safeway", "Trader Joe's", "Lucky"] },
+        { "name": "Long-grain white rice", "qty": 1.5, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Chicken broth", "qty": 2, "unit": "cups", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Asparagus", "qty": 1, "unit": "bunch", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Butter", "qty": 2, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Cheesy Beef & Potato Skillet": {
+      "name": "Cheesy Beef & Potato Skillet",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Cardenas Markets", "Target"] },
+        { "name": "Russet potatoes", "qty": 2, "unit": "lb", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Target"] },
+        { "name": "Yellow onion", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's", "Lucky"] },
+        { "name": "Shredded cheddar", "qty": 1.5, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Diced tomatoes", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Honey Garlic Chicken & Jasmine Rice": {
+      "name": "Honey Garlic Chicken & Jasmine Rice",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Chicken breast", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Target"] },
+        { "name": "Jasmine rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Honey", "qty": 0.25, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Soy sauce", "qty": 0.25, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Garlic", "qty": 4, "unit": "cloves", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Broccoli crowns", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] }
+      ]
+    },
+    "Breakfast-for-Dinner Omelet & Toast Skillet": {
+      "name": "Breakfast-for-Dinner Omelet & Toast Skillet",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Large eggs", "qty": 8, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Bacon", "qty": 6, "unit": "slices", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Shredded cheddar", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Bell peppers", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets"] },
+        { "name": "Sourdough bread", "qty": 6, "unit": "slices", "aisle": "Bakery", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Lucky"] }
+      ]
+    },
+    "Pesto Chicken & Penne Pasta": {
+      "name": "Pesto Chicken & Penne Pasta",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Chicken breast", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Lucky", "Target"] },
+        { "name": "Ziti pasta", "qty": 1, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Roma tomatoes", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's", "Target"] },
+        { "name": "Grated parmesan", "qty": 0.5, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Olive oil", "qty": 2, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "BLT Sandwiches & Chips": {
+      "name": "BLT Sandwiches & Chips",
       "mealCategory": "Lunch",
-      "prepTime": "12 mins",
-      "baseServings": 2,
-      "allergens": ["Wheat", "Dairy"],
-      "instructions": [
-        "Warm flour tortillas briefly in a dry skillet so they stay pliable.",
-        "Layer sliced oven-roasted turkey breast, sliced avocado, and baby spinach.",
-        "Roll tightly, slice in half, and serve."
-      ],
+      "baseServings": 4,
       "ingredients": [
-        {
-          "name": "Deli turkey breast",
-          "qty": 0.5,
-          "unit": "lb",
-          "aisle": "Deli",
-          "stores": ["Safeway", "Target", "Lucky"],
-          "pack": { "label": "1 lb pack", "qty": 1, "unit": "lb", "price": 6.68 }
-        },
-        {
-          "name": "Hass avocado",
-          "qty": 2,
-          "unit": "whole",
-          "aisle": "Produce",
-          "stores": ["Safeway", "Target", "Whole Foods Market", "Cardenas Markets"],
-          "pack": { "label": "1 each", "qty": 1, "unit": "whole", "price": 2.00 }
-        },
-        {
-          "name": "Flour tortillas",
-          "qty": 2,
-          "unit": "tortillas",
-          "aisle": "Bakery & Bread",
-          "stores": ["Safeway", "Target", "Cardenas Markets", "Lucky"],
-          "pack": { "label": "8-count pack", "qty": 8, "unit": "tortillas", "price": 3.49 }
-        }
+        { "name": "Bacon", "qty": 1, "unit": "pack", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Romaine lettuce", "qty": 1, "unit": "head", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Roma tomatoes", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's", "Target"] },
+        { "name": "Sourdough bread", "qty": 8, "unit": "slices", "aisle": "Bakery", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Lucky"] },
+        { "name": "Mayonnaise", "qty": 0.25, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Kettle potato chips", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Grilled Cheese & Tomato Soup": {
+      "name": "Grilled Cheese & Tomato Soup",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Sliced cheddar cheese", "qty": 8, "unit": "slices", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Trader Joe's"] },
+        { "name": "Whole wheat bread", "qty": 8, "unit": "slices", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Butter", "qty": 3, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Tomato sauce", "qty": 2, "unit": "cans", "aisle": "Canned & Jarred", "stores": ["Safeway", "Target", "Lucky"] },
+        { "name": "Chicken broth", "qty": 1, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target"] }
+      ]
+    },
+    "Southwest Chicken & Bean Bowls": {
+      "name": "Southwest Chicken & Bean Bowls",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Shredded rotisserie chicken", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Cardenas Markets", "Target"] },
+        { "name": "Long-grain white rice", "qty": 1.5, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] },
+        { "name": "Pinto beans", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Salsa", "qty": 0.75, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Trader Joe's", "Safeway", "Cardenas Markets", "Target"] },
+        { "name": "Avocado", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] }
+      ]
+    },
+    "Ham & Swiss Croissant Sandwiches": {
+      "name": "Ham & Swiss Croissant Sandwiches",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Deli sliced turkey", "qty": 0.75, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Brioche buns", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Sliced cheddar cheese", "qty": 4, "unit": "slices", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Trader Joe's"] },
+        { "name": "Romaine lettuce", "qty": 1, "unit": "head", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] }
+      ]
+    },
+    "Mediterranean Tuna Salad Pitas": {
+      "name": "Mediterranean Tuna Salad Pitas",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Albacore tuna", "qty": 2, "unit": "cans", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Large spinach/flour wraps", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Black olives", "qty": 0.25, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market"] },
+        { "name": "Roma tomatoes", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's"] },
+        { "name": "Olive oil", "qty": 1, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market"] }
+      ]
+    },
+    "Crispy Chicken Salad Wraps": {
+      "name": "Crispy Chicken Salad Wraps",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Grilled chicken strips", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Trader Joe's", "Safeway", "Target", "Whole Foods Market"] },
+        { "name": "Flour tortillas", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Romaine lettuce", "qty": 1, "unit": "head", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Shredded cheddar", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Caesar dressing", "qty": 0.25, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Target"] }
+      ]
+    },
+    "Cheesy Beef & Bean Burritos": {
+      "name": "Cheesy Beef & Bean Burritos",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Ground beef", "qty": 1, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Cardenas Markets", "Lucky", "Target"] },
+        { "name": "Refried pinto beans", "qty": 1, "unit": "can", "aisle": "Canned & Jarred", "stores": ["Cardenas Markets", "Safeway", "Target", "Lucky"] },
+        { "name": "Large flour tortillas", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Shredded jack cheese", "qty": 1.5, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Cardenas Markets", "Target", "Lucky"] },
+        { "name": "Salsa", "qty": 0.5, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Trader Joe's", "Safeway", "Cardenas Markets"] }
+      ]
+    },
+    "Veggie & Turkey Deli Sub": {
+      "name": "Veggie & Turkey Deli Sub",
+      "mealCategory": "Lunch",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Deli sliced turkey", "qty": 0.75, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] },
+        { "name": "Burger buns", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Sliced cheddar cheese", "qty": 4, "unit": "slices", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Trader Joe's"] },
+        { "name": "Romaine lettuce", "qty": 1, "unit": "head", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market"] },
+        { "name": "Roma tomatoes", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's"] }
+      ]
+    },
+    "Avocado Toast with Fried Eggs": {
+      "name": "Avocado Toast with Fried Eggs",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Sourdough bread", "qty": 4, "unit": "slices", "aisle": "Bakery", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Lucky"] },
+        { "name": "Avocado", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] },
+        { "name": "Large eggs", "qty": 4, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Lemon", "qty": 0.5, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets"] }
+      ]
+    },
+    "Cinnamon Oatmeal with Apples & Walnuts": {
+      "name": "Cinnamon Oatmeal with Apples & Walnuts",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Granola", "qty": 3, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Milk", "qty": 2, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Honeycrisp apples", "qty": 2, "unit": "whole", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Maple syrup", "qty": 0.25, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market"] }
+      ]
+    },
+    "Western Cheese Omelets & Hashbrowns": {
+      "name": "Western Cheese Omelets & Hashbrowns",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Large eggs", "qty": 8, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Bell peppers", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets"] },
+        { "name": "Yellow onion", "qty": 0.5, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Cardenas Markets", "Trader Joe's"] },
+        { "name": "Shredded cheddar", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Frozen french fries", "qty": 1, "unit": "bag", "aisle": "Frozen", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "Banana Berry Pancakes & Maple Syrup": {
+      "name": "Banana Berry Pancakes & Maple Syrup",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Pancake mix", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Milk", "qty": 1.5, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Large eggs", "qty": 2, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Strawberries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Cardenas Markets"] },
+        { "name": "Maple syrup", "qty": 0.5, "unit": "cup", "aisle": "Spices & Condiments", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Sausage, Egg & Cheese Bagels": {
+      "name": "Sausage, Egg & Cheese Bagels",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Burger buns", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Breakfast sausage links", "qty": 1, "unit": "pack", "aisle": "Meat & Seafood", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Large eggs", "qty": 4, "unit": "whole", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Sliced cheddar cheese", "qty": 4, "unit": "slices", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Trader Joe's"] }
+      ]
+    },
+    "Yogurt, Honey & Fresh Berry Bowls": {
+      "name": "Yogurt, Honey & Fresh Berry Bowls",
+      "mealCategory": "Breakfast",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Greek yogurt", "qty": 32, "unit": "oz", "aisle": "Dairy & Eggs", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Blueberries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Strawberries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Cardenas Markets"] },
+        { "name": "Honey", "qty": 3, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Hummus, Cucumber & Carrot Sticks": {
+      "name": "Hummus, Cucumber & Carrot Sticks",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Carrots", "qty": 4, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Celery", "qty": 4, "unit": "stalks", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Lucky"] },
+        { "name": "Pico de gallo", "qty": 1, "unit": "cup", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Kettle potato chips", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] }
+      ]
+    },
+    "String Cheese & Mixed Berries": {
+      "name": "String Cheese & Mixed Berries",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Sliced cheddar cheese", "qty": 4, "unit": "slices", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Trader Joe's"] },
+        { "name": "Fresh mixed berries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] },
+        { "name": "Saltine crackers", "qty": 0.5, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Safeway", "Target", "Lucky"] }
+      ]
+    },
+    "Peanut Butter Banana Toast Bites": {
+      "name": "Peanut Butter Banana Toast Bites",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Whole wheat bread", "qty": 4, "unit": "slices", "aisle": "Bakery", "stores": ["Safeway", "Trader Joe's", "Target", "Whole Foods Market"] },
+        { "name": "Peanut butter", "qty": 0.5, "unit": "cup", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Honey", "qty": 2, "unit": "tbsp", "aisle": "Spices & Condiments", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Cheesy Quesadilla Snack Wedges": {
+      "name": "Cheesy Quesadilla Snack Wedges",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Flour tortillas", "qty": 4, "unit": "whole", "aisle": "Bakery", "stores": ["Cardenas Markets", "Safeway", "Trader Joe's", "Target"] },
+        { "name": "Shredded Mexican blend cheese", "qty": 1.5, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Cardenas Markets", "Lucky"] },
+        { "name": "Salsa", "qty": 0.5, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Trader Joe's", "Safeway", "Cardenas Markets"] }
+      ]
+    },
+    "Classic Trail Mix & Apple Wedges": {
+      "name": "Classic Trail Mix & Apple Wedges",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Trail mix", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Target", "Safeway", "Whole Foods Market"] },
+        { "name": "Honeycrisp apples", "qty": 3, "unit": "whole", "aisle": "Produce", "stores": ["Trader Joe's", "Safeway", "Whole Foods Market", "Target"] }
+      ]
+    },
+    "Salsa & Tortilla Chip Dip Bowl": {
+      "name": "Salsa & Tortilla Chip Dip Bowl",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Tortilla chips", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Cardenas Markets", "Safeway", "Target"] },
+        { "name": "Salsa", "qty": 1, "unit": "jar", "aisle": "Canned & Jarred", "stores": ["Trader Joe's", "Safeway", "Cardenas Markets", "Target"] },
+        { "name": "Avocado", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Cardenas Markets", "Trader Joe's", "Safeway", "Whole Foods Market"] }
+      ]
+    },
+    "Crackers & Sharp Cheddar Plate": {
+      "name": "Crackers & Sharp Cheddar Plate",
+      "mealCategory": "Snack",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Saltine crackers", "qty": 1, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Safeway", "Target", "Lucky"] },
+        { "name": "Shredded cheddar", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky", "Cardenas Markets"] },
+        { "name": "Strawberries", "qty": 1, "unit": "pint", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market", "Cardenas Markets"] }
+      ]
+    }
+  },
+  "fallbackRecipes": {
+    "lasagna": {
+      "name": "Classic Meat Lasagna",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Lasagna noodles", "qty": 1, "unit": "box", "aisle": "Pantry & Grains", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Ground beef", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Lucky", "Cardenas Markets"] },
+        { "name": "Ricotta cheese", "qty": 15, "unit": "oz", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market"] },
+        { "name": "Shredded mozzarella", "qty": 2, "unit": "cups", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Marinara sauce", "qty": 1, "unit": "jar", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target"] }
+      ]
+    },
+    "beef stroganoff": {
+      "name": "Beef Stroganoff",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "ingredients": [
+        { "name": "Sirloin steak", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Whole Foods Market", "Lucky"] },
+        { "name": "Egg noodles", "qty": 1, "unit": "bag", "aisle": "Pantry & Grains", "stores": ["Safeway", "Target", "Lucky"] },
+        { "name": "Sliced mushrooms", "qty": 2, "unit": "cups", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Whole Foods Market"] },
+        { "name": "Sour cream", "qty": 1, "unit": "cup", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Target", "Lucky"] },
+        { "name": "Beef broth", "qty": 1, "unit": "cup", "aisle": "Canned & Jarred", "stores": ["Safeway", "Trader Joe's", "Target"] }
       ]
     }
   }
