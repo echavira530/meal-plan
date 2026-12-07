@@ -1,0 +1,3973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MealPlan iOS" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f2f2f7" />
+  <title>MealPlan iOS — Weekly Meal Planner &amp; Smart Grocery List</title>
+
+  <!-- Dynamically injected apple-touch-icon and manifest link via JS -->
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="dynamic-manifest-link" rel="manifest" href="" />
+
+  <style>
+    /* =====================================================================
+       NATIVE iOS DESIGN SYSTEM & SAFE-AREA INSETS (100% SELF-CONTAINED CSS)
+       ===================================================================== */
+    :root {
+      --ios-bg: #f2f2f7;
+      --ios-card: #ffffff;
+      --ios-grouped-secondary: #f9f9fb;
+      --ios-fill: rgba(118, 118, 128, 0.12);
+      --ios-fill-strong: rgba(118, 118, 128, 0.2);
+      --ios-sep: rgba(60, 60, 67, 0.16);
+      --ios-label: #000000;
+      --ios-secondary: #3c3c43;
+      --ios-tertiary: #8e8e93;
+      --ios-green: #34c759;
+      --ios-green-dark: #248a3d;
+      --ios-green-soft: rgba(52, 199, 89, 0.14);
+      --ios-blue: #007aff;
+      --ios-blue-soft: rgba(0, 122, 255, 0.12);
+      --ios-orange: #ff9500;
+      --ios-red: #ff3b30;
+      --ios-red-soft: rgba(255, 59, 48, 0.12);
+      --ios-amber-soft: rgba(255, 149, 0, 0.14);
+      --ios-amber-dark: #9a5200;
+      --ios-radius-card: 16px;
+      --ios-radius-control: 12px;
+      --ios-radius-pill: 999px;
+      --ios-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --ios-shadow-sheet: 0 14px 40px rgba(0, 0, 0, 0.22);
+
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--ios-bg);
+      color: var(--ios-label);
+      line-height: 1.4;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       FROSTED iOS HEADER & BOTTOM TAB BAR
+       ===================================================================== */
+    .ios-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(249, 249, 251, 0.86);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--ios-sep);
+      padding-top: calc(var(--sat) + 8px);
+      padding-bottom: 10px;
+      padding-left: calc(var(--sal) + 16px);
+      padding-right: calc(var(--sar) + 16px);
+    }
+
+    .ios-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #34c759, #248a3d);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(36, 138, 61, 0.25);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ios-label);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      margin: 1px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ios-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: var(--ios-radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn-blue {
+      background: var(--ios-blue);
+      color: #ffffff;
+    }
+
+    .pill-btn-soft {
+      background: var(--ios-fill);
+      color: var(--ios-blue);
+      width: 34px;
+      padding: 0;
+    }
+
+    .ios-main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: calc(var(--sat) + 72px);
+      padding-bottom: calc(var(--sab) + 96px);
+      padding-left: calc(var(--sal) + 14px);
+      padding-right: calc(var(--sar) + 14px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ios-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(249, 249, 251, 0.9);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-top: 1px solid var(--ios-sep);
+      padding-top: 6px;
+      padding-bottom: calc(var(--sab) + 6px);
+      padding-left: calc(var(--sal) + 8px);
+      padding-right: calc(var(--sar) + 8px);
+    }
+
+    .ios-tabbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 12px;
+      color: var(--ios-tertiary);
+      font-size: 10px;
+      font-weight: 700;
+      gap: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--ios-blue);
+      background: var(--ios-blue-soft);
+    }
+
+    .tab-badge {
+      position: absolute;
+      top: 3px;
+      right: calc(50% - 22px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--ios-green);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       CARDS, CONTROLS, DAY PILLS & LISTS
+       ===================================================================== */
+    .ios-card {
+      background: var(--ios-card);
+      border-radius: var(--ios-radius-card);
+      padding: 14px;
+      box-shadow: var(--ios-shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ios-secondary);
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ios-green-dark);
+      background: var(--ios-green-soft);
+      padding: 3px 9px;
+      border-radius: var(--ios-radius-pill);
+    }
+
+    .warn-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ios-amber-dark);
+      background: var(--ios-amber-soft);
+      padding: 3px 9px;
+      border-radius: var(--ios-radius-pill);
+    }
+
+    .conflict-banner {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--ios-radius-control);
+      background: var(--ios-amber-soft);
+      border: 1px solid rgba(255, 149, 0, 0.35);
+      color: #6b3800;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .allergy-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .allergy-toggle-chip {
+      min-height: 32px;
+      padding: 5px 10px;
+      border-radius: var(--ios-radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ios-bg);
+      color: var(--ios-secondary);
+      border: 1px solid var(--ios-sep);
+      transition: all 0.14s ease;
+    }
+
+    .allergy-toggle-chip.active {
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+      border-color: rgba(255, 59, 48, 0.38);
+    }
+
+    .allergy-toggle-chip.safe-preset.active {
+      background: var(--ios-green-soft);
+      color: var(--ios-green-dark);
+      border-color: rgba(52, 199, 89, 0.4);
+    }
+
+    .flag-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+    }
+
+    .safe-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-green-soft);
+      color: var(--ios-green-dark);
+    }
+
+    .household-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .household-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .inset-field {
+      background: var(--ios-bg);
+      border-radius: var(--ios-radius-control);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inset-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ios-secondary);
+      white-space: nowrap;
+    }
+
+    .ios-select, .ios-input {
+      background: var(--ios-card);
+      border: 1px solid var(--ios-sep);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ios-label);
+      min-height: 36px;
+      outline: none;
+    }
+
+    .ios-select:focus, .ios-input:focus {
+      border-color: var(--ios-green);
+      box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.22);
+    }
+
+    .ios-input-full {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: var(--ios-radius-control);
+      background: var(--ios-bg);
+      border: 1px solid var(--ios-sep);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ios-label);
+      outline: none;
+    }
+
+    .ios-input-full:focus {
+      background: var(--ios-card);
+      border-color: var(--ios-green);
+      box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.22);
+    }
+
+    .household-meta-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ios-sep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ios-secondary);
+    }
+
+    .link-action {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ios-blue);
+      padding: 4px 6px;
+      border-radius: 8px;
+      min-height: 32px;
+    }
+
+    .link-action:active {
+      background: var(--ios-blue-soft);
+    }
+
+    /* Day selector strip */
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .day-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 56px;
+      min-height: 46px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--ios-bg);
+      color: var(--ios-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .day-pill.active {
+      background: var(--ios-green);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(52, 199, 89, 0.3);
+    }
+
+    .day-pill-sub {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .day-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .day-heading {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .day-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--ios-secondary);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ios-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--ios-radius-control);
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .ios-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ios-btn-green {
+      background: var(--ios-green);
+      color: #ffffff;
+    }
+
+    .ios-btn-blue {
+      background: var(--ios-blue);
+      color: #ffffff;
+    }
+
+    .ios-btn-light {
+      background: var(--ios-card);
+      color: var(--ios-label);
+      border: 1px solid var(--ios-sep);
+      box-shadow: var(--ios-shadow);
+    }
+
+    .ios-btn-gray {
+      background: var(--ios-fill);
+      color: var(--ios-label);
+    }
+
+    .ios-btn-danger-soft {
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+    }
+
+    .meal-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meal-slot-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .meal-slot-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scale-tag {
+      background: var(--ios-green-soft);
+      color: var(--ios-green-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .meal-dish-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: var(--ios-radius-control);
+      background: var(--ios-bg);
+      border: 1px solid var(--ios-sep);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ios-label);
+    }
+
+    .scaled-preview {
+      margin-top: 10px;
+      background: var(--ios-bg);
+      border-radius: var(--ios-radius-control);
+      padding: 10px 12px;
+    }
+
+    .scaled-preview-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ios-secondary);
+      margin-bottom: 6px;
+    }
+
+    .scaled-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .scaled-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-top: 1px solid rgba(60, 60, 67, 0.08);
+      font-size: 12px;
+    }
+
+    .scaled-list li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .scaled-qty {
+      font-weight: 800;
+      color: var(--ios-green-dark);
+      white-space: nowrap;
+    }
+
+    /* Groceries Tab */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--ios-bg);
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--ios-green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .filter-col label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ios-secondary);
+      margin-bottom: 4px;
+    }
+
+    .filter-col select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--ios-bg);
+      border: 1px solid var(--ios-sep);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .grocery-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .grocery-group-card {
+      background: var(--ios-card);
+      border-radius: var(--ios-radius-card);
+      overflow: hidden;
+      box-shadow: var(--ios-shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .grocery-group-header {
+      background: var(--ios-grouped-secondary);
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--ios-sep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ios-secondary);
+    }
+
+    .grocery-ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .grocery-li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(60, 60, 67, 0.08);
+      min-height: 52px;
+    }
+
+    .grocery-li:last-child {
+      border-bottom: none;
+    }
+
+    .grocery-checkbox {
+      width: 21px;
+      height: 21px;
+      margin-top: 1px;
+      accent-color: var(--ios-green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .grocery-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .grocery-item-qty {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ios-green-dark);
+    }
+
+    .grocery-item-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ios-label);
+      margin-left: 4px;
+    }
+
+    .checked-text {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    .store-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .store-chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-green-soft);
+      color: var(--ios-green-dark);
+    }
+
+    /* Recipes Tab */
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 10px;
+      padding-bottom: 2px;
+    }
+
+    .cat-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      padding: 6px 12px;
+      border-radius: var(--ios-radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--ios-bg);
+      color: var(--ios-secondary);
+      white-space: nowrap;
+      min-height: 32px;
+    }
+
+    .cat-pill.active {
+      background: var(--ios-green);
+      color: #ffffff;
+    }
+
+    .recipe-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recipe-title {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .recipe-ings-summary {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ios-secondary);
+      line-height: 1.5;
+    }
+
+    /* Export Tab */
+    .export-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .export-row-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: var(--ios-radius-control);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      background: var(--ios-card);
+      border-radius: 22px 22px 0 0;
+      box-shadow: var(--ios-shadow-sheet);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: var(--sab);
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: 22px;
+        padding-bottom: 0;
+      }
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      background: var(--ios-grouped-secondary);
+      border-bottom: 1px solid var(--ios-sep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: var(--ios-grouped-secondary);
+      border-top: 1px solid var(--ios-sep);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: calc(var(--sat) + 66px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: 92%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast-banner {
+      pointer-events: auto;
+      background: rgba(24, 24, 27, 0.92);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      transition: opacity 0.2s ease;
+    }
+
+    .toast-banner.success {
+      background: rgba(36, 138, 61, 0.96);
+    }
+
+    .toast-banner.warning {
+      background: rgba(180, 83, 9, 0.96);
+    }
+
+    /* =====================================================================
+       100% SELF-CONTAINED FORMATTED PRINT / PDF VIEW (NO EXTERNAL CDN)
+       ===================================================================== */
+    #formatted-print-sheet {
+      display: none;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      #formatted-print-sheet {
+        display: block !important;
+        padding: 18px;
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      }
+      .pdf-print-header {
+        border-bottom: 2px solid #166534;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .pdf-print-title {
+        font-size: 20px;
+        font-weight: 800;
+        color: #14532d;
+        margin: 0 0 4px;
+      }
+      .pdf-print-meta {
+        font-size: 11px;
+        color: #334155;
+        margin: 0;
+      }
+      .pdf-print-meals {
+        margin-top: 8px;
+        font-size: 10px;
+        color: #475569;
+      }
+      .pdf-aisle-block {
+        margin-bottom: 14px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .pdf-aisle-title {
+        background: #f1f5f9;
+        border-left: 4px solid #16a34a;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+      .pdf-item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 4px 8px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 11px;
+      }
+      .pdf-item-qty {
+        font-weight: 800;
+        color: #15803d;
+      }
+      .pdf-item-stores {
+        font-size: 10px;
+        color: #64748b;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (INLINE SVG ICONS)                                 -->
+  <!-- ===================================================================== -->
+  <header class="ios-header no-print">
+    <div class="ios-header-inner">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Inline SVG Salad / Leaf Icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V12"/>
+            <path d="M12 12C12 7 7 3 2 3c0 5 4 9 10 9Z"/>
+            <path d="M12 12c0-5 5-9 10-9 0 5-4 9-10 9Z"/>
+            <path d="M5 17h14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">MealPlan iOS</h1>
+          <p id="header-subtitle" class="brand-subtitle">No Allergies • 4 People • Mon–Sun</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-header-pdf" class="pill-btn pill-btn-blue" title="Print / Save Formatted PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V2h12v7"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>PDF</span>
+        </button>
+
+        <button type="button" id="btn-header-install" class="pill-btn pill-btn-soft" aria-label="Install to iPhone Home Screen" title="Add to Home Screen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 21h14"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APP CONTENT                                                      -->
+  <!-- ===================================================================== -->
+  <main class="ios-main no-print">
+
+    <!-- SHARED HOUSEHOLD PROFILE & 1–25 MULTIPLIER BAR -->
+    <section id="household-section" class="ios-card" aria-label="Household Profile and 1 to 25 Multiplier">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span class="section-eyebrow">Household &amp; 1–25 Multiplier</span>
+        <span id="save-status-badge" class="status-pill">Saved locally</span>
+      </div>
+
+      <div class="household-grid">
+        <div class="inset-field">
+          <label for="household-size-select" class="inset-label">People (1–25)</label>
+          <select id="household-size-select" class="ios-select"></select>
+        </div>
+
+        <div class="inset-field">
+          <label for="dietary-input" class="inset-label">Dietary</label>
+          <input type="text" id="dietary-input" class="ios-input" value="No Allergies" style="width:100%;max-width:210px;" />
+        </div>
+      </div>
+
+      <!-- INTERACTIVE HOUSEHOLD ALLERGY SELECTOR & CUSTOM ALLERGEN TAGS -->
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--ios-sep);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="section-eyebrow">Household Allergies (Safety Filter)</span>
+          <span id="allergy-summary-badge" class="status-pill">No Allergies</span>
+        </div>
+
+        <div id="household-allergy-chips" class="allergy-chip-grid" role="group" aria-label="Household Allergen Toggles"></div>
+
+        <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
+          <input
+            type="text"
+            id="custom-allergen-input"
+            class="ios-input"
+            style="flex:1;min-height:36px;"
+            placeholder="Add custom allergen keyword (e.g., Cilantro, Pork, Avocado)..."
+          />
+          <button type="button" id="btn-add-custom-allergen" class="ios-btn ios-btn-gray" style="min-height:36px;padding:6px 12px;font-size:12px;">
+            + Add
+          </button>
+        </div>
+
+        <label style="display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;font-weight:700;color:var(--ios-secondary);cursor:pointer;">
+          <input type="checkbox" id="hide-conflicting-dropdown-check" />
+          <span>Hide conflicting meals in dish dropdowns (otherwise badge &amp; warn)</span>
+        </label>
+      </div>
+
+      <div class="household-meta-row">
+        <div>
+          <strong id="planned-meals-count" style="color:#000;">28</strong> meals scheduled •
+          <strong id="total-portions-count" style="color:#248a3d;">112</strong> total servings
+        </div>
+        <button type="button" id="btn-sync-all" class="link-action">
+          Sync all to <span id="sync-all-num">4</span>ppl
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: PLANNER (MONDAY–SUNDAY)                                      -->
+    <!-- =================================================================== -->
+    <section id="panel-planner" class="tab-panel">
+      <div class="ios-card" style="padding:10px;">
+        <div id="day-pills" class="day-strip" role="tablist" aria-label="Days of the Week"></div>
+      </div>
+
+      <div class="day-header-row">
+        <div>
+          <h2 id="active-day-title" class="day-heading">Monday</h2>
+          <p class="day-sub">Select dishes, adjust 1–25 portions per meal, and view live batch scaling.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-autofill-week" class="ios-btn ios-btn-light" style="color:#248a3d;">
+            <span>Auto-Fill Week</span>
+          </button>
+          <button type="button" id="btn-clear-day" class="ios-btn ios-btn-danger-soft">
+            <span>Clear Day</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="day-meal-slots" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: CONSOLIDATED GROCERIES                                       -->
+    <!-- =================================================================== -->
+    <section id="panel-groceries" class="tab-panel hidden">
+      <div class="ios-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:17px;font-weight:800;">Consolidated Grocery List</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--ios-secondary);">
+              Aggregated across Monday–Sunday • Local Peninsula CA stores
+            </p>
+          </div>
+          <span id="grocery-progress-text" class="status-pill">0 / 0 done</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="grocery-progress-fill" class="progress-fill" style="width:0%;"></div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-col">
+            <label for="grocery-aisle-select">Grocery Aisle</label>
+            <select id="grocery-aisle-select">
+              <option value="ALL">All Grocery Aisles</option>
+            </select>
+          </div>
+
+          <div class="filter-col">
+            <label for="grocery-store-select">Local Store</label>
+            <select id="grocery-store-select">
+              <option value="ALL">All Local Stores</option>
+              <option value="Safeway">Safeway</option>
+              <option value="Trader Joe's">Trader Joe's</option>
+              <option value="Target">Target</option>
+              <option value="Lucky">Lucky</option>
+              <option value="Whole Foods Market">Whole Foods Market</option>
+              <option value="Cardenas Markets">Cardenas Markets</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grocery-actions-row">
+          <button type="button" id="btn-grocery-pdf" class="ios-btn ios-btn-blue" style="flex:1;">
+            <span>Formatted Print / PDF</span>
+          </button>
+          <button type="button" id="btn-copy-grocery" class="ios-btn ios-btn-gray">
+            <span>Copy</span>
+          </button>
+          <button type="button" id="btn-uncheck-grocery" class="ios-btn ios-btn-gray">
+            <span>Uncheck</span>
+          </button>
+        </div>
+
+        <label style="display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:12px;font-weight:700;color:var(--ios-secondary);cursor:pointer;">
+          <input type="checkbox" id="hide-allergen-groceries-check" />
+          <span>Hide grocery items matching active allergies</span>
+        </label>
+      </div>
+
+      <div id="grocery-groups-container" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: RECIPES (60 GROCERY MEALS + ONLINE LOOKUP + CUSTOM BUILDER) -->
+    <!-- =================================================================== -->
+    <section id="panel-recipes" class="tab-panel hidden">
+      <div class="ios-card" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:17px;font-weight:800;">Recipe Lookup &amp; Builder</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--ios-secondary);">
+              Search TheMealDB online (with instant local fallback) or add a custom dish.
+            </p>
+          </div>
+          <button type="button" id="btn-open-builder" class="ios-btn ios-btn-green">
+            <span>+ Custom Dish</span>
+          </button>
+        </div>
+
+        <label style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ios-secondary);cursor:pointer;">
+          <input type="checkbox" id="hide-conflicting-recipes-check" />
+          <span>Only show allergy-safe meals for current household</span>
+        </label>
+
+        <div style="display:flex;gap:8px;">
+          <input
+            type="text"
+            id="online-search-input"
+            class="ios-input-full"
+            placeholder="Lookup dish online (e.g., Lasagna, Tacos)..."
+          />
+          <button type="button" id="btn-online-lookup" class="ios-btn ios-btn-blue" style="flex-shrink:0;">
+            <span>Lookup</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ios-card">
+        <input
+          type="text"
+          id="library-search-input"
+          class="ios-input-full"
+          placeholder="Filter 60 grocery-store meals or ingredients..."
+        />
+        <div id="recipe-cat-pills" class="cat-pills">
+          <button type="button" data-rcat="ALL" class="cat-pill active">All (60)</button>
+          <button type="button" data-rcat="Dinner" class="cat-pill">Dinner</button>
+          <button type="button" data-rcat="Lunch" class="cat-pill">Lunch</button>
+          <button type="button" data-rcat="Breakfast" class="cat-pill">Breakfast</button>
+          <button type="button" data-rcat="Snack" class="cat-pill">Snack</button>
+        </div>
+      </div>
+
+      <div id="recipes-list-container" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: EXPORT, BACKUP & IPHONE HOME SCREEN SETUP                    -->
+    <!-- =================================================================== -->
+    <section id="panel-export" class="tab-panel hidden">
+      <div class="ios-card">
+        <h2 style="margin:0;font-size:17px;font-weight:800;">Formatted Grocery List &amp; Backup</h2>
+        <p style="margin:4px 0 0;font-size:12px;color:var(--ios-secondary);">
+          Works completely offline using your browser's built-in formatted print/PDF sheet and JSON backup/restore.
+        </p>
+
+        <div class="export-stack">
+          <button type="button" id="btn-export-pdf-view" class="ios-btn ios-btn-blue export-row-btn">
+            <span>Open Formatted Printable / PDF Grocery List</span>
+            <span>&rsaquo;</span>
+          </button>
+
+          <button type="button" id="btn-download-json-backup" class="ios-btn ios-btn-green export-row-btn">
+            <span>Download JSON Backup (Schedule + Recipes)</span>
+            <span>&rsaquo;</span>
+          </button>
+
+          <button type="button" id="btn-restore-json-backup" class="ios-btn ios-btn-light export-row-btn">
+            <span>Restore JSON Backup File</span>
+            <span>&rsaquo;</span>
+          </button>
+          <input type="file" id="restore-json-file-input" accept="application/json,.json" class="hidden" />
+
+          <button type="button" id="btn-download-self-html" class="ios-btn ios-btn-gray export-row-btn">
+            <span>Save Self-Contained App (.HTML)</span>
+            <span>&rsaquo;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ios-card" style="display:flex;flex-direction:column;gap:8px;">
+        <h3 style="margin:0;font-size:15px;font-weight:800;">Install on iPhone Home Screen</h3>
+        <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--ios-secondary);display:flex;flex-direction:column;gap:6px;">
+          <li>Open this page in <strong style="color:#000;">Safari</strong> on your iPhone.</li>
+          <li>Tap the <strong style="color:#000;">Share</strong> button (box with upward arrow).</li>
+          <li>Select <strong style="color:#000;">Add to Home Screen</strong>, then tap <strong style="color:#000;">Add</strong>.</li>
+          <li>Launch <strong style="color:#000;">MealPlan iOS</strong> full-screen from your Home Screen.</li>
+        </ol>
+      </div>
+
+      <div class="ios-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <h3 style="margin:0;font-size:14px;font-weight:800;">Reset All Saved Data</h3>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--ios-secondary);">Restore default 60 meals, No Allergies &amp; 4 people.</p>
+        </div>
+        <button type="button" id="btn-reset-defaults" class="ios-btn ios-btn-danger-soft">
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM 4-TAB NAVIGATION BAR (INLINE SVG ICONS)                        -->
+  <!-- ===================================================================== -->
+  <nav class="ios-tabbar no-print" aria-label="Primary Navigation">
+    <div class="ios-tabbar-inner">
+      <button type="button" data-tab="planner" class="tab-btn active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <span>Planner</span>
+      </button>
+
+      <button type="button" data-tab="groceries" class="tab-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span>Groceries</span>
+        <span id="nav-grocery-badge" class="tab-badge">0</span>
+      </button>
+
+      <button type="button" data-tab="recipes" class="tab-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Recipes</span>
+      </button>
+
+      <button type="button" data-tab="export" class="tab-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <span>Export</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CUSTOM DISH & INGREDIENT BUILDER                               -->
+  <!-- ===================================================================== -->
+  <div id="builder-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span id="builder-source-tag" class="status-pill" style="font-size:10px;">Custom Dish</span>
+          <h3 id="builder-modal-title" style="margin:3px 0 0;font-size:16px;font-weight:800;">Add / Edit Dish</h3>
+        </div>
+        <button type="button" id="btn-close-builder" class="pill-btn pill-btn-soft" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+          <div>
+            <label for="builder-dish-name" class="section-eyebrow" style="display:block;margin-bottom:4px;">Dish Name *</label>
+            <input type="text" id="builder-dish-name" class="ios-input-full" placeholder="e.g., Baked Ziti" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label for="builder-meal-cat" class="section-eyebrow" style="display:block;margin-bottom:4px;">Meal Category</label>
+              <select id="builder-meal-cat" class="ios-input-full">
+                <option value="Dinner">Dinner</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Snack">Snack</option>
+              </select>
+            </div>
+            <div>
+              <label for="builder-base-yield" class="section-eyebrow" style="display:block;margin-bottom:4px;">Base Yield (1–25)</label>
+              <select id="builder-base-yield" class="ios-input-full"></select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="section-eyebrow">Ingredients</span>
+          <button type="button" id="btn-add-ing" class="link-action">+ Add Ingredient</button>
+        </div>
+
+        <div id="builder-ing-rows" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+        <div>
+          <span class="section-eyebrow" style="display:block;margin-bottom:6px;">Allergen Tags for This Dish</span>
+          <div id="builder-allergen-chips" class="allergy-chip-grid"></div>
+        </div>
+
+        <div class="inset-field" style="flex-wrap:wrap;justify-content:flex-start;gap:8px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="builder-assign-check" checked />
+            <span>Schedule on:</span>
+          </label>
+          <select id="builder-assign-day" class="ios-select" style="min-height:34px;">
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+          </select>
+          <select id="builder-assign-meal" class="ios-select" style="min-height:34px;">
+            <option>Breakfast</option>
+            <option>Lunch</option>
+            <option selected>Dinner</option>
+            <option>Snack</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-builder" class="ios-btn ios-btn-gray">Cancel</button>
+        <button type="button" id="btn-save-builder" class="ios-btn ios-btn-green">Save Dish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: HOME SCREEN INSTALL & OFFLINE STATUS                           -->
+  <!-- ===================================================================== -->
+  <div id="install-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-sheet" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 style="margin:0;font-size:16px;font-weight:800;">Install MealPlan iOS</h3>
+        <button type="button" id="btn-close-install" class="pill-btn pill-btn-soft" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="pwa-runtime-status" style="margin:0;font-size:12px;font-weight:700;color:var(--ios-green-dark);background:var(--ios-green-soft);padding:8px 12px;border-radius:10px;"></p>
+        <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--ios-secondary);display:flex;flex-direction:column;gap:6px;">
+          <li>Open in <strong style="color:#000;">Safari</strong> on iPhone.</li>
+          <li>Tap <strong style="color:#000;">Share</strong> (upward arrow icon).</li>
+          <li>Tap <strong style="color:#000;">Add to Home Screen</strong> &rarr; <strong style="color:#000;">Add</strong>.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-done-install" class="ios-btn ios-btn-blue" style="width:100%;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SELF-CONTAINED PRINT / PDF GROCERY LIST SHEET                        -->
+  <!-- ===================================================================== -->
+  <div id="formatted-print-sheet" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (MANIFEST, SERVICE WORKER, 60 MEALS, SCALING)  -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mealplan_ios_self_contained_v1';
+      const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+
+      const AISLES = [
+        'Produce',
+        'Meat & Seafood',
+        'Dairy & Eggs',
+        'Pantry & Grains',
+        'Canned & Jarred',
+        'Bakery',
+        'Frozen',
+        'Spices & Condiments'
+      ];
+
+      const STORES = [
+        'Safeway',
+        "Trader Joe's",
+        'Target',
+        'Lucky',
+        'Whole Foods Market',
+        'Cardenas Markets'
+      ];
+
+      const MAJOR_ALLERGENS = [
+        'Dairy',
+        'Gluten',
+        'Eggs',
+        'Peanuts',
+        'Tree Nuts',
+        'Soy',
+        'Fish',
+        'Shellfish',
+        'Sesame'
+      ];
+
+      // 60 complete everyday grocery-store meals across Breakfast, Lunch, Dinner, and Snacks
+      const DEFAULT_RECIPES = {
+        'Spaghetti & Meat Sauce': {
+          name: 'Spaghetti & Meat Sauce',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Cardenas Markets'] },
+            { name: 'Spaghetti', qty: 1, unit: 'box', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Black olives', qty: 0.25, unit: 'cup', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Sliced mushrooms', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Cardenas Markets'] },
+            { name: 'Marinara sauce', qty: 1, unit: 'jar', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Grated parmesan', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Beef Tacos & Spanish Rice': {
+          name: 'Beef Tacos & Spanish Rice',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Target'] },
+            { name: 'Corn/flour tortillas', qty: 12, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Long-grain white rice', qty: 1, unit: 'cup', aisle: 'Pantry & Grains', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] },
+            { name: 'Tomato sauce', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] },
+            { name: 'Chicken broth', qty: 1, unit: 'cup', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Shredded cheddar', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Cilantro', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Whole Foods Market'] },
+            { name: 'Yellow onion', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's", 'Lucky'] },
+            { name: 'Roma tomatoes', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Whole Foods Market'] }
+          ]
+        },
+        'Chicken Fajitas': {
+          name: 'Chicken Fajitas',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Target'] },
+            { name: 'Bell peppers', qty: 3, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Large yellow onion', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's", 'Lucky'] },
+            { name: 'Flour tortillas', qty: 8, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Fajita seasoning', qty: 1, unit: 'packet', aisle: 'Spices & Condiments', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Olive oil', qty: 2, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Sour cream', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] }
+          ]
+        },
+        'Sheet-Pan Salmon & Asparagus': {
+          name: 'Sheet-Pan Salmon & Asparagus',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Salmon fillets', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Whole Foods Market', 'Safeway', "Trader Joe's", 'Lucky'] },
+            { name: 'Asparagus', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Baby potatoes', qty: 1, unit: 'lb', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Olive oil', qty: 2, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Lemon', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Lucky'] },
+            { name: 'Garlic', qty: 3, unit: 'cloves', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Whole Foods Market'] }
+          ]
+        },
+        'Classic Beef Burgers & Fries': {
+          name: 'Classic Beef Burgers & Fries',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef patties', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Target'] },
+            { name: 'Burger buns', qty: 6, unit: 'whole', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Sliced cheddar cheese', qty: 6, unit: 'slices', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', "Trader Joe's"] },
+            { name: 'Romaine lettuce', qty: 1, unit: 'head', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Roma tomatoes', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's", 'Target'] },
+            { name: 'Frozen french fries', qty: 1, unit: 'bag', aisle: 'Frozen', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Chicken Stir-Fry with Rice': {
+          name: 'Chicken Stir-Fry with Rice',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Target'] },
+            { name: 'Stir-fry vegetable mix', qty: 1, unit: 'bag', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Target', 'Whole Foods Market'] },
+            { name: 'Jasmine rice', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Soy sauce', qty: 0.33, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Garlic', qty: 2, unit: 'cloves', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Sesame oil', qty: 1, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Baked Chicken Thighs, Mac & Cheese & Broccoli': {
+          name: 'Baked Chicken Thighs, Mac & Cheese & Broccoli',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Bone-in chicken thighs', qty: 2, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Whole Foods Market'] },
+            { name: 'Mac & cheese', qty: 2, unit: 'boxes', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Broccoli crowns', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Butter', qty: 2, unit: 'tbsp', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Milk', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] }
+          ]
+        },
+        'Classic Meatloaf & Mashed Potatoes': {
+          name: 'Classic Meatloaf & Mashed Potatoes',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef', qty: 2, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Cardenas Markets', 'Target'] },
+            { name: 'Breadcrumbs', qty: 1, unit: 'cup', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Large eggs', qty: 2, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Ketchup', qty: 0.5, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Russet potatoes', qty: 2.5, unit: 'lb', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Target'] },
+            { name: 'Butter', qty: 4, unit: 'tbsp', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Milk', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] }
+          ]
+        },
+        'Carne Asada Burritos': {
+          name: 'Carne Asada Burritos',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Flank/skirt steak', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Cardenas Markets', 'Safeway', 'Whole Foods Market', 'Lucky'] },
+            { name: 'Large flour tortillas', qty: 6, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Pinto beans', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Long-grain white rice', qty: 1, unit: 'cup', aisle: 'Pantry & Grains', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] },
+            { name: 'Pico de gallo', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] },
+            { name: 'Shredded jack cheese', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] },
+            { name: 'Avocado', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] }
+          ]
+        },
+        'Teriyaki Beef & Broccoli Bowl': {
+          name: 'Teriyaki Beef & Broccoli Bowl',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Flank steak', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Whole Foods Market', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Broccoli crowns', qty: 3, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Long-grain white rice', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Teriyaki sauce', qty: 0.5, unit: 'cup', aisle: 'Spices & Condiments', stores: ["Trader Joe's", 'Safeway', 'Target', 'Whole Foods Market'] },
+            { name: 'Sesame seeds', qty: 1, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market'] }
+          ]
+        },
+        'Creamy Chicken Alfredo Pasta': {
+          name: 'Creamy Chicken Alfredo Pasta',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Target'] },
+            { name: 'Fettuccine pasta', qty: 1, unit: 'lb', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Alfredo sauce', qty: 1, unit: 'jar', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Grated parmesan', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Fresh parsley', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Safeway', 'Whole Foods Market', 'Cardenas Markets', 'Lucky'] }
+          ]
+        },
+        'Pulled Pork Sandwiches & Coleslaw': {
+          name: 'Pulled Pork Sandwiches & Coleslaw',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Pork shoulder/tenderloin', qty: 2.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'BBQ sauce', qty: 1, unit: 'bottle', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Brioche buns', qty: 6, unit: 'whole', aisle: 'Bakery', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Coleslaw mix', qty: 1, unit: 'bag', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Mayonnaise', qty: 0.5, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Chili Con Carne with Cornbread': {
+          name: 'Chili Con Carne with Cornbread',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Cardenas Markets', 'Target'] },
+            { name: 'Kidney beans', qty: 2, unit: 'cans', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Diced tomatoes', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Yellow onion', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Lucky'] },
+            { name: 'Chili seasoning', qty: 1, unit: 'packet', aisle: 'Spices & Condiments', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Cornbread mix', qty: 1, unit: 'box', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Large eggs', qty: 1, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Milk', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] }
+          ]
+        },
+        'Turkey Avocado Club Wraps': {
+          name: 'Turkey Avocado Club Wraps',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Deli sliced turkey', qty: 0.75, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Large spinach/flour wraps', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Avocado', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] },
+            { name: 'Bacon', qty: 6, unit: 'slices', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Romaine lettuce', qty: 1, unit: 'head', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Roma tomatoes', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's", 'Target'] }
+          ]
+        },
+        'Chicken Caesar Salad': {
+          name: 'Chicken Caesar Salad',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Grilled chicken strips', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ["Trader Joe's", 'Safeway', 'Target', 'Whole Foods Market'] },
+            { name: 'Romaine lettuce', qty: 2, unit: 'heads', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Caesar dressing', qty: 0.5, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Croutons', qty: 1, unit: 'cup', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Shaved parmesan', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Tuna Melt Sandwiches & Chips': {
+          name: 'Tuna Melt Sandwiches & Chips',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Albacore tuna', qty: 3, unit: 'cans', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Sourdough bread', qty: 8, unit: 'slices', aisle: 'Bakery', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Lucky'] },
+            { name: 'Sliced cheddar cheese', qty: 4, unit: 'slices', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', "Trader Joe's"] },
+            { name: 'Mayonnaise', qty: 0.33, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Kettle potato chips', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Loaded Chicken Quesadillas': {
+          name: 'Loaded Chicken Quesadillas',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Shredded rotisserie chicken', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Whole Foods Market', 'Target'] },
+            { name: 'Large flour tortillas', qty: 6, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Shredded Mexican blend cheese', qty: 2, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Cardenas Markets', 'Lucky'] },
+            { name: 'Salsa', qty: 1, unit: 'jar', aisle: 'Canned & Jarred', stores: ["Trader Joe's", 'Safeway', 'Cardenas Markets', 'Target'] },
+            { name: 'Sour cream', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] }
+          ]
+        },
+        'Hearty Chicken Noodle Soup & Crackers': {
+          name: 'Hearty Chicken Noodle Soup & Crackers',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Target'] },
+            { name: 'Chicken broth', qty: 6, unit: 'cups', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Carrots', qty: 3, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Celery', qty: 3, unit: 'stalks', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Egg noodles', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ['Safeway', 'Target', 'Lucky', 'Whole Foods Market'] },
+            { name: 'Saltine crackers', qty: 1, unit: 'box', aisle: 'Pantry & Grains', stores: ['Safeway', 'Target', 'Lucky'] }
+          ]
+        },
+        'Scrambled Eggs, Bacon & Toast': {
+          name: 'Scrambled Eggs, Bacon & Toast',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Large eggs', qty: 8, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Bacon', qty: 1, unit: 'pack', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Whole wheat bread', qty: 8, unit: 'slices', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Butter', qty: 2, unit: 'tbsp', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Fresh mixed berries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Pancakes & Breakfast Sausage': {
+          name: 'Pancakes & Breakfast Sausage',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Pancake mix', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Milk', qty: 1.5, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Large eggs', qty: 1, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Breakfast sausage links', qty: 1, unit: 'pack', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Maple syrup', qty: 0.5, unit: 'cup', aisle: 'Spices & Condiments', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Greek Yogurt Berry Parfait & Granola': {
+          name: 'Greek Yogurt Berry Parfait & Granola',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Greek yogurt', qty: 32, unit: 'oz', aisle: 'Dairy & Eggs', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Granola', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Strawberries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Cardenas Markets'] },
+            { name: 'Blueberries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Honey', qty: 2, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Breakfast Burritos': {
+          name: 'Breakfast Burritos',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Large eggs', qty: 8, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Breakfast chorizo/sausage', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Lucky'] },
+            { name: 'Large flour tortillas', qty: 6, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Shredded cheddar', qty: 1.5, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Refried pinto beans', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Cardenas Markets', 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Salsa', qty: 1, unit: 'jar', aisle: 'Canned & Jarred', stores: ["Trader Joe's", 'Safeway', 'Cardenas Markets', 'Target'] }
+          ]
+        },
+        'Chips, Guacamole & Pico de Gallo': {
+          name: 'Chips, Guacamole & Pico de Gallo',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Tortilla chips', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Cardenas Markets', 'Safeway', 'Target'] },
+            { name: 'Avocado', qty: 3, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] },
+            { name: 'Roma tomatoes', qty: 3, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Jalapeno', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Whole Foods Market'] },
+            { name: 'Lime', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Lucky'] },
+            { name: 'Cilantro', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Whole Foods Market'] }
+          ]
+        },
+        'Apple Slices with Peanut Butter & Trail Mix': {
+          name: 'Apple Slices with Peanut Butter & Trail Mix',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Honeycrisp apples', qty: 4, unit: 'whole', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Peanut butter', qty: 0.5, unit: 'cup', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Trail mix', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Target', 'Safeway', 'Whole Foods Market'] }
+          ]
+        },
+        'Baked Ziti with Italian Sausage': {
+          name: 'Baked Ziti with Italian Sausage',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ziti pasta', qty: 1, unit: 'box', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Italian sausage', qty: 1.25, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Marinara sauce', qty: 1.5, unit: 'jars', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Shredded mozzarella', qty: 2, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Ricotta cheese', qty: 15, unit: 'oz', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market'] }
+          ]
+        },
+        'Chicken Enchiladas Verdes': {
+          name: 'Chicken Enchiladas Verdes',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Shredded rotisserie chicken', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Whole Foods Market'] },
+            { name: 'Corn tortillas', qty: 10, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Green enchilada sauce', qty: 2, unit: 'cans', aisle: 'Canned & Jarred', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Shredded jack cheese', qty: 2, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Cardenas Markets', 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Cilantro', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Whole Foods Market'] }
+          ]
+        },
+        'Garlic Butter Shrimp & Rice': {
+          name: 'Garlic Butter Shrimp & Rice',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Peeled shrimp', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Whole Foods Market', "Trader Joe's", 'Lucky'] },
+            { name: 'Jasmine rice', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Butter', qty: 3, unit: 'tbsp', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Garlic', qty: 4, unit: 'cloves', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Lemon', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Lucky'] },
+            { name: 'Fresh parsley', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Safeway', 'Whole Foods Market', 'Cardenas Markets'] }
+          ]
+        },
+        'BBQ Chicken, Corn on the Cob & Biscuits': {
+          name: 'BBQ Chicken, Corn on the Cob & Biscuits',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Target', 'Cardenas Markets'] },
+            { name: 'BBQ sauce', qty: 0.75, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Corn on the cob', qty: 4, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Refrigerated biscuits', qty: 1, unit: 'can', aisle: 'Bakery', stores: ['Safeway', 'Target', 'Lucky'] },
+            { name: 'Butter', qty: 2, unit: 'tbsp', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Beef & Bean Nachos Grande': {
+          name: 'Beef & Bean Nachos Grande',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Tortilla chips', qty: 1.5, unit: 'bags', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Cardenas Markets', 'Safeway', 'Target'] },
+            { name: 'Ground beef', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Target'] },
+            { name: 'Refried pinto beans', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Cardenas Markets', 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Shredded cheddar', qty: 2, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Jalapeno', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's"] },
+            { name: 'Sour cream', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] }
+          ]
+        },
+        'Lemon Herb Chicken & Roasted Potatoes': {
+          name: 'Lemon Herb Chicken & Roasted Potatoes',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Bone-in chicken thighs', qty: 2, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Whole Foods Market'] },
+            { name: 'Baby potatoes', qty: 1.5, unit: 'lb', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Lemon', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets'] },
+            { name: 'Olive oil', qty: 3, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Garlic', qty: 3, unit: 'cloves', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets'] }
+          ]
+        },
+        'Pork Fried Rice': {
+          name: 'Pork Fried Rice',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Long-grain white rice', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Pork tenderloin', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Large eggs', qty: 2, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Frozen peas & carrots', qty: 1, unit: 'bag', aisle: 'Frozen', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Soy sauce', qty: 0.25, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Sesame oil', qty: 1, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market'] }
+          ]
+        },
+        'Sloppy Joes & Sweet Potato Fries': {
+          name: 'Sloppy Joes & Sweet Potato Fries',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Target', 'Cardenas Markets'] },
+            { name: 'Tomato sauce', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Safeway', 'Target', 'Lucky'] },
+            { name: 'Ketchup', qty: 0.25, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Burger buns', qty: 6, unit: 'whole', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Frozen french fries', qty: 1, unit: 'bag', aisle: 'Frozen', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Creamy Tuscan Chicken & Pasta': {
+          name: 'Creamy Tuscan Chicken & Pasta',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Target'] },
+            { name: 'Fettuccine pasta', qty: 1, unit: 'lb', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Sliced mushrooms', qty: 1.5, unit: 'cups', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market'] },
+            { name: 'Alfredo sauce', qty: 1, unit: 'jar', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Grated parmesan', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Steak Fajita Bowls': {
+          name: 'Steak Fajita Bowls',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Flank/skirt steak', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Cardenas Markets', 'Safeway', 'Whole Foods Market', 'Lucky'] },
+            { name: 'Jasmine rice', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Bell peppers', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Black olives', qty: 0.25, unit: 'cup', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Lucky'] },
+            { name: 'Avocado', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] },
+            { name: 'Cilantro', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's"] }
+          ]
+        },
+        'Baked Cod, Rice Pilaf & Green Beans': {
+          name: 'Baked Cod, Rice Pilaf & Green Beans',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Cod fillets', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Whole Foods Market', 'Safeway', "Trader Joe's", 'Lucky'] },
+            { name: 'Long-grain white rice', qty: 1.5, unit: 'cups', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Chicken broth', qty: 2, unit: 'cups', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Asparagus', qty: 1, unit: 'bunch', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Butter', qty: 2, unit: 'tbsp', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Cheesy Beef & Potato Skillet': {
+          name: 'Cheesy Beef & Potato Skillet',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Cardenas Markets', 'Target'] },
+            { name: 'Russet potatoes', qty: 2, unit: 'lb', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Target'] },
+            { name: 'Yellow onion', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's", 'Lucky'] },
+            { name: 'Shredded cheddar', qty: 1.5, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Diced tomatoes', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Honey Garlic Chicken & Jasmine Rice': {
+          name: 'Honey Garlic Chicken & Jasmine Rice',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Target'] },
+            { name: 'Jasmine rice', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Honey', qty: 0.25, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Soy sauce', qty: 0.25, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Garlic', qty: 4, unit: 'cloves', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Broccoli crowns', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] }
+          ]
+        },
+        'Breakfast-for-Dinner Omelet & Toast Skillet': {
+          name: 'Breakfast-for-Dinner Omelet & Toast Skillet',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Large eggs', qty: 8, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Bacon', qty: 6, unit: 'slices', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Shredded cheddar', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Bell peppers', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets'] },
+            { name: 'Sourdough bread', qty: 6, unit: 'slices', aisle: 'Bakery', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Lucky'] }
+          ]
+        },
+        'Pesto Chicken & Penne Pasta': {
+          name: 'Pesto Chicken & Penne Pasta',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Chicken breast', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Lucky', 'Target'] },
+            { name: 'Ziti pasta', qty: 1, unit: 'box', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Roma tomatoes', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's", 'Target'] },
+            { name: 'Grated parmesan', qty: 0.5, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Olive oil', qty: 2, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'BLT Sandwiches & Chips': {
+          name: 'BLT Sandwiches & Chips',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Bacon', qty: 1, unit: 'pack', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Romaine lettuce', qty: 1, unit: 'head', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Roma tomatoes', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's", 'Target'] },
+            { name: 'Sourdough bread', qty: 8, unit: 'slices', aisle: 'Bakery', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Lucky'] },
+            { name: 'Mayonnaise', qty: 0.25, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Kettle potato chips', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Grilled Cheese & Tomato Soup': {
+          name: 'Grilled Cheese & Tomato Soup',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Sliced cheddar cheese', qty: 8, unit: 'slices', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', "Trader Joe's"] },
+            { name: 'Whole wheat bread', qty: 8, unit: 'slices', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Butter', qty: 3, unit: 'tbsp', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Tomato sauce', qty: 2, unit: 'cans', aisle: 'Canned & Jarred', stores: ['Safeway', 'Target', 'Lucky'] },
+            { name: 'Chicken broth', qty: 1, unit: 'cup', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target'] }
+          ]
+        },
+        'Southwest Chicken & Bean Bowls': {
+          name: 'Southwest Chicken & Bean Bowls',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Shredded rotisserie chicken', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Cardenas Markets', 'Target'] },
+            { name: 'Long-grain white rice', qty: 1.5, unit: 'cups', aisle: 'Pantry & Grains', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] },
+            { name: 'Pinto beans', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Salsa', qty: 0.75, unit: 'cup', aisle: 'Canned & Jarred', stores: ["Trader Joe's", 'Safeway', 'Cardenas Markets', 'Target'] },
+            { name: 'Avocado', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] }
+          ]
+        },
+        'Ham & Swiss Croissant Sandwiches': {
+          name: 'Ham & Swiss Croissant Sandwiches',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Deli sliced turkey', qty: 0.75, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Brioche buns', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Sliced cheddar cheese', qty: 4, unit: 'slices', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', "Trader Joe's"] },
+            { name: 'Romaine lettuce', qty: 1, unit: 'head', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] }
+          ]
+        },
+        'Mediterranean Tuna Salad Pitas': {
+          name: 'Mediterranean Tuna Salad Pitas',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Albacore tuna', qty: 2, unit: 'cans', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Large spinach/flour wraps', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Black olives', qty: 0.25, unit: 'cup', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market'] },
+            { name: 'Roma tomatoes', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's"] },
+            { name: 'Olive oil', qty: 1, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market'] }
+          ]
+        },
+        'Crispy Chicken Salad Wraps': {
+          name: 'Crispy Chicken Salad Wraps',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Grilled chicken strips', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ["Trader Joe's", 'Safeway', 'Target', 'Whole Foods Market'] },
+            { name: 'Flour tortillas', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Romaine lettuce', qty: 1, unit: 'head', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Shredded cheddar', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Caesar dressing', qty: 0.25, unit: 'cup', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Target'] }
+          ]
+        },
+        'Cheesy Beef & Bean Burritos': {
+          name: 'Cheesy Beef & Bean Burritos',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Ground beef', qty: 1, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Cardenas Markets', 'Lucky', 'Target'] },
+            { name: 'Refried pinto beans', qty: 1, unit: 'can', aisle: 'Canned & Jarred', stores: ['Cardenas Markets', 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Large flour tortillas', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Shredded jack cheese', qty: 1.5, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Cardenas Markets', 'Target', 'Lucky'] },
+            { name: 'Salsa', qty: 0.5, unit: 'cup', aisle: 'Canned & Jarred', stores: ["Trader Joe's", 'Safeway', 'Cardenas Markets'] }
+          ]
+        },
+        'Veggie & Turkey Deli Sub': {
+          name: 'Veggie & Turkey Deli Sub',
+          mealCategory: 'Lunch',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Deli sliced turkey', qty: 0.75, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] },
+            { name: 'Burger buns', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Sliced cheddar cheese', qty: 4, unit: 'slices', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', "Trader Joe's"] },
+            { name: 'Romaine lettuce', qty: 1, unit: 'head', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market'] },
+            { name: 'Roma tomatoes', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's"] }
+          ]
+        },
+        'Avocado Toast with Fried Eggs': {
+          name: 'Avocado Toast with Fried Eggs',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Sourdough bread', qty: 4, unit: 'slices', aisle: 'Bakery', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Lucky'] },
+            { name: 'Avocado', qty: 2, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] },
+            { name: 'Large eggs', qty: 4, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Lemon', qty: 0.5, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets'] }
+          ]
+        },
+        'Cinnamon Oatmeal with Apples & Walnuts': {
+          name: 'Cinnamon Oatmeal with Apples & Walnuts',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Granola', qty: 3, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Milk', qty: 2, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Honeycrisp apples', qty: 2, unit: 'whole', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Maple syrup', qty: 0.25, unit: 'cup', aisle: 'Spices & Condiments', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market'] }
+          ]
+        },
+        'Western Cheese Omelets & Hashbrowns': {
+          name: 'Western Cheese Omelets & Hashbrowns',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Large eggs', qty: 8, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Bell peppers', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Cardenas Markets'] },
+            { name: 'Yellow onion', qty: 0.5, unit: 'whole', aisle: 'Produce', stores: ['Safeway', 'Cardenas Markets', "Trader Joe's"] },
+            { name: 'Shredded cheddar', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Frozen french fries', qty: 1, unit: 'bag', aisle: 'Frozen', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'Banana Berry Pancakes & Maple Syrup': {
+          name: 'Banana Berry Pancakes & Maple Syrup',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Pancake mix', qty: 2, unit: 'cups', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Milk', qty: 1.5, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Large eggs', qty: 2, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Strawberries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Cardenas Markets'] },
+            { name: 'Maple syrup', qty: 0.5, unit: 'cup', aisle: 'Spices & Condiments', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Sausage, Egg & Cheese Bagels': {
+          name: 'Sausage, Egg & Cheese Bagels',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Burger buns', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ["Trader Joe's", 'Safeway', 'Target', 'Lucky'] },
+            { name: 'Breakfast sausage links', qty: 1, unit: 'pack', aisle: 'Meat & Seafood', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Large eggs', qty: 4, unit: 'whole', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Sliced cheddar cheese', qty: 4, unit: 'slices', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', "Trader Joe's"] }
+          ]
+        },
+        'Yogurt, Honey & Fresh Berry Bowls': {
+          name: 'Yogurt, Honey & Fresh Berry Bowls',
+          mealCategory: 'Breakfast',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Greek yogurt', qty: 32, unit: 'oz', aisle: 'Dairy & Eggs', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Blueberries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Strawberries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Cardenas Markets'] },
+            { name: 'Honey', qty: 3, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Hummus, Cucumber & Carrot Sticks': {
+          name: 'Hummus, Cucumber & Carrot Sticks',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Carrots', qty: 4, unit: 'whole', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Celery', qty: 4, unit: 'stalks', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Lucky'] },
+            { name: 'Pico de gallo', qty: 1, unit: 'cup', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Cardenas Markets', 'Whole Foods Market'] },
+            { name: 'Kettle potato chips', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] }
+          ]
+        },
+        'String Cheese & Mixed Berries': {
+          name: 'String Cheese & Mixed Berries',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Sliced cheddar cheese', qty: 4, unit: 'slices', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', "Trader Joe's"] },
+            { name: 'Fresh mixed berries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] },
+            { name: 'Saltine crackers', qty: 0.5, unit: 'box', aisle: 'Pantry & Grains', stores: ['Safeway', 'Target', 'Lucky'] }
+          ]
+        },
+        'Peanut Butter Banana Toast Bites': {
+          name: 'Peanut Butter Banana Toast Bites',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Whole wheat bread', qty: 4, unit: 'slices', aisle: 'Bakery', stores: ['Safeway', "Trader Joe's", 'Target', 'Whole Foods Market'] },
+            { name: 'Peanut butter', qty: 0.5, unit: 'cup', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Honey', qty: 2, unit: 'tbsp', aisle: 'Spices & Condiments', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Cheesy Quesadilla Snack Wedges': {
+          name: 'Cheesy Quesadilla Snack Wedges',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Flour tortillas', qty: 4, unit: 'whole', aisle: 'Bakery', stores: ['Cardenas Markets', 'Safeway', "Trader Joe's", 'Target'] },
+            { name: 'Shredded Mexican blend cheese', qty: 1.5, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Cardenas Markets', 'Lucky'] },
+            { name: 'Salsa', qty: 0.5, unit: 'cup', aisle: 'Canned & Jarred', stores: ["Trader Joe's", 'Safeway', 'Cardenas Markets'] }
+          ]
+        },
+        'Classic Trail Mix & Apple Wedges': {
+          name: 'Classic Trail Mix & Apple Wedges',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Trail mix', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Target', 'Safeway', 'Whole Foods Market'] },
+            { name: 'Honeycrisp apples', qty: 3, unit: 'whole', aisle: 'Produce', stores: ["Trader Joe's", 'Safeway', 'Whole Foods Market', 'Target'] }
+          ]
+        },
+        'Salsa & Tortilla Chip Dip Bowl': {
+          name: 'Salsa & Tortilla Chip Dip Bowl',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Tortilla chips', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ["Trader Joe's", 'Cardenas Markets', 'Safeway', 'Target'] },
+            { name: 'Salsa', qty: 1, unit: 'jar', aisle: 'Canned & Jarred', stores: ["Trader Joe's", 'Safeway', 'Cardenas Markets', 'Target'] },
+            { name: 'Avocado', qty: 1, unit: 'whole', aisle: 'Produce', stores: ['Cardenas Markets', "Trader Joe's", 'Safeway', 'Whole Foods Market'] }
+          ]
+        },
+        'Crackers & Sharp Cheddar Plate': {
+          name: 'Crackers & Sharp Cheddar Plate',
+          mealCategory: 'Snack',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Saltine crackers', qty: 1, unit: 'box', aisle: 'Pantry & Grains', stores: ['Safeway', 'Target', 'Lucky'] },
+            { name: 'Shredded cheddar', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Strawberries', qty: 1, unit: 'pint', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Cardenas Markets'] }
+          ]
+        }
+      };
+
+      const LOCAL_FALLBACK_RECIPES = {
+        'lasagna': {
+          name: 'Classic Meat Lasagna',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Lasagna noodles', qty: 1, unit: 'box', aisle: 'Pantry & Grains', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Ground beef', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Lucky', 'Cardenas Markets'] },
+            { name: 'Ricotta cheese', qty: 15, unit: 'oz', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market'] },
+            { name: 'Shredded mozzarella', qty: 2, unit: 'cups', aisle: 'Dairy & Eggs', stores: ['Safeway', "Trader Joe's", 'Target', 'Lucky'] },
+            { name: 'Marinara sauce', qty: 1, unit: 'jar', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target'] }
+          ]
+        },
+        'beef stroganoff': {
+          name: 'Beef Stroganoff',
+          mealCategory: 'Dinner',
+          baseServings: 4,
+          ingredients: [
+            { name: 'Sirloin steak', qty: 1.5, unit: 'lb', aisle: 'Meat & Seafood', stores: ['Safeway', 'Whole Foods Market', 'Lucky'] },
+            { name: 'Egg noodles', qty: 1, unit: 'bag', aisle: 'Pantry & Grains', stores: ['Safeway', 'Target', 'Lucky'] },
+            { name: 'Sliced mushrooms', qty: 2, unit: 'cups', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Whole Foods Market'] },
+            { name: 'Sour cream', qty: 1, unit: 'cup', aisle: 'Dairy & Eggs', stores: ['Safeway', 'Target', 'Lucky'] },
+            { name: 'Beef broth', qty: 1, unit: 'cup', aisle: 'Canned & Jarred', stores: ['Safeway', "Trader Joe's", 'Target'] }
+          ]
+        }
+      };
+
+      function buildSchedule(householdSize) {
+        const preset = {
+          Monday: {
+            Breakfast: 'Greek Yogurt Berry Parfait & Granola',
+            Lunch: 'Turkey Avocado Club Wraps',
+            Dinner: 'Spaghetti & Meat Sauce',
+            Snack: 'Apple Slices with Peanut Butter & Trail Mix'
+          },
+          Tuesday: {
+            Breakfast: 'Scrambled Eggs, Bacon & Toast',
+            Lunch: 'Chicken Caesar Salad',
+            Dinner: 'Beef Tacos & Spanish Rice',
+            Snack: 'Chips, Guacamole & Pico de Gallo'
+          },
+          Wednesday: {
+            Breakfast: 'Pancakes & Breakfast Sausage',
+            Lunch: 'Loaded Chicken Quesadillas',
+            Dinner: 'Sheet-Pan Salmon & Asparagus',
+            Snack: 'Apple Slices with Peanut Butter & Trail Mix'
+          },
+          Thursday: {
+            Breakfast: 'Breakfast Burritos',
+            Lunch: 'Hearty Chicken Noodle Soup & Crackers',
+            Dinner: 'Chicken Stir-Fry with Rice',
+            Snack: 'Chips, Guacamole & Pico de Gallo'
+          },
+          Friday: {
+            Breakfast: 'Greek Yogurt Berry Parfait & Granola',
+            Lunch: 'Tuna Melt Sandwiches & Chips',
+            Dinner: 'Classic Beef Burgers & Fries',
+            Snack: 'Apple Slices with Peanut Butter & Trail Mix'
+          },
+          Saturday: {
+            Breakfast: 'Pancakes & Breakfast Sausage',
+            Lunch: 'Turkey Avocado Club Wraps',
+            Dinner: 'Carne Asada Burritos',
+            Snack: 'Chips, Guacamole & Pico de Gallo'
+          },
+          Sunday: {
+            Breakfast: 'Scrambled Eggs, Bacon & Toast',
+            Lunch: 'Chicken Caesar Salad',
+            Dinner: 'Creamy Chicken Alfredo Pasta',
+            Snack: 'Apple Slices with Peanut Butter & Trail Mix'
+          }
+        };
+
+        const sched = {};
+        for (const d of DAYS) {
+          sched[d] = {};
+          for (const m of MEAL_TYPES) {
+            sched[d][m] = {
+              dish: preset[d]?.[m] || '',
+              portions: householdSize
+            };
+          }
+        }
+        return sched;
+      }
+
+      function cloneData(val) {
+        return JSON.parse(JSON.stringify(val));
+      }
+
+      function inferAllergensForRecipe(recipe) {
+        const set = new Set(Array.isArray(recipe?.allergens) ? recipe.allergens : []);
+        const text = [
+          recipe?.name || '',
+          ...(Array.isArray(recipe?.ingredients) ? recipe.ingredients.map((i) => `${i.name || ''} ${i.unit || ''}`) : [])
+        ].join(' ').toLowerCase();
+
+        if (/(milk|cheese|butter|cream|yogurt|cheddar|mozzarella|ricotta|parmesan|jack|alfredo|mac & cheese|quesadilla|omelet|ice cream)/.test(text)) {
+          set.add('Dairy');
+        }
+        if (/(spaghetti|pasta|fettuccine|lasagna|noodle|tortilla|flour|bread|bun|wrap|crouton|brioche|sourdough|breadcrumb|cracker|pancake|biscuit|ziti|pita|bagel|toast|granola)/.test(text)) {
+          set.add('Gluten');
+        }
+        if (/\beggs?\b|omelet|mayonnaise|pancake|meatloaf|cornbread|fried rice/.test(text)) {
+          set.add('Eggs');
+        }
+        if (/peanut/.test(text)) {
+          set.add('Peanuts');
+        }
+        if (/(almond|walnut|pecan|cashew|pistachio|hazelnut|trail mix)/.test(text)) {
+          set.add('Tree Nuts');
+        }
+        if (/(soy sauce|tofu|edamame|teriyaki)/.test(text)) {
+          set.add('Soy');
+        }
+        if (/(salmon|tuna|cod|fish|anchov|caesar dressing)/.test(text)) {
+          set.add('Fish');
+        }
+        if (/(shrimp|prawn|crab|lobster|clam|mussel|scallop|shellfish)/.test(text)) {
+          set.add('Shellfish');
+        }
+        if (/sesame/.test(text)) {
+          set.add('Sesame');
+        }
+        return Array.from(set);
+      }
+
+      function enrichRecipesWithAllergens(recipesMap) {
+        const out = {};
+        for (const [k, r] of Object.entries(recipesMap || {})) {
+          if (!r || typeof r !== 'object') continue;
+          const copy = cloneData(r);
+          copy.allergens = inferAllergensForRecipe(copy);
+          copy.allergyNote = copy.allergens.length
+            ? `Contains ${copy.allergens.join(', ')}`
+            : 'Free of major listed allergens';
+          out[k] = copy;
+        }
+        return out;
+      }
+
+      function getActiveAllergens() {
+        const std = Array.isArray(appState.selectedAllergens) ? appState.selectedAllergens : [];
+        const cust = Array.isArray(appState.customAllergens) ? appState.customAllergens : [];
+        return Array.from(new Set([...std, ...cust].map((x) => String(x || '').trim()).filter(Boolean)));
+      }
+
+      function getRecipeAllergenConflicts(recipe) {
+        if (!recipe) return [];
+        const active = getActiveAllergens();
+        if (!active.length) return [];
+
+        const recAllergens = new Set((recipe.allergens || []).map((a) => String(a).toLowerCase()));
+        const ingBlob = (recipe.ingredients || []).map((i) => `${i.name || ''} ${i.unit || ''}`).join(' ').toLowerCase();
+        const titleBlob = String(recipe.name || '').toLowerCase();
+
+        const conflicts = [];
+        for (const a of active) {
+          const low = a.toLowerCase();
+          if (recAllergens.has(low) || ingBlob.includes(low) || titleBlob.includes(low)) {
+            conflicts.push(a);
+          }
+        }
+        return conflicts;
+      }
+
+      function getGroceryItemAllergenConflicts(item) {
+        const active = getActiveAllergens();
+        if (!active.length || !item) return [];
+        const blob = `${item.name || ''} ${item.aisle || ''}`.toLowerCase();
+        return active.filter((a) => {
+          const low = a.toLowerCase();
+          if (blob.includes(low)) return true;
+          if (low === 'gluten' && /(bread|bun|tortilla|wrap|pasta|spaghetti|noodle|cracker|crouton|breadcrumb|pancake|biscuit|sourdough)/.test(blob)) return true;
+          if (low === 'dairy' && /(cheese|milk|butter|cream|yogurt|parmesan|cheddar|mozzarella|ricotta|alfredo)/.test(blob)) return true;
+          if (low === 'eggs' && /\beggs?\b/.test(blob)) return true;
+          if (low === 'fish' && /(salmon|tuna|cod|fish)/.test(blob)) return true;
+          if (low === 'shellfish' && /(shrimp|crab|lobster|clam|shellfish)/.test(blob)) return true;
+          if (low === 'soy' && /(soy|teriyaki)/.test(blob)) return true;
+          return false;
+        });
+      }
+
+      function findSafeReplacementDish(mealCategory, currentDishName) {
+        const names = Object.keys(appState.recipes).filter((n) => n !== currentDishName);
+        const safeSameCat = names.find((n) => {
+          const r = appState.recipes[n];
+          return (r.mealCategory || 'Dinner') === mealCategory && getRecipeAllergenConflicts(r).length === 0;
+        });
+        if (safeSameCat) return safeSameCat;
+        const safeAny = names.find((n) => getRecipeAllergenConflicts(appState.recipes[n]).length === 0);
+        return safeAny || '';
+      }
+
+      function syncDietaryTextWithAllergens() {
+        const active = getActiveAllergens();
+        if (!active.length) {
+          if (!appState.dietary || /^Allergy-Free:/i.test(appState.dietary)) {
+            appState.dietary = 'No Allergies';
+          }
+        } else {
+          appState.dietary = `Allergy-Free: ${active.join(', ')}`;
+        }
+      }
+
+      function clampNum(v, min, max, def) {
+        const n = parseInt(v, 10);
+        return Number.isNaN(n) ? def : Math.min(max, Math.max(min, n));
+      }
+
+      function createDefaultState() {
+        const householdSize = 4;
+        return {
+          activeTab: 'planner',
+          selectedDay: 'Monday',
+          dietary: 'No Allergies',
+          selectedAllergens: [],
+          customAllergens: [],
+          hideConflictingDropdown: false,
+          hideConflictingRecipes: false,
+          hideAllergenGroceries: false,
+          householdSize,
+          recipes: enrichRecipesWithAllergens(DEFAULT_RECIPES),
+          schedule: buildSchedule(householdSize),
+          checked: {},
+          aisleFilter: 'ALL',
+          storeFilter: 'ALL'
+        };
+      }
+
+      let appState = loadSavedState();
+      let recipeCatFilter = 'ALL';
+      let recipeSearchFilter = '';
+      let builderDraft = null;
+      let pwaStatusMessage = 'Self-contained mode active';
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          const hSize = clampNum(parsed.householdSize, 1, 25, 4);
+          const recipes = enrichRecipesWithAllergens({
+            ...def.recipes,
+            ...(parsed.recipes && typeof parsed.recipes === 'object' ? parsed.recipes : {})
+          });
+
+          const schedule = {};
+          for (const d of DAYS) {
+            schedule[d] = {};
+            for (const m of MEAL_TYPES) {
+              const s = parsed.schedule?.[d]?.[m];
+              const dish = typeof s?.dish === 'string' && (s.dish === '' || recipes[s.dish])
+                ? s.dish
+                : def.schedule[d][m].dish;
+              schedule[d][m] = {
+                dish,
+                portions: clampNum(s?.portions, 1, 25, hSize)
+              };
+            }
+          }
+
+          return {
+            activeTab: ['planner', 'groceries', 'recipes', 'export'].includes(parsed.activeTab) ? parsed.activeTab : 'planner',
+            selectedDay: DAYS.includes(parsed.selectedDay) ? parsed.selectedDay : 'Monday',
+            dietary: typeof parsed.dietary === 'string' && parsed.dietary.trim() ? parsed.dietary : 'No Allergies',
+            selectedAllergens: Array.isArray(parsed.selectedAllergens) ? parsed.selectedAllergens : [],
+            customAllergens: Array.isArray(parsed.customAllergens) ? parsed.customAllergens : [],
+            hideConflictingDropdown: Boolean(parsed.hideConflictingDropdown),
+            hideConflictingRecipes: Boolean(parsed.hideConflictingRecipes),
+            hideAllergenGroceries: Boolean(parsed.hideAllergenGroceries),
+            householdSize: hSize,
+            recipes,
+            schedule,
+            checked: parsed.checked && typeof parsed.checked === 'object' ? parsed.checked : {},
+            aisleFilter: typeof parsed.aisleFilter === 'string' ? parsed.aisleFilter : 'ALL',
+            storeFilter: typeof parsed.storeFilter === 'string' ? parsed.storeFilter : 'ALL'
+          };
+        } catch (err) {
+          console.warn('localStorage read fallback:', err);
+          return createDefaultState();
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          const badge = document.getElementById('save-status-badge');
+          if (badge) {
+            badge.textContent = `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+          }
+        } catch (err) {
+          console.error('localStorage save error:', err);
+          showToast('Storage full or restricted; session kept in memory.', 'warning');
+        }
+      }
+
+      function showToast(msg, tone = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const div = document.createElement('div');
+        div.className = `toast-banner ${tone}`;
+        div.textContent = msg;
+        container.appendChild(div);
+        setTimeout(() => {
+          div.style.opacity = '0';
+          setTimeout(() => div.remove(), 220);
+        }, 2800);
+      }
+
+      // =====================================================================
+      // DYNAMIC WEB APP MANIFEST & SERVICE WORKER VIA BLOB URLS
+      // =====================================================================
+      function initPwaManifestAndServiceWorker() {
+        try {
+          const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+            <rect width="180" height="180" rx="40" fill="#248a3d"/>
+            <path d="M90 142V76" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M90 76C90 48 60 28 32 28c0 30 24 54 58 48Z" fill="#ffffff"/>
+            <path d="M90 76c0-28 30-48 58-48 0 30-24 54-58 48Z" fill="#bbf7d0"/>
+            <rect x="38" y="138" width="104" height="10" rx="5" fill="#ffffff"/>
+          </svg>`;
+          const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+          const appleLink = document.getElementById('dynamic-apple-icon');
+          if (appleLink) appleLink.href = iconDataUrl;
+
+          const manifestObj = {
+            name: 'MealPlan iOS — Weekly Meal Planner & Smart Grocery List',
+            short_name: 'MealPlan iOS',
+            description: 'Self-contained Monday–Sunday meal planner with 1–25 household multiplier and consolidated grocery list.',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#f2f2f7',
+            theme_color: '#f2f2f7',
+            icons: [
+              {
+                src: iconDataUrl,
+                sizes: '180x180',
+                type: 'image/svg+xml',
+                purpose: 'any maskable'
+              }
+            ]
+          };
+
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.getElementById('dynamic-manifest-link');
+          if (manifestLink) manifestLink.href = manifestUrl;
+
+          const isHttpContext = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+          if (isHttpContext && 'serviceWorker' in navigator) {
+            const swCode = `
+              const CACHE_NAME = 'mealplan-ios-sw-v1';
+              self.addEventListener('install', (event) => {
+                event.waitUntil(self.skipWaiting());
+              });
+              self.addEventListener('activate', (event) => {
+                event.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', (event) => {
+                if (event.request.method !== 'GET') return;
+                event.respondWith(
+                  caches.match(event.request).then((cached) => {
+                    if (cached) return cached;
+                    return fetch(event.request).then((resp) => {
+                      if (resp && resp.status === 200 && resp.type === 'basic') {
+                        const copy = resp.clone();
+                        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+                      }
+                      return resp;
+                    }).catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
+                  })
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl)
+              .then(() => {
+                pwaStatusMessage = 'Manifest + Service Worker active • Ready for Home Screen';
+              })
+              .catch(() => {
+                pwaStatusMessage = 'Manifest ready • Local storage active';
+              });
+          } else {
+            pwaStatusMessage = 'Opened via file:// — Manifest & localStorage active (use Share → Add to Home Screen in Safari)';
+          }
+        } catch (err) {
+          console.warn('PWA init note:', err);
+          pwaStatusMessage = 'Local mode active';
+        }
+      }
+
+      // =====================================================================
+      // QUANTITY FORMATTING, UNIT NORMALIZATION & AISLE/STORE GUESSING
+      // =====================================================================
+      function formatQty(num) {
+        if (!Number.isFinite(num) || num <= 0) return '0';
+        const fracs = [
+          { v: 0.125, l: '1/8' },
+          { v: 0.25, l: '1/4' },
+          { v: 0.333, l: '1/3' },
+          { v: 0.5, l: '1/2' },
+          { v: 0.667, l: '2/3' },
+          { v: 0.75, l: '3/4' }
+        ];
+        const whole = Math.floor(num);
+        const rem = num - whole;
+        for (const f of fracs) {
+          if (Math.abs(rem - f.v) < 0.035) {
+            return whole > 0 ? `${whole} ${f.l}` : f.l;
+          }
+        }
+        if (Math.abs(rem - 1) < 0.035) return String(whole + 1);
+        const r = Math.round(num * 100) / 100;
+        return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/\.?0+$/, '');
+      }
+
+      function normUnit(u) {
+        const s = (u || 'unit').trim().toLowerCase();
+        const map = {
+          lbs: 'lb', pound: 'lb', pounds: 'lb',
+          ounce: 'oz', ounces: 'oz',
+          cups: 'cup', tablespoon: 'tbsp', tablespoons: 'tbsp',
+          teaspoon: 'tsp', teaspoons: 'tsp', clove: 'cloves',
+          boxes: 'box', cans: 'can', jars: 'jar', bags: 'bag',
+          packets: 'packet', bottles: 'bottle', bunches: 'bunch',
+          heads: 'head', pints: 'pint', packs: 'pack',
+          stalk: 'stalks', slice: 'slices'
+        };
+        return map[s] || s;
+      }
+
+      function pluralUnit(u, qty) {
+        const base = normUnit(u);
+        if (qty > 1) {
+          const p = {
+            cup: 'cups', can: 'cans', box: 'boxes', jar: 'jars',
+            bag: 'bags', packet: 'packets', bottle: 'bottles',
+            bunch: 'bunches', head: 'heads', pint: 'pints', pack: 'packs'
+          };
+          return p[base] || base;
+        }
+        return base;
+      }
+
+      function guessAisle(name) {
+        const n = (name || '').toLowerCase();
+        if (/(chicken|beef|pork|steak|turkey|salmon|shrimp|fish|lamb|bacon|sausage|chorizo|tuna)/.test(n)) return 'Meat & Seafood';
+        if (/(milk|cheese|butter|cream|yogurt|egg|cheddar|mozzarella|ricotta|parmesan|jack)/.test(n)) return 'Dairy & Eggs';
+        if (/(frozen|fries)/.test(n)) return 'Frozen';
+        if (/(tortilla|bread|bun|wrap|crouton|brioche|sourdough)/.test(n)) return 'Bakery';
+        if (/(marinara|alfredo|salsa|olive|tomato sauce|broth|beans|tuna|can)/.test(n)) return 'Canned & Jarred';
+        if (/(oil|seasoning|sauce|mayonnaise|ketchup|syrup|honey|dressing|sesame)/.test(n)) return 'Spices & Condiments';
+        if (/(spaghetti|pasta|fettuccine|lasagna|noodle|rice|granola|breadcrumb|cracker|chip|trail mix|peanut butter|cornbread|pancake)/.test(n)) return 'Pantry & Grains';
+        if (/(mushroom|onion|garlic|pepper|tomato|avocado|lettuce|berry|berries|strawberr|blueberr|lemon|lime|apple|carrot|potato|broccoli|asparagus|cilantro|parsley|celery|jalapeno|coleslaw|pico)/.test(n)) return 'Produce';
+        return 'Pantry & Grains';
+      }
+
+      function guessStores(aisle) {
+        if (aisle === 'Meat & Seafood') return ['Safeway', "Trader Joe's", 'Lucky', 'Cardenas Markets'];
+        if (aisle === 'Produce') return ['Safeway', "Trader Joe's", 'Whole Foods Market', 'Cardenas Markets'];
+        if (aisle === 'Dairy & Eggs') return ['Safeway', "Trader Joe's", 'Target', 'Lucky'];
+        return ['Safeway', "Trader Joe's", 'Target', 'Lucky'];
+      }
+
+      function populate1to25Select(selectEl, selected) {
+        if (!selectEl) return;
+        selectEl.innerHTML = '';
+        for (let i = 1; i <= 25; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = i === 1 ? '1 person' : `${i} people`;
+          if (i === selected) opt.selected = true;
+          selectEl.appendChild(opt);
+        }
+      }
+
+      // =====================================================================
+      // CONSOLIDATED GROCERY AGGREGATION
+      // =====================================================================
+      function computeGroceries() {
+        const map = new Map();
+        for (const day of DAYS) {
+          for (const meal of MEAL_TYPES) {
+            const slot = appState.schedule[day][meal];
+            const recipe = slot.dish ? appState.recipes[slot.dish] : null;
+            if (!recipe) continue;
+            const portions = clampNum(slot.portions, 1, 25, appState.householdSize);
+            const scale = portions / Math.max(1, recipe.baseServings || 4);
+
+            for (const ing of recipe.ingredients) {
+              const name = (ing.name || '').trim();
+              if (!name) continue;
+              const unit = normUnit(ing.unit);
+              const key = `${name.toLowerCase()}__${unit}`;
+              const qty = (Number(ing.qty) || 0) * scale;
+              const aisle = ing.aisle || guessAisle(name);
+              const stores = Array.isArray(ing.stores) && ing.stores.length ? ing.stores : guessStores(aisle);
+
+              if (!map.has(key)) {
+                map.set(key, {
+                  key,
+                  name,
+                  unit,
+                  qty: 0,
+                  aisle,
+                  stores: new Set(stores),
+                  usedIn: new Set()
+                });
+              }
+              const entry = map.get(key);
+              entry.qty += qty;
+              stores.forEach((s) => entry.stores.add(s));
+              entry.usedIn.add(`${day.slice(0, 3)} ${meal}`);
+            }
+          }
+        }
+        return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      // =====================================================================
+      // RENDERING VIEWS
+      // =====================================================================
+      function renderHeaderAndTabs() {
+        const activeAllergens = getActiveAllergens();
+        const allergyLabel = activeAllergens.length ? `Allergy-Free: ${activeAllergens.join(', ')}` : appState.dietary;
+
+        document.getElementById('header-subtitle').textContent =
+          `${allergyLabel} • ${appState.householdSize} ${appState.householdSize === 1 ? 'Person' : 'People'} • Mon–Sun`;
+
+        populate1to25Select(document.getElementById('household-size-select'), appState.householdSize);
+        document.getElementById('dietary-input').value = appState.dietary;
+        document.getElementById('sync-all-num').textContent = String(appState.householdSize);
+
+        const badge = document.getElementById('allergy-summary-badge');
+        if (activeAllergens.length) {
+          badge.className = 'warn-pill';
+          badge.textContent = `Avoiding ${activeAllergens.length} (${activeAllergens.join(', ')})`;
+        } else {
+          badge.className = 'status-pill';
+          badge.textContent = 'No Allergies';
+        }
+
+        const chipGrid = document.getElementById('household-allergy-chips');
+        chipGrid.innerHTML = '';
+
+        const noAllergyChip = document.createElement('button');
+        noAllergyChip.type = 'button';
+        noAllergyChip.className = `allergy-toggle-chip safe-preset ${activeAllergens.length === 0 ? 'active' : ''}`;
+        noAllergyChip.textContent = 'No Allergies';
+        noAllergyChip.addEventListener('click', () => {
+          appState.selectedAllergens = [];
+          appState.customAllergens = [];
+          appState.dietary = 'No Allergies';
+          persistState();
+          renderAll();
+          showToast('Reset to No Allergies.', 'success');
+        });
+        chipGrid.appendChild(noAllergyChip);
+
+        for (const allergen of MAJOR_ALLERGENS) {
+          const isSelected = appState.selectedAllergens.includes(allergen);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `allergy-toggle-chip ${isSelected ? 'active' : ''}`;
+          btn.textContent = isSelected ? `✕ ${allergen}` : allergen;
+          btn.addEventListener('click', () => {
+            if (isSelected) {
+              appState.selectedAllergens = appState.selectedAllergens.filter((x) => x !== allergen);
+            } else {
+              appState.selectedAllergens = [...appState.selectedAllergens, allergen];
+            }
+            syncDietaryTextWithAllergens();
+            persistState();
+            renderAll();
+          });
+          chipGrid.appendChild(btn);
+        }
+
+        for (const cust of appState.customAllergens) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'allergy-toggle-chip active';
+          btn.textContent = `✕ ${cust}`;
+          btn.addEventListener('click', () => {
+            appState.customAllergens = appState.customAllergens.filter((x) => x !== cust);
+            syncDietaryTextWithAllergens();
+            persistState();
+            renderAll();
+          });
+          chipGrid.appendChild(btn);
+        }
+
+        document.getElementById('hide-conflicting-dropdown-check').checked = Boolean(appState.hideConflictingDropdown);
+        document.getElementById('hide-conflicting-recipes-check').checked = Boolean(appState.hideConflictingRecipes);
+        document.getElementById('hide-allergen-groceries-check').checked = Boolean(appState.hideAllergenGroceries);
+
+        let slots = 0;
+        let portionsTotal = 0;
+        let conflictSlots = 0;
+        for (const d of DAYS) {
+          for (const m of MEAL_TYPES) {
+            const s = appState.schedule[d][m];
+            const rec = s.dish ? appState.recipes[s.dish] : null;
+            if (rec) {
+              slots++;
+              portionsTotal += clampNum(s.portions, 1, 25, appState.householdSize);
+              if (getRecipeAllergenConflicts(rec).length > 0) conflictSlots++;
+            }
+          }
+        }
+        const metaEl = document.getElementById('planned-meals-count');
+        metaEl.textContent = String(slots);
+        document.getElementById('total-portions-count').textContent = String(portionsTotal);
+        if (conflictSlots > 0) {
+          metaEl.insertAdjacentHTML('afterend', ` • <strong style="color:var(--ios-amber-dark);">${conflictSlots} allergy conflict${conflictSlots > 1 ? 's' : ''}</strong>`);
+        }
+
+        const allGroc = computeGroceries();
+        document.getElementById('nav-grocery-badge').textContent = String(allGroc.length);
+
+        const hhSec = document.getElementById('household-section');
+        hhSec.classList.toggle('hidden', appState.activeTab === 'recipes' || appState.activeTab === 'export');
+
+        ['planner', 'groceries', 'recipes', 'export'].forEach((tab) => {
+          document.getElementById(`panel-${tab}`).classList.toggle('hidden', appState.activeTab !== tab);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === appState.activeTab);
+        });
+      }
+
+      function renderDayPills() {
+        const strip = document.getElementById('day-pills');
+        strip.innerHTML = '';
+
+        for (const day of DAYS) {
+          const active = appState.selectedDay === day;
+          let count = 0;
+          for (const m of MEAL_TYPES) {
+            if (appState.schedule[day][m].dish && appState.recipes[appState.schedule[day][m].dish]) count++;
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = `day-pill ${active ? 'active' : ''}`;
+          btn.innerHTML = `<span>${day.slice(0, 3)}</span><span class="day-pill-sub">${count}/4</span>`;
+          btn.addEventListener('click', () => {
+            appState.selectedDay = day;
+            persistState();
+            renderDayPills();
+            renderDaySlots();
+          });
+          strip.appendChild(btn);
+        }
+      }
+
+      function renderDaySlots() {
+        const day = appState.selectedDay;
+        document.getElementById('active-day-title').textContent = day;
+        const container = document.getElementById('day-meal-slots');
+        container.innerHTML = '';
+
+        const sortedDishNames = Object.keys(appState.recipes).sort((a, b) => a.localeCompare(b));
+
+        for (const meal of MEAL_TYPES) {
+          const slot = appState.schedule[day][meal];
+          const recipe = slot.dish && appState.recipes[slot.dish] ? appState.recipes[slot.dish] : null;
+          const portions = clampNum(slot.portions, 1, 25, appState.householdSize);
+          const scale = recipe ? portions / Math.max(1, recipe.baseServings || 4) : 1;
+
+          const card = document.createElement('div');
+          card.className = 'ios-card';
+
+          const top = document.createElement('div');
+          top.className = 'meal-slot-top';
+
+          const title = document.createElement('div');
+          title.className = 'meal-slot-title';
+          title.textContent = meal;
+
+          const controls = document.createElement('div');
+          controls.className = 'meal-slot-controls';
+
+          const pSelect = document.createElement('select');
+          pSelect.className = 'ios-select';
+          pSelect.style.minHeight = '34px';
+          pSelect.style.padding = '4px 8px';
+          pSelect.style.fontSize = '12px';
+          for (let p = 1; p <= 25; p++) {
+            const opt = document.createElement('option');
+            opt.value = String(p);
+            opt.textContent = `${p} ${p === 1 ? 'person' : 'people'}`;
+            if (p === portions) opt.selected = true;
+            pSelect.appendChild(opt);
+          }
+          pSelect.addEventListener('change', () => {
+            appState.schedule[day][meal].portions = clampNum(pSelect.value, 1, 25, appState.householdSize);
+            persistState();
+            renderHeaderAndTabs();
+            renderDaySlots();
+          });
+          controls.appendChild(pSelect);
+
+          if (recipe) {
+            const scaleBadge = document.createElement('span');
+            scaleBadge.className = 'scale-tag';
+            scaleBadge.textContent = `${scale.toFixed(2)}x`;
+            controls.appendChild(scaleBadge);
+          }
+
+          top.appendChild(title);
+          top.appendChild(controls);
+          card.appendChild(top);
+
+          // Dish selector grouped by meal category (<optgroup>)
+          const dishSelect = document.createElement('select');
+          dishSelect.className = 'meal-dish-select';
+          const emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = '— Choose a dish —';
+          if (!recipe) emptyOpt.selected = true;
+          dishSelect.appendChild(emptyOpt);
+
+          for (const catGroup of MEAL_TYPES) {
+            const groupDishes = sortedDishNames.filter((dName) => {
+              const recObj = appState.recipes[dName];
+              if ((recObj.mealCategory || 'Dinner') !== catGroup) return false;
+              const dConflicts = getRecipeAllergenConflicts(recObj);
+              if (appState.hideConflictingDropdown && dConflicts.length > 0 && slot.dish !== dName) {
+                return false;
+              }
+              return true;
+            });
+
+            if (groupDishes.length > 0) {
+              const optgroup = document.createElement('optgroup');
+              optgroup.label = catGroup;
+              for (const dName of groupDishes) {
+                const recObj = appState.recipes[dName];
+                const dConflicts = getRecipeAllergenConflicts(recObj);
+                const opt = document.createElement('option');
+                opt.value = dName;
+                const flagSuffix = dConflicts.length > 0 ? ` — Contains: ${dConflicts.join(', ')}` : '';
+                opt.textContent = `${dName}${flagSuffix}`;
+                if (slot.dish === dName) opt.selected = true;
+                optgroup.appendChild(opt);
+              }
+              dishSelect.appendChild(optgroup);
+            }
+          }
+
+          dishSelect.addEventListener('change', () => {
+            appState.schedule[day][meal].dish = dishSelect.value;
+            persistState();
+            renderHeaderAndTabs();
+            renderDayPills();
+            renderDaySlots();
+          });
+          card.appendChild(dishSelect);
+
+          // Conflict Warning Banner + One-Tap Safe Swap / Clear
+          const activeConflicts = recipe ? getRecipeAllergenConflicts(recipe) : [];
+          if (recipe && activeConflicts.length > 0) {
+            const banner = document.createElement('div');
+            banner.className = 'conflict-banner';
+            const swapDish = findSafeReplacementDish(meal, recipe.name);
+            banner.innerHTML = `
+              <div>
+                <strong>Allergy Conflict:</strong> Contains <strong>${escapeHtml(activeConflicts.join(', '))}</strong>
+              </div>
+              <div style="display:flex;gap:6px;">
+                ${swapDish ? `<button type="button" class="ios-btn ios-btn-green swap-safe-btn" style="min-height:32px;padding:4px 10px;font-size:11px;">Swap: ${escapeHtml(swapDish.slice(0, 22))}${swapDish.length > 22 ? '…' : ''}</button>` : ''}
+                <button type="button" class="ios-btn ios-btn-danger-soft clear-conflict-btn" style="min-height:32px;padding:4px 10px;font-size:11px;">Clear</button>
+              </div>
+            `;
+            const swapBtn = banner.querySelector('.swap-safe-btn');
+            if (swapBtn && swapDish) {
+              swapBtn.addEventListener('click', () => {
+                appState.schedule[day][meal].dish = swapDish;
+                persistState();
+                renderAll();
+                showToast(`Swapped ${meal} to safe dish "${swapDish}".`, 'success');
+              });
+            }
+            banner.querySelector('.clear-conflict-btn').addEventListener('click', () => {
+              appState.schedule[day][meal].dish = '';
+              persistState();
+              renderAll();
+              showToast(`Cleared conflicting ${meal} on ${day}.`, 'info');
+            });
+            card.appendChild(banner);
+          }
+
+          if (recipe) {
+            const preview = document.createElement('div');
+            preview.className = 'scaled-preview';
+            preview.innerHTML = `<div class="scaled-preview-title">Scaled Ingredients (${portions} ${portions === 1 ? 'person' : 'people'})</div>`;
+            const ul = document.createElement('ul');
+            ul.className = 'scaled-list';
+            for (const ing of recipe.ingredients) {
+              const q = (Number(ing.qty) || 0) * scale;
+              const li = document.createElement('li');
+              li.innerHTML = `
+                <span>${escapeHtml(ing.name)}</span>
+                <span class="scaled-qty">${escapeHtml(formatQty(q))} ${escapeHtml(pluralUnit(ing.unit, q))}</span>
+              `;
+              ul.appendChild(li);
+            }
+            preview.appendChild(ul);
+            card.appendChild(preview);
+          }
+
+          container.appendChild(card);
+        }
+      }
+
+      function renderGroceryView() {
+        const aisleSel = document.getElementById('grocery-aisle-select');
+        const storeSel = document.getElementById('grocery-store-select');
+        const container = document.getElementById('grocery-groups-container');
+
+        const prevAisle = appState.aisleFilter;
+        aisleSel.innerHTML = '<option value="ALL">All Grocery Aisles</option>';
+        for (const a of AISLES) {
+          const opt = document.createElement('option');
+          opt.value = a;
+          opt.textContent = a;
+          if (a === prevAisle) opt.selected = true;
+          aisleSel.appendChild(opt);
+        }
+        storeSel.value = appState.storeFilter;
+
+        const allItems = computeGroceries();
+        const filtered = allItems.filter((item) => {
+          const okAisle = appState.aisleFilter === 'ALL' || item.aisle === appState.aisleFilter;
+          const okStore = appState.storeFilter === 'ALL' || item.stores.has(appState.storeFilter);
+          const itemConflicts = getGroceryItemAllergenConflicts(item);
+          const okAllergy = !appState.hideAllergenGroceries || itemConflicts.length === 0;
+          return okAisle && okStore && okAllergy;
+        });
+
+        const total = filtered.length;
+        const done = filtered.filter((i) => Boolean(appState.checked[i.key])).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById('grocery-progress-text').textContent = `${done} / ${total} done`;
+        document.getElementById('grocery-progress-fill').style.width = `${pct}%`;
+
+        buildFormattedPrintSheet(filtered);
+
+        container.innerHTML = '';
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="ios-card" style="text-align:center;color:var(--ios-secondary);font-size:13px;">
+              No ingredients match your current filters.
+            </div>
+          `;
+          return;
+        }
+
+        const targetAisles = appState.aisleFilter === 'ALL' ? AISLES : [appState.aisleFilter];
+        for (const aisle of targetAisles) {
+          const groupItems = filtered.filter((i) => i.aisle === aisle);
+          if (groupItems.length === 0) continue;
+
+          const card = document.createElement('div');
+          card.className = 'grocery-group-card';
+          card.innerHTML = `
+            <div class="grocery-group-header">
+              <span>${escapeHtml(aisle)}</span>
+              <span>${groupItems.length}</span>
+            </div>
+          `;
+
+          const ul = document.createElement('ul');
+          ul.className = 'grocery-ul';
+
+          for (const item of groupItems) {
+            const isChecked = Boolean(appState.checked[item.key]);
+            const itemConflicts = getGroceryItemAllergenConflicts(item);
+            const li = document.createElement('li');
+            li.className = 'grocery-li';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = isChecked;
+            cb.className = 'grocery-checkbox';
+            cb.addEventListener('change', () => {
+              appState.checked[item.key] = cb.checked;
+              persistState();
+              renderGroceryView();
+            });
+
+            const main = document.createElement('div');
+            main.className = 'grocery-item-main';
+            main.innerHTML = `
+              <div>
+                <span class="grocery-item-qty ${isChecked ? 'checked-text' : ''}">
+                  ${escapeHtml(formatQty(item.qty))} ${escapeHtml(pluralUnit(item.unit, item.qty))}
+                </span>
+                <span class="grocery-item-name ${isChecked ? 'checked-text' : ''}">
+                  ${escapeHtml(item.name)}
+                </span>
+                ${itemConflicts.length ? `<span class="flag-tag" style="margin-left:6px;">Allergy: ${escapeHtml(itemConflicts.join(', '))}</span>` : ''}
+              </div>
+              <div class="store-chips">
+                ${Array.from(item.stores).map((s) => `<span class="store-chip">${escapeHtml(s)}</span>`).join('')}
+              </div>
+            `;
+
+            li.appendChild(cb);
+            li.appendChild(main);
+            ul.appendChild(li);
+          }
+
+          card.appendChild(ul);
+          container.appendChild(card);
+        }
+      }
+
+      function buildFormattedPrintSheet(items) {
+        const sheet = document.getElementById('formatted-print-sheet');
+        if (!sheet) return;
+        const activeAllergens = getActiveAllergens();
+        const allergyText = activeAllergens.length ? `Allergy-Free: ${activeAllergens.join(', ')}` : escapeHtml(appState.dietary);
+
+        const mealSummary = [];
+        for (const d of DAYS) {
+          const dayMeals = [];
+          for (const m of MEAL_TYPES) {
+            const s = appState.schedule[d][m];
+            if (s.dish && appState.recipes[s.dish]) {
+              dayMeals.push(`${m}: ${s.dish} (${s.portions}p)`);
+            }
+          }
+          if (dayMeals.length) mealSummary.push(`${d.slice(0, 3)}: ${dayMeals.join(', ')}`);
+        }
+
+        let groupsHtml = '';
+        for (const aisle of AISLES) {
+          const gItems = items.filter((i) => i.aisle === aisle);
+          if (!gItems.length) continue;
+          groupsHtml += `
+            <div class="pdf-aisle-block">
+              <div class="pdf-aisle-title">${escapeHtml(aisle)} (${gItems.length})</div>
+              ${gItems.map((it) => {
+                const c = getGroceryItemAllergenConflicts(it);
+                return `
+                <div class="pdf-item-row">
+                  <div>
+                    <span class="pdf-item-qty">${escapeHtml(formatQty(it.qty))} ${escapeHtml(pluralUnit(it.unit, it.qty))}</span>
+                    <strong>${escapeHtml(it.name)}</strong>
+                    ${c.length ? `<span style="color:#dc2626;font-weight:700;margin-left:6px;">[Flagged: ${escapeHtml(c.join(', '))}]</span>` : ''}
+                  </div>
+                  <div class="pdf-item-stores">${escapeHtml(Array.from(it.stores).join(', '))}</div>
+                </div>
+              `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        sheet.innerHTML = `
+          <div class="pdf-print-header">
+            <h1 class="pdf-print-title">MealPlan iOS — Weekly Grocery List</h1>
+            <p class="pdf-print-meta">
+              Household Size: <strong>${appState.householdSize}</strong> • Dietary / Allergies: <strong>${allergyText}</strong> • Items: <strong>${items.length}</strong> • Date: ${new Date().toLocaleDateString()}
+            </p>
+            <p class="pdf-print-meals">${escapeHtml(mealSummary.join(' | '))}</p>
+          </div>
+          ${groupsHtml || '<p>No grocery items selected.</p>'}
+        `;
+      }
+
+      function renderRecipesView() {
+        const allRecipesList = Object.values(appState.recipes);
+        const counts = {
+          ALL: allRecipesList.length,
+          Dinner: allRecipesList.filter((r) => (r.mealCategory || 'Dinner') === 'Dinner').length,
+          Lunch: allRecipesList.filter((r) => (r.mealCategory || 'Dinner') === 'Lunch').length,
+          Breakfast: allRecipesList.filter((r) => (r.mealCategory || 'Dinner') === 'Breakfast').length,
+          Snack: allRecipesList.filter((r) => (r.mealCategory || 'Dinner') === 'Snack').length
+        };
+
+        document.querySelectorAll('.cat-pill').forEach((pill) => {
+          const cat = pill.getAttribute('data-rcat') || 'ALL';
+          const label = cat === 'ALL' ? 'All' : cat;
+          pill.textContent = `${label} (${counts[cat] ?? 0})`;
+          pill.classList.toggle('active', cat === recipeCatFilter);
+        });
+
+        const list = document.getElementById('recipes-list-container');
+        const q = recipeSearchFilter.trim().toLowerCase();
+        const names = Object.keys(appState.recipes)
+          .sort((a, b) => a.localeCompare(b))
+          .filter((n) => {
+            const r = appState.recipes[n];
+            const catOk = recipeCatFilter === 'ALL' || (r.mealCategory || 'Dinner') === recipeCatFilter;
+            if (!catOk) return false;
+            const conflicts = getRecipeAllergenConflicts(r);
+            if (appState.hideConflictingRecipes && conflicts.length > 0) return false;
+            if (!q) return true;
+            return (
+              r.name.toLowerCase().includes(q) ||
+              r.ingredients.some((i) => i.name.toLowerCase().includes(q)) ||
+              (r.allergens || []).some((a) => a.toLowerCase().includes(q))
+            );
+          });
+
+        list.innerHTML = '';
+        if (names.length === 0) {
+          list.innerHTML = `
+            <div class="ios-card" style="text-align:center;color:var(--ios-secondary);font-size:13px;">
+              No meals match the current category, search, or allergy filter.
+            </div>
+          `;
+          return;
+        }
+
+        for (const name of names) {
+          const r = appState.recipes[name];
+          const conflicts = getRecipeAllergenConflicts(r);
+          const recAllergens = r.allergens || [];
+          const card = document.createElement('div');
+          card.className = 'ios-card';
+          card.innerHTML = `
+            <div class="recipe-card-header">
+              <div>
+                <span class="status-pill" style="font-size:10px;">${escapeHtml(r.mealCategory || 'Dinner')} • Base ${r.baseServings}p</span>
+                ${conflicts.length > 0
+                  ? `<span class="flag-tag" style="margin-left:4px;">Contains: ${escapeHtml(conflicts.join(', '))}</span>`
+                  : `<span class="safe-tag" style="margin-left:4px;">Safe for Household</span>`}
+                <h3 class="recipe-title">${escapeHtml(r.name)}</h3>
+                <div style="margin-top:4px;font-size:11px;color:var(--ios-secondary);">
+                  Allergens: ${recAllergens.length ? escapeHtml(recAllergens.join(', ')) : 'None listed'}
+                </div>
+              </div>
+              <button type="button" class="link-action edit-recipe-btn">Edit / Add</button>
+            </div>
+            <div class="recipe-ings-summary">
+              ${r.ingredients.map((i) => `<strong>${escapeHtml(formatQty(i.qty))} ${escapeHtml(pluralUnit(i.unit, i.qty))}</strong> ${escapeHtml(i.name)}`).join(' • ')}
+            </div>
+          `;
+          card.querySelector('.edit-recipe-btn').addEventListener('click', () => {
+            openBuilder(cloneData(r), 'Library Dish');
+          });
+          list.appendChild(card);
+        }
+      }
+
+      // =====================================================================
+      // CUSTOM DISH BUILDER & ONLINE RECIPE LOOKUP WITH LOCAL FALLBACK
+      // =====================================================================
+      function renderBuilderAllergenChips() {
+        const box = document.getElementById('builder-allergen-chips');
+        if (!box || !builderDraft) return;
+        box.innerHTML = '';
+        const selected = new Set(builderDraft.allergens || []);
+        for (const a of MAJOR_ALLERGENS) {
+          const active = selected.has(a);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = `allergy-toggle-chip ${active ? 'active' : ''}`;
+          chip.textContent = active ? `✕ ${a}` : a;
+          chip.addEventListener('click', () => {
+            if (active) selected.delete(a);
+            else selected.add(a);
+            builderDraft.allergens = Array.from(selected);
+            renderBuilderAllergenChips();
+          });
+          box.appendChild(chip);
+        }
+      }
+
+      function openBuilder(recipeObj, tagText = 'Custom Dish') {
+        builderDraft = {
+          name: recipeObj?.name || '',
+          mealCategory: recipeObj?.mealCategory || 'Dinner',
+          baseServings: clampNum(recipeObj?.baseServings, 1, 25, appState.householdSize),
+          allergens: inferAllergensForRecipe(recipeObj || {}),
+          ingredients: Array.isArray(recipeObj?.ingredients) && recipeObj.ingredients.length
+            ? cloneData(recipeObj.ingredients)
+            : [{ name: '', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Safeway', "Trader Joe's", 'Target'] }]
+        };
+
+        document.getElementById('builder-source-tag').textContent = tagText;
+        document.getElementById('builder-dish-name').value = builderDraft.name;
+        document.getElementById('builder-meal-cat').value = builderDraft.mealCategory;
+        document.getElementById('builder-assign-meal').value = builderDraft.mealCategory;
+        document.getElementById('builder-assign-day').value = appState.selectedDay;
+        populate1to25Select(document.getElementById('builder-base-yield'), builderDraft.baseServings);
+
+        renderBuilderIngredients();
+        renderBuilderAllergenChips();
+        document.getElementById('builder-modal').classList.remove('hidden');
+      }
+
+      function closeBuilder() {
+        builderDraft = null;
+        document.getElementById('builder-modal').classList.add('hidden');
+      }
+
+      function renderBuilderIngredients() {
+        const container = document.getElementById('builder-ing-rows');
+        if (!container || !builderDraft) return;
+        container.innerHTML = '';
+
+        builderDraft.ingredients.forEach((ing, idx) => {
+          const row = document.createElement('div');
+          row.className = 'inset-field';
+          row.style.flexDirection = 'column';
+          row.style.alignItems = 'stretch';
+          row.style.gap = '8px';
+
+          const topLine = document.createElement('div');
+          topLine.style.display = 'grid';
+          topLine.style.gridTemplateColumns = '6fr 3fr 3fr';
+          topLine.style.gap = '6px';
+
+          const nIn = document.createElement('input');
+          nIn.type = 'text';
+          nIn.className = 'ios-input';
+          nIn.value = ing.name;
+          nIn.placeholder = 'Ingredient';
+          nIn.addEventListener('input', () => { builderDraft.ingredients[idx].name = nIn.value; });
+
+          const qIn = document.createElement('input');
+          qIn.type = 'number';
+          qIn.className = 'ios-input';
+          qIn.step = 'any';
+          qIn.min = '0.01';
+          qIn.value = String(ing.qty);
+          qIn.addEventListener('input', () => { builderDraft.ingredients[idx].qty = parseFloat(qIn.value) || 1; });
+
+          const uIn = document.createElement('input');
+          uIn.type = 'text';
+          uIn.className = 'ios-input';
+          uIn.value = ing.unit;
+          uIn.placeholder = 'lb/cup';
+          uIn.addEventListener('input', () => { builderDraft.ingredients[idx].unit = uIn.value; });
+
+          topLine.appendChild(nIn);
+          topLine.appendChild(qIn);
+          topLine.appendChild(uIn);
+
+          const botLine = document.createElement('div');
+          botLine.style.display = 'flex';
+          botLine.style.alignItems = 'center';
+          botLine.style.justifyContent = 'space-between';
+
+          const aSel = document.createElement('select');
+          aSel.className = 'ios-select';
+          aSel.style.minHeight = '34px';
+          for (const a of AISLES) {
+            const o = document.createElement('option');
+            o.value = a;
+            o.textContent = a;
+            if (ing.aisle === a) o.selected = true;
+            aSel.appendChild(o);
+          }
+          aSel.addEventListener('change', () => { builderDraft.ingredients[idx].aisle = aSel.value; });
+
+          const remBtn = document.createElement('button');
+          remBtn.type = 'button';
+          remBtn.className = 'link-action';
+          remBtn.style.color = 'var(--ios-red)';
+          remBtn.textContent = 'Remove';
+          remBtn.addEventListener('click', () => {
+            builderDraft.ingredients.splice(idx, 1);
+            if (!builderDraft.ingredients.length) {
+              builderDraft.ingredients.push({ name: '', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Safeway', "Trader Joe's"] });
+            }
+            renderBuilderIngredients();
+          });
+
+          botLine.appendChild(aSel);
+          botLine.appendChild(remBtn);
+
+          row.appendChild(topLine);
+          row.appendChild(botLine);
+          container.appendChild(row);
+        });
+      }
+
+      function saveBuilder() {
+        if (!builderDraft) return;
+        const name = (document.getElementById('builder-dish-name').value || '').trim();
+        if (!name) {
+          showToast('Enter a dish name first.', 'warning');
+          return;
+        }
+        const mealCategory = document.getElementById('builder-meal-cat').value || 'Dinner';
+        const baseServings = clampNum(document.getElementById('builder-base-yield').value, 1, 25, 4);
+        const ingredients = builderDraft.ingredients
+          .filter((i) => (i.name || '').trim().length > 0)
+          .map((i) => ({
+            name: i.name.trim(),
+            qty: Number(i.qty) > 0 ? Number(i.qty) : 1,
+            unit: (i.unit || 'unit').trim(),
+            aisle: i.aisle || guessAisle(i.name),
+            stores: Array.isArray(i.stores) && i.stores.length ? i.stores : guessStores(i.aisle)
+          }));
+
+        if (!ingredients.length) {
+          showToast('Add at least one ingredient.', 'warning');
+          return;
+        }
+
+        const mergedAllergens = Array.from(new Set([
+          ...(builderDraft.allergens || []),
+          ...inferAllergensForRecipe({ name, ingredients })
+        ]));
+
+        appState.recipes[name] = {
+          name,
+          mealCategory,
+          baseServings,
+          allergens: mergedAllergens,
+          ingredients
+        };
+
+        if (document.getElementById('builder-assign-check').checked) {
+          const d = document.getElementById('builder-assign-day').value;
+          const m = document.getElementById('builder-assign-meal').value;
+          if (appState.schedule[d]?.[m]) {
+            appState.schedule[d][m].dish = name;
+            appState.selectedDay = d;
+          }
+        }
+
+        closeBuilder();
+        persistState();
+        renderAll();
+        showToast(`Saved "${name}"!`, 'success');
+      }
+
+      async function lookupDishOnline(query) {
+        const q = (query || '').trim();
+        if (!q) {
+          showToast('Type a dish name to search.', 'warning');
+          return;
+        }
+
+        const lower = q.toLowerCase();
+        if (LOCAL_FALLBACK_RECIPES[lower]) {
+          openBuilder(cloneData(LOCAL_FALLBACK_RECIPES[lower]), 'Instant Local Match');
+          showToast(`Loaded "${LOCAL_FALLBACK_RECIPES[lower].name}"!`, 'success');
+          return;
+        }
+
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          const resp = await fetch(
+            `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(q)}`,
+            { signal: controller.signal }
+          );
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error('Network response not ok');
+          const data = await resp.json();
+          const meal = Array.isArray(data?.meals) && data.meals[0] ? data.meals[0] : null;
+
+          if (meal) {
+            const ings = [];
+            for (let i = 1; i <= 20; i++) {
+              const ingName = (meal[`strIngredient${i}`] || '').trim();
+              if (!ingName) continue;
+              const aisle = guessAisle(ingName);
+              ings.push({ name: ingName, qty: 1, unit: 'unit', aisle, stores: guessStores(aisle) });
+            }
+            openBuilder({
+              name: meal.strMeal,
+              mealCategory: 'Dinner',
+              baseServings: appState.householdSize,
+              ingredients: ings.length ? ings : [{ name: '', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Safeway'] }]
+            }, 'TheMealDB');
+            showToast(`Found "${meal.strMeal}" online!`, 'success');
+          } else {
+            openBuilder({
+              name: q,
+              mealCategory: 'Dinner',
+              baseServings: appState.householdSize,
+              ingredients: [{ name: '', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Safeway'] }]
+            }, 'Local Fallback Builder');
+            showToast('No online match—opened custom ingredient builder.', 'info');
+          }
+        } catch (_) {
+          openBuilder({
+            name: q,
+            mealCategory: 'Dinner',
+            baseServings: appState.householdSize,
+            ingredients: [{ name: '', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Safeway'] }]
+          }, 'Offline Fallback');
+          showToast('Offline or timed out—opened local custom dish builder.', 'warning');
+        }
+      }
+
+      // =====================================================================
+      // OFFLINE FORMATTED PRINT/PDF, JSON BACKUP & SELF-HTML DOWNLOAD
+      // =====================================================================
+      function triggerFormattedPrint() {
+        const items = computeGroceries().filter((item) => {
+          const okAisle = appState.aisleFilter === 'ALL' || item.aisle === appState.aisleFilter;
+          const okStore = appState.storeFilter === 'ALL' || item.stores.has(appState.storeFilter);
+          return okAisle && okStore;
+        });
+        buildFormattedPrintSheet(items);
+        window.print();
+      }
+
+      function downloadJsonBackup() {
+        try {
+          const payload = JSON.stringify(appState, null, 2);
+          const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `mealplan-ios-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Downloaded JSON backup!', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Could not download backup file.', 'warning');
+        }
+      }
+
+      function restoreJsonBackupFromFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target?.result || ''));
+            if (!parsed || typeof parsed !== 'object' || !parsed.schedule) {
+              showToast('Invalid JSON backup file.', 'warning');
+              return;
+            }
+            const mergedRecipes = enrichRecipesWithAllergens({
+              ...cloneData(DEFAULT_RECIPES),
+              ...(parsed.recipes && typeof parsed.recipes === 'object' ? parsed.recipes : {})
+            });
+            const hSize = clampNum(parsed.householdSize, 1, 25, 4);
+            const nextSchedule = buildSchedule(hSize);
+            for (const d of DAYS) {
+              for (const m of MEAL_TYPES) {
+                const slot = parsed.schedule?.[d]?.[m];
+                if (slot) {
+                  const dish = typeof slot.dish === 'string' && (slot.dish === '' || mergedRecipes[slot.dish])
+                    ? slot.dish
+                    : nextSchedule[d][m].dish;
+                  nextSchedule[d][m] = {
+                    dish,
+                    portions: clampNum(slot.portions, 1, 25, hSize)
+                  };
+                }
+              }
+            }
+            appState = {
+              activeTab: ['planner', 'groceries', 'recipes', 'export'].includes(parsed.activeTab) ? parsed.activeTab : appState.activeTab,
+              selectedDay: DAYS.includes(parsed.selectedDay) ? parsed.selectedDay : 'Monday',
+              dietary: typeof parsed.dietary === 'string' && parsed.dietary.trim() ? parsed.dietary.trim() : 'No Allergies',
+              selectedAllergens: Array.isArray(parsed.selectedAllergens) ? parsed.selectedAllergens : [],
+              customAllergens: Array.isArray(parsed.customAllergens) ? parsed.customAllergens : [],
+              hideConflictingDropdown: Boolean(parsed.hideConflictingDropdown),
+              hideConflictingRecipes: Boolean(parsed.hideConflictingRecipes),
+              hideAllergenGroceries: Boolean(parsed.hideAllergenGroceries),
+              householdSize: hSize,
+              recipes: mergedRecipes,
+              schedule: nextSchedule,
+              checked: parsed.checked && typeof parsed.checked === 'object' ? parsed.checked : {},
+              aisleFilter: typeof parsed.aisleFilter === 'string' ? parsed.aisleFilter : 'ALL',
+              storeFilter: typeof parsed.storeFilter === 'string' ? parsed.storeFilter : 'ALL'
+            };
+            persistState();
+            renderAll();
+            showToast('Restored JSON backup successfully!', 'success');
+          } catch (err) {
+            console.error(err);
+            showToast('Could not parse JSON backup file.', 'warning');
+          }
+        };
+        reader.onerror = () => showToast('Failed to read backup file.', 'warning');
+        reader.readAsText(file);
+      }
+
+      function downloadSelfContainedHtml() {
+        try {
+          const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'mealplan-ios.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Saved mealplan-ios.html!', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Use Share / Save Page to save locally.', 'warning');
+        }
+      }
+
+      function autoFillWeek() {
+        const byCat = { Breakfast: [], Lunch: [], Dinner: [], Snack: [] };
+        for (const n of Object.keys(appState.recipes)) {
+          const rec = appState.recipes[n];
+          if (getRecipeAllergenConflicts(rec).length > 0) continue;
+          const cat = rec.mealCategory || 'Dinner';
+          if (byCat[cat]) byCat[cat].push(n);
+        }
+        const safeAll = Object.keys(appState.recipes).filter((n) => getRecipeAllergenConflicts(appState.recipes[n]).length === 0);
+        const fallbackAll = Object.keys(appState.recipes);
+        for (const d of DAYS) {
+          for (const m of MEAL_TYPES) {
+            const pool = byCat[m]?.length ? byCat[m] : (safeAll.length ? safeAll : fallbackAll);
+            appState.schedule[d][m] = {
+              dish: pool[Math.floor(Math.random() * pool.length)],
+              portions: appState.householdSize
+            };
+          }
+        }
+        persistState();
+        renderAll();
+        showToast('Auto-filled Monday–Sunday!', 'success');
+      }
+
+      function clearSelectedDay() {
+        const day = appState.selectedDay;
+        for (const m of MEAL_TYPES) {
+          appState.schedule[day][m].dish = '';
+        }
+        persistState();
+        renderAll();
+        showToast(`Cleared all meals for ${day}.`, 'info');
+      }
+
+      function syncAllPortionsToHousehold() {
+        const size = appState.householdSize;
+        for (const d of DAYS) {
+          for (const m of MEAL_TYPES) {
+            appState.schedule[d][m].portions = size;
+          }
+        }
+        persistState();
+        renderAll();
+        showToast(`Synced all 28 slots to ${size} ${size === 1 ? 'person' : 'people'}.`, 'success');
+      }
+
+      function copyGroceriesText() {
+        const items = computeGroceries().filter((item) => {
+          const okAisle = appState.aisleFilter === 'ALL' || item.aisle === appState.aisleFilter;
+          const okStore = appState.storeFilter === 'ALL' || item.stores.has(appState.storeFilter);
+          return okAisle && okStore;
+        });
+        if (!items.length) {
+          showToast('No grocery items to copy.', 'info');
+          return;
+        }
+        const text = items.map((i) =>
+          `${appState.checked[i.key] ? '☑' : '☐'} ${formatQty(i.qty)} ${pluralUnit(i.unit, i.qty)} ${i.name} (${i.aisle}) — ${Array.from(i.stores).join(', ')}`
+        ).join('\n');
+
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Copied grocery list!', 'success');
+        } catch (_) {
+          showToast('Copy not available in this browser.', 'warning');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderAll() {
+        renderHeaderAndTabs();
+        renderDayPills();
+        renderDaySlots();
+        renderGroceryView();
+        renderRecipesView();
+      }
+
+      // =====================================================================
+      // EVENT BINDINGS
+      // =====================================================================
+      function bindEvents() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.activeTab = btn.getAttribute('data-tab') || 'planner';
+            persistState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        document.getElementById('household-size-select').addEventListener('change', (e) => {
+          const prev = appState.householdSize;
+          const next = clampNum(e.target.value, 1, 25, 4);
+          appState.householdSize = next;
+          for (const d of DAYS) {
+            for (const m of MEAL_TYPES) {
+              if (appState.schedule[d][m].portions === prev) {
+                appState.schedule[d][m].portions = next;
+              }
+            }
+          }
+          persistState();
+          renderAll();
+          showToast(`Household set to ${next} ${next === 1 ? 'person' : 'people'}.`, 'info');
+        });
+
+        document.getElementById('dietary-input').addEventListener('input', (e) => {
+          appState.dietary = e.target.value.trim() || 'No Allergies';
+          persistState();
+          renderHeaderAndTabs();
+        });
+
+        document.getElementById('btn-sync-all').addEventListener('click', syncAllPortionsToHousehold);
+        document.getElementById('btn-autofill-week').addEventListener('click', autoFillWeek);
+        document.getElementById('btn-clear-day').addEventListener('click', clearSelectedDay);
+
+        document.getElementById('btn-add-custom-allergen').addEventListener('click', () => {
+          const inp = document.getElementById('custom-allergen-input');
+          const val = (inp.value || '').trim();
+          if (!val) {
+            showToast('Type a custom allergen keyword first.', 'warning');
+            return;
+          }
+          if (!appState.customAllergens.some((x) => x.toLowerCase() === val.toLowerCase())) {
+            appState.customAllergens = [...appState.customAllergens, val];
+          }
+          inp.value = '';
+          syncDietaryTextWithAllergens();
+          persistState();
+          renderAll();
+          showToast(`Added allergen filter "${val}".`, 'success');
+        });
+
+        document.getElementById('custom-allergen-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('btn-add-custom-allergen').click();
+          }
+        });
+
+        document.getElementById('hide-conflicting-dropdown-check').addEventListener('change', (e) => {
+          appState.hideConflictingDropdown = Boolean(e.target.checked);
+          persistState();
+          renderDaySlots();
+        });
+
+        document.getElementById('hide-conflicting-recipes-check').addEventListener('change', (e) => {
+          appState.hideConflictingRecipes = Boolean(e.target.checked);
+          persistState();
+          renderRecipesView();
+        });
+
+        document.getElementById('hide-allergen-groceries-check').addEventListener('change', (e) => {
+          appState.hideAllergenGroceries = Boolean(e.target.checked);
+          persistState();
+          renderGroceryView();
+        });
+
+        document.getElementById('grocery-aisle-select').addEventListener('change', (e) => {
+          appState.aisleFilter = e.target.value;
+          persistState();
+          renderGroceryView();
+        });
+
+        document.getElementById('grocery-store-select').addEventListener('change', (e) => {
+          appState.storeFilter = e.target.value;
+          persistState();
+          renderGroceryView();
+        });
+
+        document.getElementById('btn-copy-grocery').addEventListener('click', copyGroceriesText);
+        document.getElementById('btn-uncheck-grocery').addEventListener('click', () => {
+          appState.checked = {};
+          persistState();
+          renderGroceryView();
+          showToast('Unchecked all items.', 'info');
+        });
+
+        document.getElementById('btn-header-pdf').addEventListener('click', triggerFormattedPrint);
+        document.getElementById('btn-grocery-pdf').addEventListener('click', triggerFormattedPrint);
+        document.getElementById('btn-export-pdf-view').addEventListener('click', triggerFormattedPrint);
+        document.getElementById('btn-download-json-backup').addEventListener('click', downloadJsonBackup);
+        const restoreInput = document.getElementById('restore-json-file-input');
+        document.getElementById('btn-restore-json-backup').addEventListener('click', () => {
+          restoreInput.value = '';
+          restoreInput.click();
+        });
+        restoreInput.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          restoreJsonBackupFromFile(f);
+        });
+        document.getElementById('btn-download-self-html').addEventListener('click', downloadSelfContainedHtml);
+
+        document.querySelectorAll('.cat-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            recipeCatFilter = pill.getAttribute('data-rcat') || 'ALL';
+            renderRecipesView();
+          });
+        });
+
+        document.getElementById('library-search-input').addEventListener('input', (e) => {
+          recipeSearchFilter = e.target.value || '';
+          renderRecipesView();
+        });
+
+        document.getElementById('btn-open-builder').addEventListener('click', () => openBuilder(null, 'New Custom Dish'));
+        document.getElementById('btn-close-builder').addEventListener('click', closeBuilder);
+        document.getElementById('btn-cancel-builder').addEventListener('click', closeBuilder);
+        document.getElementById('btn-add-ing').addEventListener('click', () => {
+          if (!builderDraft) return;
+          builderDraft.ingredients.push({ name: '', qty: 1, unit: 'cup', aisle: 'Produce', stores: ['Safeway', "Trader Joe's"] });
+          renderBuilderIngredients();
+        });
+        document.getElementById('btn-save-builder').addEventListener('click', saveBuilder);
+
+        document.getElementById('btn-online-lookup').addEventListener('click', () => {
+          lookupDishOnline(document.getElementById('online-search-input').value);
+        });
+        document.getElementById('online-search-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            lookupDishOnline(e.target.value);
+          }
+        });
+
+        const instModal = document.getElementById('install-modal');
+        document.getElementById('btn-header-install').addEventListener('click', () => {
+          document.getElementById('pwa-runtime-status').textContent = pwaStatusMessage;
+          instModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-install').addEventListener('click', () => instModal.classList.add('hidden'));
+        document.getElementById('btn-done-install').addEventListener('click', () => instModal.classList.add('hidden'));
+
+        document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+          appState = createDefaultState();
+          persistState();
+          renderAll();
+          showToast('Reset to defaults (60 meals, No Allergies, 4 people).', 'success');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initPwaManifestAndServiceWorker();
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
