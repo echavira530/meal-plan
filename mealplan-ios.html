@@ -782,17 +782,17 @@
       const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
       const MEAL_TYPES = ["Breakfast", "Lunch", "Dinner", "Snack"];
       const AISLES = [
-        "Produce",
-        "Meat & Seafood",
-        "Dairy & Eggs",
-        "Pantry & Grains",
-        "Canned & Jarred",
-        "Bakery",
-        "Frozen",
-        "Spices & Condiments"
+        'Produce',
+        'Meat & Seafood',
+        'Dairy & Refrigerated',
+        'Pantry & Grains',
+        'Bakery & Bread',
+        'Frozen',
+        'Spices & Condiments',
+        'Beverages',
+        'Other'
       ];
-      const ALLERGENS = ["Dairy", "Gluten", "Eggs", "Peanuts", "Tree Nuts", "Soy", "Fish", "Shellfish"];
-
+      const ALLERGENS = ['Dairy', 'Gluten', 'Eggs', 'Peanuts', 'Tree Nuts', 'Soy', 'Fish', 'Shellfish'];
       const STORE_PRICE_FACTOR = {
         "Trader Joe's": 0.92,
         "Cardenas Markets": 0.94,
@@ -1175,25 +1175,56 @@
       }
 
       function guessAisle(name) {
-        const s = (name || "").toLowerCase();
-        if (/(chicken|beef|pork|steak|turkey|salmon|shrimp|bacon|tuna)/.test(s)) return "Meat & Seafood";
-        if (/(milk|cheese|butter|cream|yogurt|egg|parmesan|cheddar)/.test(s)) return "Dairy & Eggs";
-        if (/(tortilla|bread|bun|wrap|crouton)/.test(s)) return "Bakery";
-        if (/(rice|pasta|spaghetti|noodle|granola|trail mix|peanut butter|oat)/.test(s)) return "Pantry & Grains";
-        if (/(sauce|broth|bean|can|jar)/.test(s)) return "Canned & Jarred";
-        if (/(oil|seasoning|vinegar|soy|honey|dressing)/.test(s)) return "Spices & Condiments";
-        if (/(frozen|fries)/.test(s)) return "Frozen";
-        return "Produce";
+        const s = (name || '').toLowerCase();
+        if (/(chicken|beef|pork|steak|turkey|salmon|shrimp|bacon|tuna|fish|lamb|sausage)/.test(s)) return 'Meat & Seafood';
+        if (/(milk|cheese|butter|cream|yogurt|egg|parmesan|cheddar|sour cream|refrigerated)/.test(s)) return 'Dairy & Refrigerated';
+        if (/(tortilla|bread|bun|wrap|crouton|bagel|pita)/.test(s)) return 'Bakery & Bread';
+        if (/(rice|pasta|spaghetti|noodle|granola|trail mix|peanut butter|oat|flour|bean|cereal)/.test(s)) return 'Pantry & Grains';
+        if (/(oil|seasoning|vinegar|soy|honey|dressing|sauce|broth|salt|pepper|spice|herb|bay leaf)/.test(s)) return 'Spices & Condiments';
+        if (/(frozen|fries|ice cream)/.test(s)) return 'Frozen';
+        if (/(water|juice|soda|coffee|tea|sparkling|beverage|drink)/.test(s)) return 'Beverages';
+        if (/(lettuce|romaine|pepper|onion|garlic|carrot|potato|asparagus|lemon|avocado|strawberry|strawberries|blueberry|blueberries|apple|mushroom|parsley|cilantro|tomato|fruit|vegetable)/.test(s)) return 'Produce';
+        return 'Other';
+      }
+      function normalizeAisle(aisle, name) {
+        const raw = (aisle || '').trim();
+        if (AISLES.includes(raw)) return raw;
+        const low = raw.toLowerCase();
+        if (low === 'dairy & eggs' || low.includes('dairy') || low.includes('refrigerated')) return 'Dairy & Refrigerated';
+        if (low === 'bakery' || low.includes('bread')) return 'Bakery & Bread';
+        if (low === 'canned & jarred' || low.includes('pantry') || low.includes('grain')) return 'Pantry & Grains';
+        if (low.includes('produce')) return 'Produce';
+        if (low.includes('meat') || low.includes('seafood')) return 'Meat & Seafood';
+        if (low.includes('frozen')) return 'Frozen';
+        if (low.includes('spice') || low.includes('condiment')) return 'Spices & Condiments';
+        if (low.includes('beverage') || low.includes('drink')) return 'Beverages';
+        return guessAisle(name) || 'Other';
       }
 
       function getRecipeConflicts(recipe) {
-        if (!state.allergies.length || !recipe) return [];
-        const recAllergens = (recipe.allergens || []).map((a) => a.toLowerCase());
-        const ingText = (recipe.ingredients || []).map((i) => i.name.toLowerCase()).join(" ");
-        const titleText = (recipe.name || "").toLowerCase();
-        return state.allergies.filter((a) => {
-          const low = a.toLowerCase();
-          return recAllergens.includes(low) || ingText.includes(low) || titleText.includes(low);
+        if (!recipe || !Array.isArray(state.allergies) || state.allergies.length === 0) {
+          return [];
+        }
+        const activeAllergies = state.allergies.map((a) => String(a).toLowerCase());
+        const recipeAllergens = Array.isArray(recipe.allergens)
+          ? recipe.allergens.map((a) => String(a).toLowerCase())
+          : [];
+        const ingText = (recipe.ingredients || [])
+          .map((i) => String(i.name || "").toLowerCase())
+          .join(" ");
+
+        return state.allergies.filter((allergen) => {
+          const low = String(allergen).toLowerCase();
+          if (recipeAllergens.includes(low)) return true;
+          if (low === "dairy" && /(milk|cheese|butter|cream|yogurt|parmesan|cheddar|sour cream|alfredo)/.test(ingText)) return true;
+          if (low === "gluten" && /(wheat|bread|bun|tortilla|pasta|spaghetti|fettuccine|noodle|granola|crouton)/.test(ingText)) return true;
+          if (low === "eggs" && /\begg(s|noodle)?s?\b/.test(ingText)) return true;
+          if (low === "peanuts" && /peanut/.test(ingText)) return true;
+          if (low === "tree nuts" && /(almond|walnut|pecan|cashew|hazelnut|pistachio|trail mix)/.test(ingText)) return true;
+          if (low === "soy" && /(soy|tofu|edamame|teriyaki)/.test(ingText)) return true;
+          if (low === "fish" && /(salmon|tuna|cod|tilapia|halibut|anchovy|caesar)/.test(ingText)) return true;
+          if (low === "shellfish" && /(shrimp|prawn|crab|lobster|clam|mussel|scallop)/.test(ingText)) return true;
+          return activeAllergies.includes(low) && ingText.includes(low);
         });
       }
 
@@ -1611,108 +1642,90 @@
       }
 
       function renderGroceries() {
-        const groupSel = document.getElementById("grocery-group-mode");
-        if (groupSel) groupSel.value = state.groceryGroupMode || "aisle";
-
-        const aisleSel = document.getElementById("grocery-aisle-filter");
-        if (aisleSel) {
-          const prevAisle = state.aisleFilter;
-          aisleSel.innerHTML = `<option value="ALL">All Aisles</option>`;
-          for (const a of AISLES) {
-            const opt = document.createElement("option");
-            opt.value = a;
-            opt.textContent = a;
-            if (a === prevAisle) opt.selected = true;
-            aisleSel.appendChild(opt);
-          }
+        const aisleSel = document.getElementById('grocery-aisle-filter');
+        const prevAisle = AISLES.includes(state.aisleFilter) || state.aisleFilter === 'ALL' ? state.aisleFilter : 'ALL';
+        state.aisleFilter = prevAisle;
+        aisleSel.innerHTML = '<option value="ALL">All Aisles</option>';
+        for (const a of AISLES) {
+          const opt = document.createElement('option');
+          opt.value = a;
+          opt.textContent = a;
+          if (a === prevAisle) opt.selected = true;
+          aisleSel.appendChild(opt);
         }
+        document.getElementById('grocery-store-filter').value = state.storeFilter;
 
-        const storeSel = document.getElementById("grocery-store-filter");
-        if (storeSel) storeSel.value = state.storeFilter;
-
-        const all = computeGroceries();
+        const all = computeGroceries().map((item) => ({
+          ...item,
+          aisle: normalizeAisle(item.aisle, item.name)
+        }));
         const filtered = all.filter((item) => {
-          const okAisle = state.aisleFilter === "ALL" || item.aisle === state.aisleFilter;
-          const okStore = state.storeFilter === "ALL" || item.stores.has(state.storeFilter);
+          const okAisle = state.aisleFilter === 'ALL' || item.aisle === state.aisleFilter;
+          const okStore = state.storeFilter === 'ALL' || item.stores.has(state.storeFilter);
           return okAisle && okStore;
         });
 
         const total = filtered.length;
         const done = filtered.filter((i) => Boolean(state.checked[i.key])).length;
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        const estCost = filtered.reduce((acc, i) => acc + i.estTotal, 0);
-
-        const donePill = document.getElementById("grocery-done-pill");
-        if (donePill) donePill.textContent = `${done} / ${total} done`;
-
-        const bar = document.getElementById("grocery-progress-bar");
-        if (bar) bar.style.width = `${pct}%`;
-
-        const costSummary = document.getElementById("grocery-cost-summary");
-        if (costSummary) {
-          costSummary.textContent = `Est. package total: $${estCost.toFixed(2)} across ${total} ${total === 1 ? "item" : "items"}.`;
-        }
+        document.getElementById('grocery-done-pill').textContent = `${done} / ${total} done`;
+        document.getElementById('grocery-progress-bar').style.width = `${pct}%`;
 
         buildPrintSheet(filtered);
 
-        const container = document.getElementById("grocery-groups-list");
-        if (!container) return;
-        container.innerHTML = "";
+        const container = document.getElementById('grocery-groups-list');
+        container.innerHTML = '';
 
         if (!filtered.length) {
-          container.innerHTML = `<div class="ios-card p-6 text-center text-[13px] text-slate-500">No grocery items match your current filter.</div>`;
+          container.innerHTML = `<div class="ios-card p-6 text-center text-[13px] text-slate-500">No grocery items match the selected filter.</div>`;
           return;
         }
 
-        const groups = state.groceryGroupMode === "store"
-          ? Array.from(new Set(filtered.map((i) => i.preferredStore)))
-          : (state.aisleFilter === "ALL" ? AISLES : [state.aisleFilter]);
-
-        for (const groupName of groups) {
-          const items = filtered.filter((i) =>
-            state.groceryGroupMode === "store" ? i.preferredStore === groupName : i.aisle === groupName
-          );
+        const targetAisles = state.aisleFilter === 'ALL' ? AISLES : [state.aisleFilter];
+        for (const aisle of targetAisles) {
+          const items = filtered.filter((i) => i.aisle === aisle);
           if (!items.length) continue;
 
-          const groupCard = document.createElement("div");
-          groupCard.className = "ios-card overflow-hidden";
+          const aisleDoneCount = items.filter((i) => Boolean(state.checked[i.key])).length;
+          const groupCard = document.createElement('div');
+          groupCard.className = 'ios-card overflow-hidden';
           groupCard.innerHTML = `
-            <div class="px-4 py-2.5 bg-[#f9f9fb] border-b border-slate-200/80 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-              <span>${escapeHtml(groupName)}</span>
-              <span>${items.length}</span>
+            <div class="px-4 py-3 bg-[#f9f9fb] border-b border-slate-200/80 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#22b552] shrink-0"></span>
+                <h3 class="text-[12px] font-extrabold uppercase tracking-wider text-slate-700 truncate">${escapeHtml(aisle)}</h3>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[11px] font-semibold text-slate-400">${aisleDoneCount}/${items.length} checked</span>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-700">${items.length} ${items.length === 1 ? 'item' : 'items'}</span>
+              </div>
             </div>
             <ul class="divide-y divide-slate-100"></ul>
           `;
 
-          const ul = groupCard.querySelector("ul");
+          const ul = groupCard.querySelector('ul');
           for (const item of items) {
             const checked = Boolean(state.checked[item.key]);
-            const li = document.createElement("li");
-            li.className = "px-4 py-3 flex items-start gap-3";
+            const li = document.createElement('li');
+            li.className = 'px-4 py-3 flex items-start gap-3';
             li.innerHTML = `
-              <input type="checkbox" ${checked ? "checked" : ""} class="mt-0.5 w-5 h-5 rounded text-[#22b552] cursor-pointer" />
+              <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-5 h-5 rounded text-[#22b552] cursor-pointer" />
               <div class="flex-1 min-w-0">
-                <div class="flex items-baseline justify-between gap-2 ${checked ? "line-through opacity-50" : ""}">
-                  <div>
-                    <span class="text-[14px] font-extrabold text-[#167a37]">${escapeHtml(formatQty(item.qty))} ${escapeHtml(item.unit)}</span>
-                    <span class="text-[14px] font-bold text-slate-900 ml-1">${escapeHtml(item.name)}</span>
-                  </div>
-                  <span class="text-[12px] font-extrabold text-slate-700 shrink-0">~$${item.estTotal.toFixed(2)}</span>
+                <div class="${checked ? 'line-through opacity-50' : ''}">
+                  <span class="text-[14px] font-extrabold text-[#167a37]">${escapeHtml(formatQty(item.qty))} ${escapeHtml(item.unit)}</span>
+                  <span class="text-[14px] font-bold text-slate-900 ml-1">${escapeHtml(item.name)}</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-0.5">
-                  Buy ${item.packsNeeded} &times; (${escapeHtml(formatQty(item.packSize))} ${escapeHtml(item.packUnit)}) &middot; ${escapeHtml(item.aisle)}
-                </p>
                 <div class="flex flex-wrap gap-1 mt-1.5">
-                  ${Array.from(item.stores).map((s) => `<span class="px-2 py-0.5 rounded-full bg-[#22b552]/12 text-[#167a37] text-[10px] font-bold">${escapeHtml(s)}</span>`).join("")}
+                  ${Array.from(item.stores).map((s) => `<span class="px-2 py-0.5 rounded-full bg-[#22b552]/12 text-[#167a37] text-[10px] font-bold">${escapeHtml(s)}</span>`).join('')}
                 </div>
               </div>
             `;
-            li.querySelector("input")?.addEventListener("change", (e) => {
+            li.querySelector('input').addEventListener('change', (e) => {
               state.checked[item.key] = e.target.checked;
               saveState();
               renderGroceries();
             });
-            ul?.appendChild(li);
+            ul.appendChild(li);
           }
           container.appendChild(groupCard);
         }
