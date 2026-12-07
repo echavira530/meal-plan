@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07",
+  "menus": {
+    "High-Protein Week": {
+      "Monday": {
+        "Breakfast": "Greek Yogurt Berry Parfait & Granola",
+        "Lunch": "Turkey Avocado Club Wraps",
+        "Dinner": "Sheet-Pan Salmon & Asparagus",
+        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
+      },
+      "Tuesday": {
+        "Breakfast": "Scrambled Eggs, Bacon & Toast",
+        "Lunch": "Chicken Caesar Salad",
+        "Dinner": "Chicken Fajitas",
+        "Snack": "Chips, Guacamole & Pico de Gallo"
+      },
+      "Wednesday": {
+        "Breakfast": "Pancakes & Breakfast Sausage",
+        "Lunch": "Loaded Chicken Quesadillas",
+        "Dinner": "Garlic Butter Shrimp & Rice",
+        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
+      },
+      "Thursday": {
+        "Breakfast": "Breakfast Burritos",
+        "Lunch": "Hearty Chicken Noodle Soup & Crackers",
+        "Dinner": "Chicken Stir-Fry with Rice",
+        "Snack": "Chips, Guacamole & Pico de Gallo"
+      },
+      "Friday": {
+        "Breakfast": "Greek Yogurt Berry Parfait & Granola",
+        "Lunch": "Tuna Melt Sandwiches & Chips",
+        "Dinner": "Classic Beef Burgers & Fries",
+        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
+      },
+      "Saturday": {
+        "Breakfast": "Pancakes & Breakfast Sausage",
+        "Lunch": "Turkey Avocado Club Wraps",
+        "Dinner": "Carne Asada Burritos",
+        "Snack": "Chips, Guacamole & Pico de Gallo"
+      },
+      "Sunday": {
+        "Breakfast": "Scrambled Eggs, Bacon & Toast",
+        "Lunch": "Chicken Caesar Salad",
+        "Dinner": "Creamy Chicken Alfredo Pasta",
+        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
+      }
+    }
+  },
+  "recipes": {
+    "Garlic Butter Shrimp & Rice": {
+      "name": "Garlic Butter Shrimp & Rice",
+      "mealCategory": "Dinner",
+      "baseServings": 4,
+      "allergens": ["Shellfish", "Dairy"],
+      "instructions": [
+        "Rinse jasmine rice and cook with water until tender and fluffy.",
+        "Melt butter in a skillet over medium heat, add minced garlic for 30 seconds, and sear peeled shrimp until pink.",
+        "Squeeze fresh lemon juice over the shrimp, top with parsley, and serve over rice."
+      ],
+      "ingredients": [
+        { "name": "Peeled shrimp", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Whole Foods Market", "Trader Joe's", "Lucky"] },
+        { "name": "Jasmine rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
+        { "name": "Butter", "qty": 3, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
+        { "name": "Garlic", "qty": 4, "unit": "cloves", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
+        { "name": "Lemon", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Lucky"] }
+      ]
+    }
+  }
+}
