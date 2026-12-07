@@ -266,7 +266,6 @@
     let activeModalRecipe = null;
     window.currentGroceryItems = [];
 
-    // Navigation tabs
     document.querySelectorAll("nav.bottom-nav button").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("nav.bottom-nav button").forEach((b) => b.classList.remove("active"));
@@ -281,7 +280,6 @@
       });
     });
 
-    // Load & sync recipes-db.json
     async function loadRecipesDatabase(forceNetwork = false) {
       const statusEl = document.getElementById("header-sync-status");
       const lookupStatus = document.getElementById("recipe-lookup-status");
@@ -308,7 +306,6 @@
       rebuildGroceryList();
     }
 
-    // Closest purchasable pack calculation
     function computePackPricing(neededQty, pack) {
       if (!pack || !pack.qty || typeof pack.price !== "number") {
         return { packsNeeded: 1, packLabel: "1 standard pack", estimatedCost: 4.99 };
@@ -318,7 +315,6 @@
       return { packsNeeded, packLabel: pack.label, estimatedCost };
     }
 
-    // Render weekly plan picker
     function renderMealPlanPicker() {
       const pickerEl = document.getElementById("plan-meal-picker");
       if (!pickerEl) return;
@@ -349,7 +345,6 @@
       });
     }
 
-    // Build & render grocery items with closest purchasable packs and total cost
     function rebuildGroceryList() {
       const targetServings = Number(document.getElementById("plan-servings")?.value || 4);
       const aggregated = new Map();
@@ -416,7 +411,6 @@
         .join("");
     }
 
-    // Export grocery list to Amazon Groceries, Google Shopping, or Safeway
     function exportGroceryListTo(storeKey) {
       const items = window.currentGroceryItems || [];
       const statusEl = document.getElementById("grocery-export-status");
@@ -449,7 +443,6 @@
       }
     }
 
-    // Search local + web recipes (TheMealDB)
     async function searchLocalAndWebRecipes(queryText) {
       const q = (queryText || "").trim();
       const lookupStatus = document.getElementById("recipe-lookup-status");
@@ -504,7 +497,6 @@
       renderRecipeLibrary();
     }
 
-    // Render filtered recipe cards
     function renderRecipeLibrary() {
       const listEl = document.getElementById("recipe-results-list");
       const queryText = (document.getElementById("recipe-search-input")?.value || "").trim().toLowerCase();
@@ -546,7 +538,6 @@
       });
     }
 
-    // Open & manage Recipe Detail Modal
     function openRecipeDetailModal(recipe) {
       activeModalRecipe = recipe;
       const modal = document.getElementById("recipe-detail-modal");
