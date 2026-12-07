@@ -1,69 +1,128 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-07",
-  "menus": {
-    "High-Protein Week": {
-      "Monday": {
-        "Breakfast": "Greek Yogurt Berry Parfait & Granola",
-        "Lunch": "Turkey Avocado Club Wraps",
-        "Dinner": "Sheet-Pan Salmon & Asparagus",
-        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
-      },
-      "Tuesday": {
-        "Breakfast": "Scrambled Eggs, Bacon & Toast",
-        "Lunch": "Chicken Caesar Salad",
-        "Dinner": "Chicken Fajitas",
-        "Snack": "Chips, Guacamole & Pico de Gallo"
-      },
-      "Wednesday": {
-        "Breakfast": "Pancakes & Breakfast Sausage",
-        "Lunch": "Loaded Chicken Quesadillas",
-        "Dinner": "Garlic Butter Shrimp & Rice",
-        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
-      },
-      "Thursday": {
-        "Breakfast": "Breakfast Burritos",
-        "Lunch": "Hearty Chicken Noodle Soup & Crackers",
-        "Dinner": "Chicken Stir-Fry with Rice",
-        "Snack": "Chips, Guacamole & Pico de Gallo"
-      },
-      "Friday": {
-        "Breakfast": "Greek Yogurt Berry Parfait & Granola",
-        "Lunch": "Tuna Melt Sandwiches & Chips",
-        "Dinner": "Classic Beef Burgers & Fries",
-        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
-      },
-      "Saturday": {
-        "Breakfast": "Pancakes & Breakfast Sausage",
-        "Lunch": "Turkey Avocado Club Wraps",
-        "Dinner": "Carne Asada Burritos",
-        "Snack": "Chips, Guacamole & Pico de Gallo"
-      },
-      "Sunday": {
-        "Breakfast": "Scrambled Eggs, Bacon & Toast",
-        "Lunch": "Chicken Caesar Salad",
-        "Dinner": "Creamy Chicken Alfredo Pasta",
-        "Snack": "Apple Slices with Peanut Butter & Trail Mix"
-      }
-    }
-  },
   "recipes": {
     "Garlic Butter Shrimp & Rice": {
       "name": "Garlic Butter Shrimp & Rice",
       "mealCategory": "Dinner",
+      "prepTime": "25 mins",
       "baseServings": 4,
       "allergens": ["Shellfish", "Dairy"],
       "instructions": [
-        "Rinse jasmine rice and cook with water until tender and fluffy.",
-        "Melt butter in a skillet over medium heat, add minced garlic for 30 seconds, and sear peeled shrimp until pink.",
-        "Squeeze fresh lemon juice over the shrimp, top with parsley, and serve over rice."
+        "Rinse jasmine rice and simmer with water or broth until tender and fluffy.",
+        "Melt butter in a skillet over medium-high heat, add minced garlic, and sauté for 30 seconds until fragrant.",
+        "Add peeled shrimp, season with salt and pepper, and cook 3 to 4 minutes until pink and opaque.",
+        "Finish with a squeeze of fresh lemon and serve over warm jasmine rice."
       ],
       "ingredients": [
-        { "name": "Peeled shrimp", "qty": 1.5, "unit": "lb", "aisle": "Meat & Seafood", "stores": ["Safeway", "Whole Foods Market", "Trader Joe's", "Lucky"] },
-        { "name": "Jasmine rice", "qty": 2, "unit": "cups", "aisle": "Pantry & Grains", "stores": ["Trader Joe's", "Safeway", "Target", "Lucky"] },
-        { "name": "Butter", "qty": 3, "unit": "tbsp", "aisle": "Dairy & Eggs", "stores": ["Safeway", "Trader Joe's", "Target", "Lucky"] },
-        { "name": "Garlic", "qty": 4, "unit": "cloves", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Whole Foods Market"] },
-        { "name": "Lemon", "qty": 1, "unit": "whole", "aisle": "Produce", "stores": ["Safeway", "Trader Joe's", "Cardenas Markets", "Lucky"] }
+        {
+          "name": "Peeled shrimp",
+          "qty": 1.5,
+          "unit": "lb",
+          "aisle": "Meat & Seafood",
+          "stores": ["Safeway", "Target", "Whole Foods Market", "Lucky"],
+          "pack": { "label": "1 lb bag", "qty": 1, "unit": "lb", "price": 9.19 }
+        },
+        {
+          "name": "Jasmine rice",
+          "qty": 2,
+          "unit": "cups",
+          "aisle": "Pantry & Grains",
+          "stores": ["Safeway", "Target", "Trader Joe's", "Lucky"],
+          "pack": { "label": "2 lb (32 oz) bag", "qty": 16, "unit": "cups", "price": 4.89 }
+        },
+        {
+          "name": "Butter",
+          "qty": 3,
+          "unit": "tbsp",
+          "aisle": "Dairy & Eggs",
+          "stores": ["Safeway", "Target", "Whole Foods Market", "Lucky"],
+          "pack": { "label": "1 lb (4 sticks)", "qty": 32, "unit": "tbsp", "price": 4.99 }
+        },
+        {
+          "name": "Garlic",
+          "qty": 4,
+          "unit": "cloves",
+          "aisle": "Produce",
+          "stores": ["Safeway", "Target", "Whole Foods Market", "Cardenas Markets"],
+          "pack": { "label": "3-bulb pack", "qty": 30, "unit": "cloves", "price": 2.69 }
+        },
+        {
+          "name": "Lemon",
+          "qty": 1,
+          "unit": "whole",
+          "aisle": "Produce",
+          "stores": ["Safeway", "Trader Joe's", "Lucky", "Cardenas Markets"],
+          "pack": { "label": "1 each", "qty": 1, "unit": "whole", "price": 0.69 }
+        }
+      ]
+    },
+    "Greek Yogurt Berry Bowl": {
+      "name": "Greek Yogurt Berry Bowl",
+      "mealCategory": "Breakfast",
+      "prepTime": "10 mins",
+      "baseServings": 2,
+      "allergens": ["Dairy"],
+      "instructions": [
+        "Spoon plain Greek yogurt into two bowls.",
+        "Top with fresh berries and drizzle with honey if desired.",
+        "Serve immediately chilled."
+      ],
+      "ingredients": [
+        {
+          "name": "Plain Greek yogurt",
+          "qty": 2,
+          "unit": "cups",
+          "aisle": "Dairy & Eggs",
+          "stores": ["Safeway", "Target", "Whole Foods Market", "Trader Joe's"],
+          "pack": { "label": "32 oz tub", "qty": 4, "unit": "cups", "price": 7.99 }
+        },
+        {
+          "name": "Fresh strawberries",
+          "qty": 1,
+          "unit": "lb",
+          "aisle": "Produce",
+          "stores": ["Safeway", "Target", "Whole Foods Market", "Lucky"],
+          "pack": { "label": "1 lb clamshell", "qty": 1, "unit": "lb", "price": 3.99 }
+        }
+      ]
+    },
+    "Turkey & Avocado Wrap": {
+      "name": "Turkey & Avocado Wrap",
+      "mealCategory": "Lunch",
+      "prepTime": "12 mins",
+      "baseServings": 2,
+      "allergens": ["Wheat", "Dairy"],
+      "instructions": [
+        "Warm flour tortillas briefly in a dry skillet so they stay pliable.",
+        "Layer sliced oven-roasted turkey breast, sliced avocado, and baby spinach.",
+        "Roll tightly, slice in half, and serve."
+      ],
+      "ingredients": [
+        {
+          "name": "Deli turkey breast",
+          "qty": 0.5,
+          "unit": "lb",
+          "aisle": "Deli",
+          "stores": ["Safeway", "Target", "Lucky"],
+          "pack": { "label": "1 lb pack", "qty": 1, "unit": "lb", "price": 6.68 }
+        },
+        {
+          "name": "Hass avocado",
+          "qty": 2,
+          "unit": "whole",
+          "aisle": "Produce",
+          "stores": ["Safeway", "Target", "Whole Foods Market", "Cardenas Markets"],
+          "pack": { "label": "1 each", "qty": 1, "unit": "whole", "price": 2.00 }
+        },
+        {
+          "name": "Flour tortillas",
+          "qty": 2,
+          "unit": "tortillas",
+          "aisle": "Bakery & Bread",
+          "stores": ["Safeway", "Target", "Cardenas Markets", "Lucky"],
+          "pack": { "label": "8-count pack", "qty": 8, "unit": "tortillas", "price": 3.49 }
+        }
       ]
     }
   }
