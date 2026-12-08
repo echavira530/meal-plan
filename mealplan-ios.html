@@ -3592,13 +3592,6 @@
         }
       }
 
-      function getCategoryDishNames(mealType) {
-        const target = String(mealType || "").trim().toLowerCase();
-        return Object.keys(state.recipes)
-          .filter((name) => String(state.recipes[name]?.mealCategory || "").trim().toLowerCase() === target)
-          .sort((a, b) => a.localeCompare(b));
-      }
-
       function renderPlanner() {
         const dayPills = document.getElementById("planner-day-pills");
         if (!dayPills) return;
@@ -3616,81 +3609,6 @@
             state.selectedDay = d;
             saveState();
             renderPlanner();
-          });
-          dayPills.appendChild(btn);
-        }
-
-        const dayTitle = document.getElementById("planner-active-day-title");
-        if (dayTitle) dayTitle.textContent = state.selectedDay;
-
-        const slotsList = document.getElementById("planner-slots-list");
-        if (!slotsList) return;
-        slotsList.innerHTML = "";
-
-        for (const meal of MEAL_TYPES) {
-          const slot = state.schedule[state.selectedDay]?.[meal] || { dish: "", portions: state.householdSize };
-          const rec = slot.dish ? state.recipes[slot.dish] : null;
-          const portions = Math.min(25, Math.max(1, Number(slot.portions) || state.householdSize));
-          const scale = rec ? portions / Math.max(1, Number(rec.baseServings) || 4) : 1;
-          const categoryDishes = getCategoryDishNames(meal);
-
-          const card = document.createElement("div");
-          card.className = "ios-card p-4 space-y-3";
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[15px] font-extrabold text-slate-900">${escapeHtml(meal)}</span>
-              <div class="flex items-center gap-2">
-                <select class="h-8 px-2.5 rounded-lg bg-[#f2f2f7] border border-slate-200 text-[12px] font-bold slot-portions-select">
-                  ${Array.from({ length: 25 }, (_, idx) => idx + 1)
-                    .map((p) => `<option value="${p}" ${p === portions ? "selected" : ""}>${p} ${p === 1 ? "serving" : "servings"}</option>`).join("")}
-                </select>
-                ${rec ? `<span class="px-2 py-0.5 rounded-lg bg-[#22b552]/15 text-[#167a37] text-[11px] font-bold">${scale.toFixed(2)}x</span>` : ""}
-                ${slot.dish ? `<button type="button" class="h-8 px-2.5 rounded-lg bg-[#ff3b30]/10 text-[#ff3b30] text-[11px] font-bold clear-slot-btn">Clear</button>` : ""}
-              </div>
-            </div>
-
-            <select class="w-full h-11 px-3 rounded-xl bg-[#f8fafc] border border-slate-200 text-[13px] font-semibold text-slate-900 slot-dish-select">
-              <option value="">— Select ${escapeHtml(meal)} —</option>
-              ${categoryDishes.map((n) => `<option value="${escapeHtml(n)}" ${slot.dish === n ? "selected" : ""}>${escapeHtml(n)}</option>`).join("")}
-            </select>
-
-            ${rec ? `
-              <div class="rounded-xl bg-[#f8fafc] p-3 text-[12px] text-slate-600 space-y-1">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Scaled for ${portions} ${portions === 1 ? "person" : "people"}</div>
-                <div class="flex flex-wrap gap-x-3 gap-y-1">
-                  ${(rec.ingredients || []).map((ing) => `<span><strong class="text-[#167a37]">${escapeHtml(formatQty((Number(ing.qty) || 0) * scale))} ${escapeHtml(ing.unit)}</strong> ${escapeHtml(ing.name)}</span>`).join("")}
-                </div>
-              </div>
-            ` : ""}
-          `;
-
-          card.querySelector(".slot-portions-select")?.addEventListener("change", (e) => {
-            state.schedule[state.selectedDay][meal].portions = parseInt(e.target.value, 10) || state.householdSize;
-            saveState();
-            renderHeader();
-            renderPlanner();
-            renderGroceries();
-          });
-
-          card.querySelector(".slot-dish-select")?.addEventListener("change", (e) => {
-            state.schedule[state.selectedDay][meal].dish = e.target.value;
-            saveState();
-            renderHeader();
-            renderPlanner();
-            renderGroceries();
-          });
-
-          card.querySelector(".clear-slot-btn")?.addEventListener("click", () => {
-            state.schedule[state.selectedDay][meal].dish = "";
-            saveState();
-            renderHeader();
-            renderPlanner();
-            renderGroceries();
-          });
-
-          slotsList.appendChild(card);
-        }
-      }
           });
           dayPills.appendChild(btn);
         }
