@@ -3656,16 +3656,15 @@ function getPlannerDishNames(meal, currentDish = "") {
           card.innerHTML = `
             <div class="flex items-center justify-between gap-2">
               <span class="text-[15px] font-extrabold text-slate-900">${escapeHtml(meal)}</span>
-              <div class="flex items-center gap-2">
-  ${mealDishNames
-                .map(
-                  (n) =>
-                    `<option value="${escapeHtml(n)}" ${slot.dish === n ? "selected" : ""}>${escapeHtml(n)}</option>`
-                )
-                .join("")}
-                </select>
-                ${rec ? `<span class="px-2 py-0.5 rounded-lg bg-[#22b552]/15 text-[#167a37] text-[11px] font-bold">${scale.toFixed(2)}x</span>` : ""}
-                ${slot.dish ? `<button type="button" class="h-8 px-2.5 rounded-lg bg-[#ff3b30]/10 text-[#ff3b30] text-[11px] font-bold clear-slot-btn">Clear</button>` : ""}
+            <div class="flex min-w-0 flex-1 items-center gap-2">
+              <select class="min-w-0 flex-1 max-w-full truncate rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900">
+                ${mealDishNames
+                  .map(
+                    (n) =>
+                      `<option value="${escapeHtml(n)}" ${slot.dish === n ? "selected" : ""}>${escapeHtml(n)}</option>`
+                  )
+                  .join("")}
+              </select>                ${slot.dish ? `<button type="button" class="h-8 px-2.5 rounded-lg bg-[#ff3b30]/10 text-[#ff3b30] text-[11px] font-bold clear-slot-btn">Clear</button>` : ""}
               </div>
             </div>
 
