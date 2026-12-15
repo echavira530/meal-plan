@@ -571,6 +571,10 @@
             <span>Export JSON Backup</span>
             <span>&rsaquo;</span>
           </button>
+          <button type="button" id="btn-export-ai" class="w-full h-12 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[14px] font-bold flex items-center justify-between transition">
+            <span>Copy Grocery List for AI</span>
+            <span>&rsaquo;</span>
+          </button>
 
           <button type="button" id="btn-import-json" class="w-full h-12 px-4 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 text-[14px] font-bold flex items-center justify-between transition">
             <span>Import JSON Backup</span>
@@ -4241,6 +4245,43 @@ function getPlannerDishNames(meal, currentDish = "") {
         document.getElementById("btn-header-json")?.addEventListener("click", exportJsonBackup);
         document.getElementById("btn-header-json-mobile")?.addEventListener("click", exportJsonBackup);
         document.getElementById("btn-export-json")?.addEventListener("click", exportJsonBackup);
+        document.getElementById("btn-export-ai")?.addEventListener("click", () => {
+        const allItems = computeGroceries();
+        const pending = allItems.filter((i) => !state.checked[i.key]);
+        const listToCopy = pending.length ? pending : allItems;
+        if (!listToCopy.length) {
+          showToast("No grocery items to copy for AI.", "warning");
+          return;
+        }
+        const lines = listToCopy.map(
+          (i) => `- ${formatQty(i.qty)} ${i.unit} ${i.name}`
+        );
+        const aiText = [
+          "Please help me find and add these grocery items to my cart:",
+          ...lines
+        ].join("\n");
+
+        const finishCopy = () => showToast("Copied AI-ready grocery list!", "success");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(aiText).then(finishCopy).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = aiText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            finishCopy();
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = aiText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          finishCopy();
+        }
+      });
 
         // Recipe lookup
         const lookupInput = document.getElementById("lookup-search-input");
