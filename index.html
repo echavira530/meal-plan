@@ -412,7 +412,18 @@
             <span>+ Custom Dish</span>
           </button>
         </div>
-
+        <!-- Per-Account Recipe Bulk Controls -->
+        <div id="recipe-bulk-bar" class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#f8fafc] border border-slate-200/80">
+          <div class="flex flex-wrap items-center gap-2 text-[12px]">
+            <span id="recipe-scope-label" class="font-bold text-slate-700">Guest Library View</span>
+            <span id="recipe-counts-label" class="text-slate-500">· Built-in &amp; Custom recipes</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-toggle-all-recipes" class="h-8 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[12px] font-bold transition">
+              Remove All
+            </button>
+          </div>
+        </div>
         <!-- Search Bar -->
         <div class="flex items-center gap-2.5">
           <input
@@ -981,6 +992,66 @@
       });
 
       renderAccountUi();
+      function getRecipeBulkState() {
+        const db = loadAccountsDb();
+        const activeEmail = getActiveAccountEmail();
+        const acct = activeEmail ? db[activeEmail] : null;
+        return {
+          db,
+          activeEmail,
+          acct,
+          hiddenAll: Boolean(acct && acct.hideBuiltInRecipes)
+        };
+      }
+
+      function renderRecipeBulkUi() {
+        const scopeLabel = document.getElementById("recipe-scope-label");
+        const countsLabel = document.getElementById("recipe-counts-label");
+        const toggleBtn = document.getElementById("btn-toggle-all-recipes");
+        if (!scopeLabel || !countsLabel || !toggleBtn) return;
+
+        const { acct, hiddenAll } = getRecipeBulkState();
+        if (acct) {
+          scopeLabel.textContent = `${acct.email} Library`;
+          countsLabel.textContent = hiddenAll
+            ? "· Built-in recipes hidden for this account"
+            : "· Built-in & Custom recipes active";
+          toggleBtn.textContent = hiddenAll ? "Restore All" : "Remove All";
+        } else {
+          scopeLabel.textContent = "Guest Library View";
+          countsLabel.textContent = hiddenAll
+            ? "· Built-in recipes hidden"
+            : "· Built-in & Custom recipes";
+          toggleBtn.textContent = hiddenAll ? "Restore All" : "Remove All";
+        }
+      }
+
+      document.getElementById("btn-toggle-all-recipes")?.addEventListener("click", () => {
+        const { db, activeEmail, acct, hiddenAll } = getRecipeBulkState();
+        const nextHidden = !hiddenAll;
+
+        if (acct && activeEmail) {
+          acct.hideBuiltInRecipes = nextHidden;
+          saveAccountsDb(db);
+          showToast(
+            nextHidden
+              ? `Hidden built-in recipes for ${acct.email}.`
+              : `Restored built-in recipes for ${acct.email}.`,
+            "info"
+          );
+        } else {
+          showToast(
+            nextHidden
+              ? "Toggled bulk remove state in Guest Mode (sign in to save per account)."
+              : "Toggled bulk restore state in Guest Mode.",
+            "info"
+          );
+        }
+
+        renderRecipeBulkUi();
+      });
+
+      renderRecipeBulkUi();
       const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
       const MEAL_TYPES = ["Breakfast", "Lunch", "Dinner", "Snack"];
       const AISLES = [
