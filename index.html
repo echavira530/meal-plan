@@ -1049,6 +1049,9 @@
         }
 
         renderRecipeBulkUi();
+        if (typeof renderLookupSection === "function") {
+        renderLookupSection();
+        }
       });
 
       renderRecipeBulkUi();
@@ -3632,7 +3635,7 @@
         const poolMap = { ...state.discovery, ...state.recipes };
         const all = Object.values(poolMap);
 
-        const filtered = all.filter((rec) => {
+        const filtered = all.filter((rec) => { ... })
           if (state.onlyAllergenSafe && getRecipeConflicts(rec).length > 0) return false;
           if (!query) return true;
           const hay = [
