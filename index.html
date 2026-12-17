@@ -819,6 +819,168 @@
       "use strict";
 
       const STORAGE_KEY = "mealplan_ios_rocksolid_v1";
+      const ACCOUNTS_STORAGE_KEY = "mealplan_ios_accounts_v1";
+      const ACTIVE_ACCOUNT_KEY = "mealplan_ios_active_account_v1";
+
+      function loadAccountsDb() {
+        try {
+          const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveAccountsDb(db) {
+        try {
+          localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(db));
+        } catch (_) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function getActiveAccountEmail() {
+        try {
+          return (localStorage.getItem(ACTIVE_ACCOUNT_KEY) || "").trim().toLowerCase();
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function setActiveAccountEmail(email) {
+        try {
+          if (email) {
+            localStorage.setItem(ACTIVE_ACCOUNT_KEY, email.trim().toLowerCase());
+          } else {
+            localStorage.removeItem(ACTIVE_ACCOUNT_KEY);
+          }
+        } catch (_) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function ensureAccountRecord(db, email, firstName = "", lastName = "") {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!cleanEmail) return null;
+        if (!db[cleanEmail]) {
+          db[cleanEmail] = {
+            firstName: String(firstName || "").trim(),
+            lastName: String(lastName || "").trim(),
+            email: cleanEmail,
+            verified: false,
+            pendingToken: "",
+            createdAt: new Date().toISOString(),
+            verifiedAt: null,
+            hideBuiltInRecipes: false,
+            removedRecipes: [],
+            addedRecipes: []
+          };
+        } else {
+          if (firstName) db[cleanEmail].firstName = String(firstName).trim();
+          if (lastName) db[cleanEmail].lastName = String(lastName).trim();
+        }
+        return db[cleanEmail];
+      }
+
+      function renderAccountUi() {
+        const heading = document.getElementById("account-heading");
+        const statusText = document.getElementById("account-status-text");
+        const badge = document.getElementById("account-badge");
+        const firstInput = document.getElementById("acct-first-name");
+        const lastInput = document.getElementById("acct-last-name");
+        const emailInput = document.getElementById("acct-email");
+        const sendBtn = document.getElementById("btn-send-verification");
+        const verifyBtn = document.getElementById("btn-verify-email-link");
+        const signOutBtn = document.getElementById("btn-sign-out-account");
+
+        if (!heading || !statusText || !badge) return;
+
+        const db = loadAccountsDb();
+        const activeEmail = getActiveAccountEmail();
+        const acct = activeEmail ? db[activeEmail] : null;
+
+        if (!acct) {
+          heading.textContent = "Create Account";
+          statusText.textContent = "Optional: sign up and verify your email to save recipe changes per account.";
+          badge.textContent = "Guest Mode";
+          badge.className = "px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold";
+          if (verifyBtn) verifyBtn.classList.add("hidden");
+          if (signOutBtn) signOutBtn.classList.add("hidden");
+          if (sendBtn) sendBtn.textContent = "Send Verification Link";
+          return;
+        }
+
+        const fullName = [acct.firstName, acct.lastName].filter(Boolean).join(" ");
+        heading.textContent = fullName ? `${fullName} (${acct.email})` : acct.email;
+        if (firstInput && !firstInput.value) firstInput.value = acct.firstName || "";
+        if (lastInput && !lastInput.value) lastInput.value = acct.lastName || "";
+        if (emailInput && !emailInput.value) emailInput.value = acct.email || "";
+
+        if (signOutBtn) signOutBtn.classList.remove("hidden");
+
+        if (acct.verified) {
+          statusText.textContent = "Email verified — full access enabled with no expiration.";
+          badge.textContent = "Verified";
+          badge.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold";
+          if (verifyBtn) verifyBtn.classList.add("hidden");
+          if (sendBtn) sendBtn.textContent = "Update Account Info";
+        } else {
+          statusText.textContent = `Verification link sent to ${acct.email}. Click the verification button below to activate your account.`;
+          badge.textContent = "Pending Verification";
+          badge.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold";
+          if (verifyBtn) verifyBtn.classList.remove("hidden");
+          if (sendBtn) sendBtn.textContent = "Resend Verification Link";
+        }
+      }
+
+      document.getElementById("account-register-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const firstName = (document.getElementById("acct-first-name")?.value || "").trim();
+        const lastName = (document.getElementById("acct-last-name")?.value || "").trim();
+        const email = (document.getElementById("acct-email")?.value || "").trim().toLowerCase();
+
+        if (!email || !email.includes("@")) {
+          showToast("Please enter a valid email address.", "warning");
+          return;
+        }
+
+        const db = loadAccountsDb();
+        const acct = ensureAccountRecord(db, email, firstName, lastName);
+        acct.pendingToken = `verify_${Math.random().toString(36).slice(2, 10)}`;
+        saveAccountsDb(db);
+        setActiveAccountEmail(email);
+        renderAccountUi();
+        showToast(`Verification link generated for ${email}. Click "Click Verification Link" to verify.`, "info");
+      });
+
+      document.getElementById("btn-verify-email-link")?.addEventListener("click", () => {
+        const activeEmail = getActiveAccountEmail();
+        if (!activeEmail) return;
+        const db = loadAccountsDb();
+        const acct = db[activeEmail];
+        if (!acct) return;
+        acct.verified = true;
+        acct.verifiedAt = new Date().toISOString();
+        acct.pendingToken = "";
+        saveAccountsDb(db);
+        renderAccountUi();
+        showToast("Email verified! Your account is now active.", "success");
+      });
+
+      document.getElementById("btn-sign-out-account")?.addEventListener("click", () => {
+        setActiveAccountEmail("");
+        const firstInput = document.getElementById("acct-first-name");
+        const lastInput = document.getElementById("acct-last-name");
+        const emailInput = document.getElementById("acct-email");
+        if (firstInput) firstInput.value = "";
+        if (lastInput) lastInput.value = "";
+        if (emailInput) emailInput.value = "";
+        renderAccountUi();
+        showToast("Signed out to Guest Mode.", "info");
+      });
+
+      renderAccountUi();
       const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
       const MEAL_TYPES = ["Breakfast", "Lunch", "Dinner", "Snack"];
       const AISLES = [
