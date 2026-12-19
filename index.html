@@ -1124,7 +1124,7 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
           instructions: "Whisk pancake mix with milk and egg until just combined. Cook pancakes on a lightly oiled griddle while browning sausage links in a skillet.",
           ingredients: [
             { name: "Pancake mix", qty: 2, unit: "cups", aisle: "Pantry & Grains", packSize: 8, packUnit: "cups", packPrice: 4.29, stores: ["Trader Joe's", "Safeway", "Target"] },
-            { name: "Whole milk", qty: 1.5, unit: "cups", aisle: "Dairy & Refrigerated", packSize: 8, unit: "cups", packPrice: 3.89, stores: ["Safeway", "Target", "Lucky"] },
+            { name: "Whole milk", qty: 1.5, unit: "cups", aisle: "Dairy & Refrigerated", packSize: 8, packUnit: "cups", packPrice: 3.89, stores: ["Safeway", "Target", "Lucky"] },
             { name: "Large eggs", qty: 1, unit: "whole", aisle: "Dairy & Refrigerated", packSize: 12, packUnit: "whole", packPrice: 4.29, stores: ["Safeway", "Trader Joe's", "Target"] },
             { name: "Breakfast sausage links", qty: 1, unit: "pack", aisle: "Meat & Seafood", packSize: 1, packUnit: "pack", packPrice: 5.49, stores: ["Safeway", "Trader Joe's", "Target"] }
           ]
@@ -1152,7 +1152,7 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
           instructions: "Simmer rolled oats with milk and cinnamon until creamy. Slice ripe bananas over the top and drizzle lightly with honey.",
           ingredients: [
             { name: "Rolled oats", qty: 2, unit: "cups", aisle: "Pantry & Grains", packSize: 10, packUnit: "cups", packPrice: 3.99, stores: ["Trader Joe's", "Safeway", "Target"] },
-            { name: "Whole milk", qty: 4, unit: "cups", aisle: "Dairy & Refrigerated", packSize: 8, unit: "cups", packPrice: 3.89, stores: ["Safeway", "Target", "Lucky"] },
+            { name: "Whole milk", qty: 4, unit: "cups", aisle: "Dairy & Refrigerated", packSize: 8, packUnit: "cups", packPrice: 3.89, stores: ["Safeway", "Target", "Lucky"] },
             { name: "Bananas", qty: 3, unit: "whole", aisle: "Produce", packSize: 5, packUnit: "whole", packPrice: 1.79, stores: ["Trader Joe's", "Safeway", "Cardenas Markets"] },
             { name: "Ground cinnamon", qty: 1, unit: "tsp", aisle: "Spices & Condiments", packSize: 20, packUnit: "tsp", packPrice: 2.99, stores: ["Safeway", "Target", "Whole Foods Market"] }
           ]
@@ -3949,7 +3949,7 @@ function getPlannerDishNames(meal, currentDish = "") {
             <div class="flex items-center justify-between gap-2">
               <span class="text-[15px] font-extrabold text-slate-900">${escapeHtml(meal)}</span>
             <div class="flex min-w-0 flex-1 items-center gap-2">
-              <select class="min-w-0 flex-1 max-w-full truncate rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900">
+              <select class="slot-dish-select min-w-0 flex-1 max-w-full truncate rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900">
                 ${mealDishNames
                   .map(
                     (n) =>
@@ -4586,24 +4586,6 @@ function getPlannerDishNames(meal, currentDish = "") {
             }, 450);
           }
         });
-        lookupInput?.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            if (lookupDebounceTimer) clearTimeout(lookupDebounceTimer);
-            runRecipeLookup();
-          }
-        });
-        document.getElementById("btn-lookup-search")?.addEventListener("click", () => {
-          if (lookupDebounceTimer) clearTimeout(lookupDebounceTimer);
-          runRecipeLookup();
-        });
-        lookupInput?.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            runRecipeLookup();
-          }
-        });
-        document.getElementById("btn-lookup-search")?.addEventListener("click", runRecipeLookup);
 
         // Allergens
         document.getElementById("allergen-safe-checkbox")?.addEventListener("change", (e) => {
