@@ -945,7 +945,7 @@
         }
       }
 
-      document.getElementById("account-register-form")?.addEventListener("submit", (e) => {
+document.getElementById("account-register-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const firstName = (document.getElementById("acct-first-name")?.value || "").trim();
         const lastName = (document.getElementById("acct-last-name")?.value || "").trim();
@@ -957,12 +957,19 @@
         }
 
         const db = loadAccountsDb();
+        const existed = Boolean(db[email]);
         const acct = ensureAccountRecord(db, email, firstName, lastName);
         acct.pendingToken = `verify_${Math.random().toString(36).slice(2, 10)}`;
         saveAccountsDb(db);
         setActiveAccountEmail(email);
         renderAccountUi();
-        showToast(`Verification link generated for ${email}. Click "Click Verification Link" to verify.`, "info");
+        renderRecipeBulkUi();
+        showToast(
+          existed
+            ? `Updated account & regenerated verification link for ${email}.`
+            : `Verification link generated for ${email}. Click "Click Verification Link" to verify.`,
+          "info"
+        );
       });
 
       document.getElementById("btn-verify-email-link")?.addEventListener("click", () => {
@@ -979,15 +986,15 @@
         showToast("Email verified! Your account is now active.", "success");
       });
 
-      document.getElementById("btn-sign-out-account")?.addEventListener("click", () => {
+     document.getElementById("btn-sign-out-account")?.addEventListener("click", () => {
         setActiveAccountEmail("");
-        const firstInput = document.getElementById("acct-first-name");
-        const lastInput = document.getElementById("acct-last-name");
-        const emailInput = document.getElementById("acct-email");
-        if (firstInput) firstInput.value = "";
-        if (lastInput) lastInput.value = "";
-        if (emailInput) emailInput.value = "";
+        ["acct-first-name", "acct-last-name", "acct-email"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
         renderAccountUi();
+        renderRecipeBulkUi();
+        if (typeof renderLookupSection === "function") renderLookupSection();
         showToast("Signed out to Guest Mode.", "info");
       });
 
