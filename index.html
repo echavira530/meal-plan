@@ -832,6 +832,7 @@
       const STORAGE_KEY = "mealplan_ios_rocksolid_v1";
       const ACCOUNTS_STORAGE_KEY = "mealplan_ios_accounts_v1";
       const ACTIVE_ACCOUNT_KEY = "mealplan_ios_active_account_v1";
+      let guestHideBuiltInRecipes = false;
 
       function loadAccountsDb() {
         try {
@@ -951,7 +952,7 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         const lastName = (document.getElementById("acct-last-name")?.value || "").trim();
         const email = (document.getElementById("acct-email")?.value || "").trim().toLowerCase();
 
-        if (!email || !email.includes("@")) {
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           showToast("Please enter a valid email address.", "warning");
           return;
         }
@@ -959,15 +960,20 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         const db = loadAccountsDb();
         const existed = Boolean(db[email]);
         const acct = ensureAccountRecord(db, email, firstName, lastName);
-        acct.pendingToken = `verify_${Math.random().toString(36).slice(2, 10)}`;
+        if (!acct.verified) {
+          acct.pendingToken = `verify_${Math.random().toString(36).slice(2, 10)}`;
+        }
         saveAccountsDb(db);
         setActiveAccountEmail(email);
         renderAccountUi();
         renderRecipeBulkUi();
+        if (typeof renderLookupSection === "function") renderLookupSection();
         showToast(
-          existed
-            ? `Updated account & regenerated verification link for ${email}.`
-            : `Verification link generated for ${email}. Click "Click Verification Link" to verify.`,
+          acct.verified
+            ? `Updated account info for ${email}.`
+            : existed
+              ? `Updated account & regenerated verification link for ${email}.`
+              : `Verification link generated for ${email}. Click "Click Verification Link" to verify.`,
           "info"
         );
       });
@@ -1007,7 +1013,7 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
           db,
           activeEmail,
           acct,
-          hiddenAll: Boolean(acct && acct.hideBuiltInRecipes)
+          hiddenAll: acct ? Boolean(acct.hideBuiltInRecipes) : guestHideBuiltInRecipes
         };
       }
 
@@ -1047,18 +1053,19 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
             "info"
           );
         } else {
+          guestHideBuiltInRecipes = nextHidden;
           showToast(
             nextHidden
-              ? "Toggled bulk remove state in Guest Mode (sign in to save per account)."
-              : "Toggled bulk restore state in Guest Mode.",
+              ? "Hidden built-in recipes in Guest Mode (sign in to save per account)."
+              : "Restored built-in recipes in Guest Mode.",
             "info"
           );
         }
 
         renderRecipeBulkUi();
-        if (typeof renderLookupSection === "function") {
-        renderLookupSection();
-        }
+        if (typeof renderLookupSection === "function") renderLookupSection();
+        if (typeof renderSavedRecipes === "function") renderSavedRecipes();
+        if (typeof renderAll === "function") renderAll();
       });
 
       renderRecipeBulkUi();
@@ -3816,7 +3823,13 @@ const filtered = all.filter((rec) => {
           filterInput.value = state.savedQuery;
         }
 
-        const allSaved = Object.values(state.recipes);
+        const hideBuiltIns = typeof getRecipeBulkState === "function" && getRecipeBulkState().hiddenAll;
+        const builtInNames = new Set(Object.keys(typeof INITIAL_RECIPES === "object" && INITIAL_RECIPES ? INITIAL_RECIPES : {}));
+        const allSaved = Object.values(state.recipes).filter((r) => {
+          if (!hideBuiltIns || !r) return true;
+          if (r.isCustom || r.custom) return true;
+          return !builtInNames.has(r.name);
+        });
         const counts = {
           ALL: allSaved.length,
           Dinner: allSaved.filter((r) => r.mealCategory === "Dinner").length,
