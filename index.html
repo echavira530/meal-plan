@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="MealPlan iOS" />
+  <meta name="apple-mobile-web-app-title" content="TastySchedule" />
   <meta name="theme-color" content="#f2f2f7" />
-  <title>MealPlan iOS — Weekly Meal Planner &amp; Smart Grocery List</title>
+  <title>TastySchedule — Weekly Meal Planner &amp; Smart Grocery List</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -322,7 +322,7 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="text-[17px] font-extrabold tracking-tight text-slate-900 truncate leading-tight">MealPlan iOS</h1>
+            <h1 class="text-[17px] font-extrabold tracking-tight text-slate-900 truncate leading-tight">TastySchedule</h1>
             <p id="header-subtitle" class="text-[11px] font-medium text-slate-500 truncate mt-0.5">No Allergies &middot; 4 People &middot; Mon&ndash;Sun</p>
           </div>
         </div>
@@ -843,9 +843,23 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "mealplan_ios_rocksolid_v1";
-      const ACCOUNTS_STORAGE_KEY = "mealplan_ios_accounts_v1";
-      const ACTIVE_ACCOUNT_KEY = "mealplan_ios_active_account_v1";
+      const STORAGE_KEY = "tastyschedule_rocksolid_v1";
+      const ACCOUNTS_STORAGE_KEY = "tastyschedule_accounts_v1";
+      const ACTIVE_ACCOUNT_KEY = "tastyschedule_active_account_v1";
+      (() => {
+        try {
+          const pairs = [
+            ["mealplan_ios_rocksolid_v1", "tastyschedule_rocksolid_v1"],
+            ["mealplan_ios_accounts_v1", "tastyschedule_accounts_v1"],
+            ["mealplan_ios_active_account_v1", "tastyschedule_active_account_v1"]
+          ];
+          for (const [oldKey, newKey] of pairs) {
+            if (localStorage.getItem(newKey) === null && localStorage.getItem(oldKey) !== null) {
+              localStorage.setItem(newKey, localStorage.getItem(oldKey));
+            }
+          }
+        } catch (_) {}
+      })();
       let guestHideBuiltInRecipes = false;
 
       function loadAccountsDb() {
@@ -4328,7 +4342,7 @@ function getPlannerDishNames(meal, currentDish = "") {
         const totalEst = items.reduce((s, i) => s + i.estTotal, 0);
         sheet.innerHTML = `
           <div style="border-bottom:2px solid #16a34a;padding-bottom:10px;margin-bottom:14px;">
-            <h1 style="font-size:20px;font-weight:800;margin:0;color:#14532d;">MealPlan iOS — Weekly Grocery &amp; Meal Summary</h1>
+            <h1 style="font-size:20px;font-weight:800;margin:0;color:#14532d;">TastySchedule — Weekly Grocery &amp; Meal Summary</h1>
             <p style="font-size:12px;color:#475569;margin:4px 0 0;">${escapeHtml(document.getElementById("header-subtitle")?.textContent || "")} · ${items.length} items · Est. $${totalEst.toFixed(2)}</p>
           </div>
           ${AISLES.map((aisle) => {
@@ -4675,7 +4689,7 @@ function getPlannerDishNames(meal, currentDish = "") {
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `mealplan-ios-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.download = `tastyschedule-backup-${new Date().toISOString().slice(0, 10)}.json`;
           document.body.appendChild(a);
           a.click();
           a.remove();
@@ -5021,7 +5035,7 @@ function getPlannerDishNames(meal, currentDish = "") {
           bindEvents();
           renderAll();
         } catch (err) {
-          console.error("MealPlan iOS initialization error:", err);
+          console.error("TastySchedule initialization error:", err);
           state = createDefaultState();
           bindEvents();
           renderAll();
