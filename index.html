@@ -354,18 +354,31 @@
       </div>
     </div>
   </header>
+  <div id="guest-header-signin-row" class="max-w-6xl mx-auto px-4 pt-2 flex justify-end no-print">
+    <button type="button" id="header-sign-in-btn" onclick="openAccountModal('signin')" class="h-9 px-4 rounded-full bg-[#22b552] hover:bg-[#1ca047] text-white text-[12px] font-bold transition shrink-0">Sign In</button>
+  </div>
 
   <!-- =================================================================== -->
   <!-- MAIN CONTENT                                                        -->
   <!-- =================================================================== -->
   <main class="ios-main no-print space-y-4">
+    <section id="guest-landing-banner" class="rounded-3xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50 to-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-[18px] font-extrabold text-slate-900">Plan meals faster on tastyschedule.com</h2>
+        <p class="text-[13px] text-slate-600 mt-1">Browse and search recipes as a guest. Create an account or sign in to save custom dishes, edits, and meal plans.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="document.getElementById('guest-landing-banner')?.classList.add('hidden')" class="h-10 px-4 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-[13px] font-bold transition">Try as Guest</button>
+        <button type="button" onclick="openAccountModal('register')" class="h-10 px-4 rounded-xl bg-[#22b552] hover:bg-[#1ca047] text-white text-[13px] font-bold transition">Create Account / Sign In</button>
+      </div>
+    </section>
 
     <!-- ================================================================= -->
     <!-- TAB 1: RECIPES (DEFAULT VIEW)                                     -->
     <!-- ================================================================= -->
     <section id="panel-recipes" class="space-y-4">
     <!-- User Account & Email Verification Card -->
-      <div id="account-card" class="ios-card p-5 sm:p-6 space-y-4">
+      <div id="account-card" class="ios-card p-5 sm:p-6 space-y-4 hidden">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Account &amp; Access</span>
@@ -860,6 +873,38 @@
         }
       }
 
+      let pendingAuthAction = null;
+
+      function hasActiveAccount() {
+        const email = getActiveAccountEmail();
+        return Boolean(email && loadAccountsDb()[email]);
+      }
+
+      function openAccountModal(focusMode = "register") {
+        const card = document.getElementById("account-card");
+        if (card) card.classList.remove("hidden");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        const targetId = focusMode === "signin" ? "acct-email" : "acct-first-name";
+        setTimeout(() => document.getElementById(targetId)?.focus(), 250);
+      }
+
+      function requireAccountForAction(label, onAuthorized) {
+        if (hasActiveAccount()) {
+          onAuthorized();
+          return true;
+        }
+        pendingAuthAction = { label, run: onAuthorized };
+        showToast(`Create an account or sign in to ${label}.`, "warning");
+        openAccountModal("register");
+        return false;
+      }
+
+      function flushPendingAuthAction() {
+        if (!pendingAuthAction || !hasActiveAccount()) return;
+        const action = pendingAuthAction;
+        pendingAuthAction = null;
+        action.run();
+      }
       function setActiveAccountEmail(email) {
         try {
           if (email) {
@@ -930,6 +975,12 @@
         if (emailInput && !emailInput.value) emailInput.value = acct.email || "";
 
         if (signOutBtn) signOutBtn.classList.remove("hidden");
+        const landingBanner = document.getElementById("guest-landing-banner");
+        const headerRow = document.getElementById("guest-header-signin-row");
+        const panelCard = document.getElementById("account-card");
+        if (landingBanner) landingBanner.classList.add("hidden");
+        if (headerRow) headerRow.classList.add("hidden");
+        panelCard?.classList.remove("hidden");
 
         if (acct.verified) {
           statusText.textContent = "Email verified — full access enabled with no expiration.";
@@ -990,6 +1041,7 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         saveAccountsDb(db);
         renderAccountUi();
         showToast("Email verified! Your account is now active.", "success");
+        flushPendingAuthAction();
       });
 
      document.getElementById("btn-sign-out-account")?.addEventListener("click", () => {
@@ -1002,6 +1054,26 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         renderRecipeBulkUi();
         if (typeof renderLookupSection === "function") renderLookupSection();
         showToast("Signed out to Guest Mode.", "info");
+      });
+
+      document.getElementById("btn-sign-in-account")?.addEventListener("click", () => {
+        const email = (document.getElementById("acct-email")?.value || "").trim().toLowerCase();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast("Enter your account email to sign in.", "warning");
+          return;
+        }
+        const db = loadAccountsDb();
+        if (!db[email]) {
+          showToast("No local account found for that email. Send a verification link to register.", "warning");
+          return;
+        }
+        setActiveAccountEmail(email);
+        renderAccountUi();
+        renderRecipeBulkUi();
+        if (typeof renderLookupSection === "function") renderLookupSection();
+        if (typeof renderSavedRecipes === "function") renderSavedRecipes();
+        flushPendingAuthAction();
+        showToast(`Signed in as ${email}.`, "success");
       });
 
       renderAccountUi();
@@ -3892,7 +3964,13 @@ const filtered = all.filter((rec) => {
             </div>
           `;
           card.querySelector(".view-saved-btn")?.addEventListener("click", () => openRecipeDetail(r.name));
-          card.querySelector(".plan-saved-btn")?.addEventListener("click", () => saveAndPlanRecipe(r.name));
+          card.querySelector(".plan-saved-btn")?.addEventListener("click", () => {
+            if (typeof requireAccountForAction === "function") {
+              requireAccountForAction("save and plan recipes", () => saveAndPlanRecipe(r.name));
+            } else {
+              saveAndPlanRecipe(r.name);
+            }
+          });
           grid.appendChild(card);
         }
       }
@@ -4669,7 +4747,13 @@ function getPlannerDishNames(meal, currentDish = "") {
           builderIngredients.push({ name: "", qty: 1, unit: "cup", aisle: "Produce", packSize: 1, packPrice: 3.49, stores: ["Trader Joe's", "Safeway"] });
           renderBuilderIngredientRows();
         });
-        document.getElementById("btn-save-builder")?.addEventListener("click", saveCustomDish);
+        document.getElementById("btn-save-builder")?.addEventListener("click", () => {
+          if (typeof requireAccountForAction === "function") {
+            requireAccountForAction("save custom recipes", () => saveCustomDish());
+          } else {
+            saveCustomDish();
+          }
+        });
 
         // Planner actions
         document.getElementById("btn-sync-portions")?.addEventListener("click", () => {
