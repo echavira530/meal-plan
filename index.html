@@ -838,6 +838,7 @@
   <!-- Printable Sheet -->
   <div id="formatted-print-sheet" aria-hidden="true"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
       "use strict";
@@ -904,6 +905,121 @@
         const action = pendingAuthAction;
         pendingAuthAction = null;
         action.run();
+      }
+      const SUPABASE_URL = "https://vjhglkrbhfzfzgpmsph.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nUdrr57HDj0rSAwX8NVePQ_pJWQI-p7";
+      const sbClient = window.supabase?.createClient
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+          })
+        : null;
+      let cloudSession = null;
+
+      function getCloudUser() {
+        return cloudSession?.user || null;
+      }
+
+      async function sendMagicLinkAuth(email, firstName = "", lastName = "") {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!sbClient) {
+          showToast("Supabase client unavailable; check CDN access.", "warning");
+          return false;
+        }
+        const redirectTo = window.location.protocol.startsWith("http")
+          ? `${window.location.origin}${window.location.pathname}`
+          : "https://tastyschedule.com/";
+        const { error } = await sbClient.auth.signInWithOtp({
+          email: cleanEmail,
+          options: {
+            emailRedirectTo: redirectTo,
+            data: { first_name: firstName, last_name: lastName }
+          }
+        });
+        if (error) {
+          showToast(`Auth error: ${error.message}`, "warning");
+          return false;
+        }
+        const db = loadAccountsDb();
+        const acct = ensureAccountRecord(db, cleanEmail, firstName, lastName);
+        if (acct) {
+          acct.pendingToken = "magic_link_sent";
+          saveAccountsDb(db);
+        }
+        setActiveAccountEmail(cleanEmail);
+        renderAccountUi();
+        showToast(`Magic sign-in link sent to ${cleanEmail}. Check your inbox.`, "success");
+        return true;
+      }
+
+      async function pullCloudUserState() {
+        const user = getCloudUser();
+        if (!sbClient || !user) return;
+        const email = (user.email || "").trim().toLowerCase();
+        const metaFirst = user.user_metadata?.first_name || "";
+        const metaLast = user.user_metadata?.last_name || "";
+
+        const { data: recipeRow } = await sbClient
+          .from("user_recipes")
+          .select("first_name, last_name, hide_built_in_recipes, removed_recipes, added_recipes")
+          .eq("user_id", user.id)
+          .maybeSingle();
+
+        const db = loadAccountsDb();
+        const acct = ensureAccountRecord(
+          db,
+          email,
+          recipeRow?.first_name || metaFirst,
+          recipeRow?.last_name || metaLast
+        );
+        if (acct) {
+          acct.verified = true;
+          acct.pendingToken = "";
+          acct.verifiedAt = acct.verifiedAt || new Date().toISOString();
+          if (recipeRow) {
+            acct.hideBuiltInRecipes = Boolean(recipeRow.hide_built_in_recipes);
+            if (Array.isArray(recipeRow.removed_recipes)) acct.removedRecipes = recipeRow.removed_recipes;
+            if (Array.isArray(recipeRow.added_recipes)) acct.addedRecipes = recipeRow.added_recipes;
+          }
+          saveAccountsDb(db);
+        }
+        setActiveAccountEmail(email);
+        renderAccountUi();
+        renderRecipeBulkUi();
+        if (typeof renderLookupSection === "function") renderLookupSection();
+        if (typeof renderSavedRecipes === "function") renderSavedRecipes();
+        flushPendingAuthAction();
+      }
+
+      async function pushCloudUserRecipes() {
+        const user = getCloudUser();
+        if (!sbClient || !user) return;
+        const email = (user.email || "").trim().toLowerCase();
+        const acct = loadAccountsDb()[email];
+        if (!acct) return;
+        await sbClient.from("user_recipes").upsert({
+          user_id: user.id,
+          first_name: acct.firstName || "",
+          last_name: acct.lastName || "",
+          hide_built_in_recipes: Boolean(acct.hideBuiltInRecipes),
+          removed_recipes: acct.removedRecipes || [],
+          added_recipes: acct.addedRecipes || [],
+          updated_at: new Date().toISOString()
+        }, { onConflict: "user_id" });
+      }
+
+      if (sbClient) {
+        sbClient.auth.getSession().then(({ data }) => {
+          cloudSession = data?.session || null;
+          if (cloudSession?.user) pullCloudUserState();
+        });
+        sbClient.auth.onAuthStateChange((_event, session) => {
+          cloudSession = session || null;
+          if (cloudSession?.user) {
+            pullCloudUserState();
+          } else {
+            renderAccountUi();
+          }
+        });
       }
       function setActiveAccountEmail(email) {
         try {
@@ -1044,7 +1160,9 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         flushPendingAuthAction();
       });
 
-     document.getElementById("btn-sign-out-account")?.addEventListener("click", () => {
+     document.getElementById("btn-sign-out-account")?.addEventListener("click", async () => {
+        if (sbClient) { try { await sbClient.auth.signOut(); } catch (_) {} }
+        cloudSession = null;
         setActiveAccountEmail("");
         ["acct-first-name", "acct-last-name", "acct-email"].forEach((id) => {
           const el = document.getElementById(id);
@@ -1056,13 +1174,17 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         showToast("Signed out to Guest Mode.", "info");
       });
 
-      document.getElementById("btn-sign-in-account")?.addEventListener("click", () => {
+      document.getElementById("btn-sign-in-account")?.addEventListener("click", async () => {
         const email = (document.getElementById("acct-email")?.value || "").trim().toLowerCase();
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           showToast("Enter your account email to sign in.", "warning");
           return;
         }
         const db = loadAccountsDb();
+        if (sbClient) {
+          await sendMagicLinkAuth(email);
+          return;
+        }
         if (!db[email]) {
           showToast("No local account found for that email. Send a verification link to register.", "warning");
           return;
