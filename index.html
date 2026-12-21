@@ -299,7 +299,177 @@
         font-size: 12px;
       }
     }
-  </style>
+  
+      /* TASTYSCHEDULE_COMPACT_TABBAR */
+
+      .ios-tabbar {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 8px !important;
+        min-height: 58px;
+        max-height: 64px;
+      }
+      .ios-tabbar .tab-btn {
+        min-width: 0;
+        padding: 6px 4px !important;
+        gap: 2px;
+        white-space: nowrap;
+      }
+      .ios-tabbar .tab-btn span:not(.tab-badge) {
+        font-size: 10.5px !important;
+        line-height: 1.15;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    
+      /* TASTYSCHEDULE_COOKSHEET_PRINT */
+      #print-cooksheet-view { display: none; }
+      @media print {
+        @page {
+          size: letter portrait;
+          margin: 0.35in;
+        }
+        body.printing-cooksheet > *:not(#print-cooksheet-view) {
+          display: none !important;
+        }
+        body.printing-cooksheet #print-cooksheet-view {
+          display: block !important;
+          color: #0f172a;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          width: 100%;
+          padding: 0;
+        }
+        .cooksheet-day-page {
+          display: flex;
+          flex-direction: column;
+          min-height: 10.15in;
+          height: 10.15in;
+          box-sizing: border-box;
+          break-inside: avoid;
+          page-break-inside: avoid;
+          break-after: page;
+          page-break-after: always;
+          overflow: hidden;
+        }
+        .cooksheet-day-page:last-child {
+          break-after: auto;
+          page-break-after: auto;
+        }
+        .cooksheet-day-header {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          border-bottom: 2px solid #0f172a;
+          padding-bottom: 6px;
+          margin-bottom: 8px;
+          flex-shrink: 0;
+        }
+        .cooksheet-day-header h2 {
+          margin: 0;
+          font-size: 24px;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+        }
+        .cooksheet-day-overview {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px 16px;
+          margin: 0 0 10px;
+          padding: 8px 12px;
+          list-style: none;
+          font-size: 12px;
+          font-weight: 600;
+          color: #1e293b;
+          background: #f8fafc;
+          border: 1px solid #cbd5e1;
+          border-radius: 8px;
+          flex-shrink: 0;
+        }
+        .cooksheet-recipes-grid {
+          flex: 1 1 auto;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-auto-rows: 1fr;
+          gap: 12px;
+          min-height: 0;
+        }
+        .cooksheet-recipe-card {
+          display: flex;
+          flex-direction: column;
+          break-inside: avoid;
+          page-break-inside: avoid;
+          border: 1.5px solid #94a3b8;
+          border-radius: 12px;
+          padding: 13px 15px;
+          margin-top: 0 !important;
+          background: #ffffff;
+          overflow: hidden;
+        }
+        .cooksheet-recipe-card h4 {
+          margin: 0 0 3px;
+          font-size: 14.5px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .cooksheet-recipe-meta {
+          font-size: 11px;
+          color: #475569;
+          margin-bottom: 8px;
+          padding-bottom: 6px;
+          border-bottom: 1px solid #e2e8f0;
+        }
+        .cooksheet-recipe-label {
+          font-size: 10.5px;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: #0f172a;
+          margin-top: 8px;
+          margin-bottom: 4px;
+        }
+        .cooksheet-recipe-label:first-of-type {
+          margin-top: 0;
+        }
+        .cooksheet-recipe-card ul,
+        .cooksheet-recipe-card ol {
+          margin: 0 0 0 18px;
+          padding: 0;
+        }
+        .cooksheet-recipe-card ul {
+          list-style: none;
+          margin-left: 0;
+        }
+        .cooksheet-recipe-card ul li::before {
+          content: "±0 ";
+          color: #475569;
+          margin-right: 4px;
+        }
+        .cooksheet-recipe-card li {
+          margin-bottom: 4px;
+          font-size: 12px;
+          line-height: 1.38;
+        }
+        .cooksheet-notes-box {
+          margin-top: auto;
+          padding-top: 8px;
+          border-top: 1px dashed #cbd5e1;
+          font-size: 10.5px;
+          color: #64748b;
+        }
+        .cooksheet-day-footer {
+          margin-top: 8px;
+          padding-top: 5px;
+          border-top: 1px solid #cbd5e1;
+          display: flex;
+          justify-content: space-between;
+          font-size: 10px;
+          color: #64748b;
+          flex-shrink: 0;
+        }
+      }
+    </style>
 </head>
 <body>
 
@@ -532,6 +702,8 @@
           <button type="button" id="btn-autofill-week" class="h-9 px-3.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-[#167a37] text-[12px] font-bold transition">
             Auto-Fill Week
           </button>
+          <button type="button" id="btn-add-day-groceries" class="h-9 px-3.5 rounded-xl bg-[#007aff] hover:bg-[#0066d6] text-white text-[12px] font-bold transition shadow-2xs">Add to Groceries</button>
+          <button type="button" id="btn-save-week-recipes" class="h-9 px-3.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 text-[12px] font-bold transition">Save Week Recipes</button>
           <button type="button" id="btn-clear-day" class="h-9 px-3.5 rounded-xl bg-[#ff3b30]/10 hover:bg-[#ff3b30]/20 text-[#ff3b30] text-[12px] font-bold transition">
             Clear Day
           </button>
@@ -610,13 +782,32 @@
         </div>
       </div>
 
-      <div id="grocery-groups-list" class="space-y-3"></div>
+      <div id="grocery-day-toggles" class="flex flex-wrap items-center gap-1.5 px-1"></div>
+        <div id="grocery-groups-list" class="space-y-3"></div>
     </section>
 
     <!-- ================================================================= -->
     <!-- TAB 4: EXPORT & BACKUP                                            -->
     <!-- ================================================================= -->
-    <section id="panel-export" class="hidden space-y-4">
+        <section id="panel-cooksheet" class="hidden space-y-4">
+      <div id="saved-week-recipes-card" class="ios-card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-[16px] font-extrabold text-slate-900">Saved Week Cook Sheet</h3>
+            <p id="saved-week-recipes-meta" class="text-[12px] text-slate-500">No weekly recipe snapshot saved yet.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-snapshot-week-recipes" class="h-8 px-3 rounded-xl bg-[#22b552] hover:bg-[#1b9643] text-white text-[12px] font-bold transition">Snapshot Week</button>
+            <button type="button" id="btn-clear-week-recipes" class="h-8 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 text-[12px] font-bold transition">Clear</button>
+              <button type="button" id="btn-print-cooksheet" class="h-8 px-3 rounded-xl bg-[#007aff] hover:bg-[#0066d6] text-white text-[12px] font-bold transition">Print Cook Sheet</button>
+          </div>
+        </div>
+        <div id="saved-week-day-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="saved-week-recipes-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+<section id="panel-export" class="hidden space-y-4">
       <div class="ios-card p-5 space-y-3">
         <h2 class="text-[19px] font-extrabold text-slate-900">Export, Print &amp; Backup</h2>
         <p class="text-[13px] text-slate-500">Print a formatted weekly grocery &amp; meal summary, download/restore a JSON backup, or reset defaults.</p>
@@ -687,6 +878,15 @@
         <span>Recipes</span>
       </button>
 
+      <button type="button" data-tab="cooksheet" class="tab-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 12h6M9 16h4" />
+        </svg>
+        <span>Cook Sheet</span>
+      </button>
+
       <button type="button" data-tab="export" class="tab-btn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -696,13 +896,7 @@
         <span>Export</span>
       </button>
 
-      <button type="button" id="btn-scroll-bottom" class="scroll-bottom-btn" aria-label="Scroll to bottom" title="Scroll to bottom">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <polyline points="19 12 12 19 5 12" />
-        </svg>
-      </button>
-    </div>
+      </div>
   </nav>
 
   <!-- =================================================================== -->
@@ -999,6 +1193,10 @@
         setActiveAccountEmail(email);
         renderAccountUi();
         renderRecipeBulkUi();
+        if (typeof renderLookupSection === "function") renderLookupSection();
+        if (typeof renderSavedLibrary === "function") renderSavedLibrary();
+        if (typeof renderPlanner === "function") renderPlanner();
+        if (typeof renderGroceries === "function") renderGroceries();
         if (typeof renderLookupSection === "function") renderLookupSection();
         if (typeof renderSavedRecipes === "function") renderSavedRecipes();
         flushPendingAuthAction();
@@ -3775,11 +3973,13 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
       function computeGroceries() {
         const map = new Map();
 
+        const recipesHidden = typeof areRecipesHidden === "function" ? areRecipesHidden() : false;
+        if (!recipesHidden) {
         for (const d of DAYS) {
           for (const m of MEAL_TYPES) {
             const slot = state.schedule?.[d]?.[m];
             const rec = slot?.dish ? state.recipes[slot.dish] : null;
-            if (!rec) continue;
+            if (!rec || !getIncludedGroceryDays()[d]) continue;
             const portions = Math.min(25, Math.max(1, Number(slot.portions) || state.householdSize));
             const scale = portions / Math.max(1, Number(rec.baseServings) || 4);
             for (const ing of rec.ingredients || []) {
@@ -3811,6 +4011,8 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
               stores.forEach((st) => entry.stores.add(st));
             }
           }
+        }
+
         }
 
         for (const item of state.manualItems || []) {
@@ -4258,6 +4460,29 @@ function getPlannerDishNames(meal, currentDish = "") {
 
         buildPrintSheet(filtered);
 
+        const dayBar = document.getElementById("grocery-day-toggles");
+        if (dayBar) {
+          const daysMap = getIncludedGroceryDays();
+          dayBar.innerHTML = "";
+          const label = document.createElement("span");
+          label.className = "text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1";
+          label.textContent = "Days:";
+          dayBar.appendChild(label);
+          for (const d of DAYS) {
+            const active = Boolean(daysMap[d]);
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "h-7 px-2.5 rounded-full text-[11px] font-bold border transition " + (
+              active
+                ? "bg-[#22b552]/12 border-[#22b552]/40 text-[#167a37]"
+                : "bg-slate-100 border-slate-200 text-slate-400 line-through"
+            );
+            chip.textContent = d.slice(0, 3);
+            chip.title = active ? "Remove " + d + " from Groceries" : "Add " + d + " back to Groceries";
+            chip.addEventListener("click", () => setGroceryDayIncluded(d, !active));
+            dayBar.appendChild(chip);
+          }
+        }
         const container = document.getElementById('grocery-groups-list');
         container.innerHTML = '';
 
@@ -4364,14 +4589,15 @@ function getPlannerDishNames(meal, currentDish = "") {
       }
 
       function switchTab(tabName) {
-        state.activeTab = ["planner", "groceries", "recipes", "export"].includes(tabName) ? tabName : "recipes";
+        state.activeTab = ["planner", "groceries", "recipes", "cooksheet", "export"].includes(tabName) ? tabName : "recipes";
         saveState();
-        ["planner", "groceries", "recipes", "export"].forEach((t) => {
+        ["planner", "groceries", "recipes", "cooksheet", "export"].forEach((t) => {
           document.getElementById(`panel-${t}`)?.classList.toggle("hidden", state.activeTab !== t);
         });
         document.querySelectorAll(".ios-tabbar .tab-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.getAttribute("data-tab") === state.activeTab);
         });
+        if (state.activeTab === "cooksheet") renderSavedWeekRecipes();
         if (state.activeTab === "export") renderExportSummary();
       }
 
@@ -4711,7 +4937,499 @@ function getPlannerDishNames(meal, currentDish = "") {
         switchTab(state.activeTab);
       }
 
+      function getIncludedGroceryDays() {
+        if (!state.includedGroceryDays || typeof state.includedGroceryDays !== "object") {
+          state.includedGroceryDays = {};
+          for (const d of DAYS) state.includedGroceryDays[d] = true;
+        }
+        for (const d of DAYS) {
+          if (typeof state.includedGroceryDays[d] !== "boolean") state.includedGroceryDays[d] = true;
+        }
+        return state.includedGroceryDays;
+      }
+
+      function setGroceryDayIncluded(day, included) {
+        const daysMap = getIncludedGroceryDays();
+        daysMap[day] = Boolean(included);
+        saveState();
+        renderGroceries();
+      }
+
+      function collectDayMealIngredients(day) {
+        const items = [];
+        let dishCount = 0;
+        const daySchedule = state.schedule?.[day] || {};
+        for (const meal of MEAL_TYPES) {
+          const slot = daySchedule[meal];
+          const dishName = slot?.dish;
+          if (!dishName) continue;
+          const rec = findRecipeByName(dishName);
+          if (!rec) continue;
+          dishCount += 1;
+          const portions = Math.min(25, Math.max(1, Number(slot.portions) || state.householdSize));
+          const scale = portions / Math.max(1, Number(rec.baseServings) || 4);
+          for (const ing of rec.ingredients || []) {
+            const name = (ing.name || "").trim();
+            if (!name) continue;
+            items.push({
+              name,
+              qty: (Number(ing.qty) || 0) * scale,
+              unit: (ing.unit || "unit").trim(),
+              aisle: ing.aisle || guessAisle(name),
+              packPrice: Number(ing.packPrice) > 0 ? Number(ing.packPrice) : 3.99,
+              stores: Array.isArray(ing.stores) && ing.stores.length ? ing.stores : ["Trader Joe's", "Safeway", "Target"]
+            });
+          }
+        }
+        return { items, dishCount };
+      }
+
+      function collectWeekMealIngredients() {
+        const daysMap = getIncludedGroceryDays();
+        const items = [];
+        let dishCount = 0;
+        let includedDayCount = 0;
+        for (const d of DAYS) {
+          if (!daysMap[d]) continue;
+          includedDayCount += 1;
+          const dayRes = collectDayMealIngredients(d);
+          dishCount += dayRes.dishCount;
+          items.push(...dayRes.items);
+        }
+        return { items, dishCount, includedDayCount };
+      }
+
+      document.getElementById("btn-add-day-groceries")?.addEventListener("click", () => {
+        const day = state.selectedDay || "Monday";
+        const daysMap = getIncludedGroceryDays();
+        daysMap[day] = true;
+        const { items, dishCount, includedDayCount } = collectWeekMealIngredients();
+        if (!includedDayCount) {
+          showToast("All days are excluded from Groceries. Toggle a day back on first.", "warning");
+          return;
+        }
+        if (!dishCount) {
+          showToast("No meals scheduled on included days yet.", "warning");
+          return;
+        }
+        if (!items.length) {
+          showToast("No ingredients found for the selected week's meals.", "warning");
+          return;
+        }
+        addMissingIngredientsToGroceries(items, "Weekly Plan");
+      });
+
+      function getWeekRecipeSnapshot() {
+        if (!state.savedWeekRecipes || typeof state.savedWeekRecipes !== "object") {
+          state.savedWeekRecipes = { savedAt: null, days: {} };
+        }
+        if (!state.savedWeekRecipes.days || typeof state.savedWeekRecipes.days !== "object") {
+          state.savedWeekRecipes.days = {};
+        }
+        return state.savedWeekRecipes;
+      }
+
+      function saveWeekRecipeSnapshot() {
+        const snapshot = { savedAt: new Date().toISOString(), days: {} };
+        let totalMeals = 0;
+        for (const d of DAYS) {
+          const dayMeals = [];
+          for (const m of MEAL_TYPES) {
+            const slot = state.schedule?.[d]?.[m];
+            const dishName = slot?.dish;
+            if (!dishName) continue;
+            const rec = findRecipeByName(dishName) || state.recipes?.[dishName] || null;
+            const portions = Math.min(25, Math.max(1, Number(slot.portions) || state.householdSize));
+            const baseServings = Math.max(1, Number(rec?.baseServings) || 4);
+            const scale = portions / baseServings;
+            const ingredients = (rec?.ingredients || []).map((ing) => ({
+              name: ing.name,
+              qty: Number(((Number(ing.qty) || 0) * scale).toFixed(2)),
+              unit: ing.unit || "unit"
+            }));
+            const times = estimateMealCookTimes(dishName, rec, ingredients, portions);
+            dayMeals.push({
+              meal: m,
+              dish: dishName,
+              portions,
+              prepMinutes: times.prepMinutes,
+              cookMinutes: times.cookMinutes,
+              totalMinutes: times.totalMinutes,
+              ingredients,
+              instructions: (() => {
+                const rawSteps = Array.isArray(rec?.instructions) ? [...rec.instructions] : [];
+                return estimateRecipeStepTimes(dishName, rawSteps, ingredients, portions, rec).steps;
+              })()
+            });
+            totalMeals += 1;
+          }
+          snapshot.days[d] = dayMeals;
+        }
+        state.savedWeekRecipes = snapshot;
+        saveState();
+        renderSavedWeekRecipes();
+        showToast(
+          totalMeals ? `Saved ${totalMeals} weekly meals to your Cook Sheet.` : "Saved empty weekly Cook Sheet snapshot.",
+          "info"
+        );
+      }
+
+      function clearWeekRecipeSnapshot() {
+        state.savedWeekRecipes = { savedAt: null, days: {} };
+        state.savedWeekFilterDay = "ALL";
+        saveState();
+        renderSavedWeekRecipes();
+        showToast("Cleared saved weekly recipes.", "info");
+      }
+
+      function renderSavedWeekRecipes() {
+        const listEl = document.getElementById("saved-week-recipes-list");
+        const metaEl = document.getElementById("saved-week-recipes-meta");
+        const pillsEl = document.getElementById("saved-week-day-pills");
+        if (!listEl || !metaEl) return;
+
+        const snap = getWeekRecipeSnapshot();
+        const activeFilter = state.savedWeekFilterDay || "ALL";
+
+        if (pillsEl) {
+          pillsEl.innerHTML = "";
+          const options = ["ALL", ...DAYS];
+          for (const opt of options) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isActive = activeFilter === opt;
+            btn.className = "h-7 px-2.5 rounded-full text-[11px] font-bold border transition " + (
+              isActive
+                ? "bg-[#007aff] border-[#007aff] text-white"
+                : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
+            );
+            btn.textContent = opt === "ALL" ? "All Days" : opt.slice(0, 3);
+            btn.addEventListener("click", () => {
+              state.savedWeekFilterDay = opt;
+              saveState();
+              renderSavedWeekRecipes();
+            });
+            pillsEl.appendChild(btn);
+          }
+        }
+
+        if (!snap.savedAt) {
+          metaEl.textContent = "No weekly recipe snapshot saved yet. Click Save Week Recipes in Planner.";
+          listEl.innerHTML = "";
+          return;
+        }
+
+        const stamp = new Date(snap.savedAt).toLocaleString();
+        const daysToShow = activeFilter === "ALL" ? DAYS : [activeFilter];
+        let count = 0;
+        const chunks = [];
+
+        for (const d of daysToShow) {
+          const meals = snap.days?.[d] || [];
+          if (!meals.length) continue;
+          count += meals.length;
+
+          const mealRows = meals.map((item) => {
+            const rec = (typeof findRecipeByName === "function" ? findRecipeByName(item.dish) : null) || state.recipes?.[item.dish] || null;
+            const rawSteps = Array.isArray(item.instructions) && item.instructions.length
+              ? item.instructions
+              : (Array.isArray(rec?.instructions) ? rec.instructions : []);
+            const timing = typeof estimateRecipeStepTimes === "function"
+              ? estimateRecipeStepTimes(item.dish, rawSteps, item.ingredients || [], item.portions, rec)
+              : null;
+            const mins = timing
+              ? timing.totalMinutes
+              : (typeof item.totalMinutes === "number"
+                ? item.totalMinutes
+                : (typeof estimateMealCookTimes === "function"
+                  ? estimateMealCookTimes(item.dish, rec, item.ingredients || [], item.portions).totalMinutes
+                  : 0));
+            const timeLabel = typeof formatDurationMinutes === "function"
+              ? `~${formatDurationMinutes(Math.round(mins))}`
+              : `~${Math.round(mins)} min`;
+
+            const ingSummary = (item.ingredients || [])
+              .slice(0, 6)
+              .map((i) => {
+                const qtyUnit = typeof formatIngredientQtyUnit === "function"
+                  ? formatIngredientQtyUnit(i.qty, i.unit)
+                  : [i.qty, i.unit].filter(Boolean).join(" ");
+                return `${qtyUnit ? qtyUnit + " " : ""}${i.name}`;
+              })
+              .join(", ");
+
+            return `<div class="flex flex-col gap-0.5 py-1.5 border-t border-slate-100 first:border-t-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[12px] font-bold text-slate-800">${escapeHtml(item.meal)}: ${escapeHtml(item.dish)}</span>
+                <span class="flex items-center gap-2 shrink-0 text-[11px] font-semibold text-slate-500">
+                  <span>${escapeHtml(timeLabel)}</span>
+                  <span class="text-slate-300">|</span>
+                  <span>${escapeHtml(item.portions)} servings</span>
+                </span>
+              </div>
+              ${ingSummary ? `<div class="text-[11px] text-slate-500">${escapeHtml(ingSummary)}</div>` : ""}
+            </div>`;
+          }).join("");
+
+          chunks.push(`<div class="rounded-xl border border-slate-200/80 bg-[#f8fafc] p-3">
+            <div class="flex items-center justify-between gap-2 text-[12px] font-extrabold text-slate-900 mb-1">
+              <span>${escapeHtml(d)}</span>
+              <span class="text-[11px] font-semibold text-slate-500">${meals.length} meal${meals.length === 1 ? "" : "s"}</span>
+            </div>
+            ${mealRows}
+          </div>`);
+        }
+
+        metaEl.textContent = `Snapshot from ${stamp} · ${count} scheduled meal${count === 1 ? "" : "s"} shown`;
+        listEl.innerHTML = chunks.length
+          ? chunks.join("")
+          : `<div class="text-[12px] text-slate-500 py-2">No saved recipes for ${escapeHtml(activeFilter)}.</div>`;
+      }
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildCookSheetPrintHtml() {
+        const snap = getWeekRecipeSnapshot();
+        const activeFilter = state.savedWeekFilterDay || "ALL";
+        const daysToPrint = activeFilter === "ALL" ? DAYS : [activeFilter];
+        const hasSnapshot = Boolean(snap.savedAt);
+        const sections = [];
+
+        for (const day of daysToPrint) {
+          let meals = hasSnapshot ? (snap.days?.[day] || []) : [];
+          if (!meals.length && !hasSnapshot) {
+            meals = [];
+            for (const m of MEAL_TYPES) {
+              const slot = state.schedule?.[day]?.[m];
+              if (!slot?.dish) continue;
+              const rec = findRecipeByName(slot.dish) || state.recipes?.[slot.dish] || null;
+              const portions = Math.min(25, Math.max(1, Number(slot.portions) || state.householdSize));
+              const scale = portions / Math.max(1, Number(rec?.baseServings) || 4);
+              meals.push({
+                meal: m,
+                dish: slot.dish,
+                portions,
+                ingredients: (rec?.ingredients || []).map((ing) => ({
+                  name: ing.name,
+                  qty: Number(((Number(ing.qty) || 0) * scale).toFixed(2)),
+                  unit: ing.unit || "unit"
+                })),
+                instructions: Array.isArray(rec?.instructions) ? [...rec.instructions] : []
+              });
+            }
+          }
+
+          const overviewRows = meals.length
+            ? meals.map((item) => `<li><strong>${escapeHtml(item.meal)}:</strong> ${escapeHtml(item.dish)} (${escapeHtml(item.portions)} servings)</li>`).join("")
+            : "<li>No meals scheduled for this day.</li>";
+
+          const recipeCards = meals.map((item) => {
+            const rec = findRecipeByName(item.dish) || state.recipes?.[item.dish] || null;
+            const ingredients = (item.ingredients && item.ingredients.length)
+              ? item.ingredients
+              : (rec?.ingredients || []);
+            const steps = (item.instructions && item.instructions.length)
+              ? item.instructions
+              : (Array.isArray(rec?.instructions) ? rec.instructions : []);
+
+            const ingHtml = ingredients.length
+              ? `<ul>${ingredients.map((ing) => `<li>${escapeHtml(formatIngredientQtyUnit(ing.qty, ing.unit))}${formatIngredientQtyUnit(ing.qty, ing.unit) ? " " : ""}${escapeHtml(ing.name)}</li>`).join("")}</ul>`
+              : "<p>No ingredient list available.</p>";
+
+            const stepsHtml = steps.length
+              ? `<ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
+              : "<p>No step-by-step instructions saved for this dish.</p>";
+
+            const ingItems = ingredients.length
+              ? `<ul>${ingredients.map((ing) => `<li>${escapeHtml(formatIngredientQtyUnit(ing.qty, ing.unit))}${formatIngredientQtyUnit(ing.qty, ing.unit) ? " " : ""}${escapeHtml(ing.name)}</li>`).join("")}</ul>`
+              : "<p style=\"font-size:12px;color:#64748b;margin:0;\">No ingredient list available.</p>";
+
+            const timing = estimateRecipeStepTimes(item.dish, steps, ingredients, item.portions, rec);
+            const stepItems = `<ol>${timing.steps.map((st) => `<li>${escapeHtml(st.text)} <strong>(~${Math.round(st.minutes)} min)</strong></li>`).join("")}</ol>`;
+
+            return `<section class="cooksheet-recipe-card">
+              <h4>${escapeHtml(item.meal)} — ${escapeHtml(item.dish)}</h4>
+              <div class="cooksheet-recipe-meta">${escapeHtml(day)} · Scaled for ${escapeHtml(item.portions)} servings</div> <span class="cooksheet-times-line">· ${(() => { const t = (typeof item.totalMinutes === "number") ? { prepMinutes: item.prepMinutes ?? 0, cookMinutes: item.cookMinutes ?? 0, totalMinutes: item.totalMinutes } : estimateMealCookTimes(item.dish, rec, ingredients, item.portions); return `Prep ${Math.round(t.prepMinutes)}m / Cook ${Math.round(t.cookMinutes)}m (${formatDurationMinutes(t.totalMinutes)})`; })()}</span>
+              <div class="cooksheet-recipe-label">Ingredients</div>
+              ${ingItems}
+              <div class="cooksheet-recipe-label">Instructions</div>
+              ${stepItems}
+              <div class="cooksheet-notes-box">Prep / Doneness Notes: ________________________________________</div>
+            </section>`;
+          }).join("");
+
+          sections.push(`<section class="cooksheet-day-page">
+            <div class="cooksheet-day-header">
+              <h2>${escapeHtml(day)} Menu &amp; Recipes</h2>
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;">TastySchedule Cook Sheet</span>
+            </div>
+            <ul class="cooksheet-day-overview">${overviewRows}</ul>
+            <div class="cooksheet-recipes-grid">${recipeCards}</div>
+            <div class="cooksheet-day-footer">
+              <span>${escapeHtml(day)} Kitchen Sheet</span>
+              <span>Household: ${escapeHtml(state.householdSize)} servings</span>
+            </div>
+          </section>`);
+        }
+
+        return sections.join("");
+      }
+
+      function printCookSheet() {
+        const container = document.getElementById("print-cooksheet-view");
+        if (!container) {
+          window.print();
+          return;
+        }
+        container.innerHTML = buildCookSheetPrintHtml();
+        document.body.classList.add("printing-cooksheet");
+        const cleanup = () => {
+          document.body.classList.remove("printing-cooksheet");
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        window.print();
+        setTimeout(cleanup, 1500);
+      }
+
+      function formatFractionValue(num) {
+        const n = Number(num);
+        if (!Number.isFinite(n) || n <= 0) return "";
+        const whole = Math.floor(n + 1e-6);
+        const rem = n - whole;
+        const fracs = [
+          { val: 1 / 8, label: "1/8" },
+          { val: 1 / 4, label: "1/4" },
+          { val: 1 / 3, label: "1/3" },
+          { val: 3 / 8, label: "3/8" },
+          { val: 1 / 2, label: "1/2" },
+          { val: 5 / 8, label: "5/8" },
+          { val: 2 / 3, label: "2/3" },
+          { val: 3 / 4, label: "3/4" },
+          { val: 7 / 8, label: "7/8" }
+        ];
+        let fracLabel = "";
+        if (rem >= 0.06) {
+          const match = fracs.find((f) => Math.abs(rem - f.val) < 0.045);
+          if (match) {
+            fracLabel = match.label;
+          } else {
+            const denom = 8;
+            const eighths = Math.round(rem * denom);
+            if (eighths >= 8) {
+              return String(whole + 1);
+            }
+            if (eighths > 0) {
+              const g = eighths % 4 === 0 ? 4 : (eighths % 2 === 0 ? 2 : 1);
+              fracLabel = `${eighths / g}/${denom / g}`;
+            }
+          }
+        }
+        if (whole > 0 && fracLabel) return `${whole} ${fracLabel}`;
+        if (whole > 0) return String(whole);
+        return fracLabel || String(Number(n.toFixed(2)));
+      }
+
+      function formatCupMeasure(cups) {
+        const n = Number(cups);
+        if (!Number.isFinite(n) || n <= 0) return "";
+        const presets = [
+          { val: 1 / 16, label: "1 tbsp" },
+          { val: 1 / 8, label: "2 tbsp" },
+          { val: 1 / 4, label: "1/4 cup" },
+          { val: 1 / 3, label: "1/3 cup" },
+          { val: 1 / 2, label: "1/2 cup" },
+          { val: 2 / 3, label: "2/3 cup" },
+          { val: 3 / 4, label: "3/4 cup" },
+          { val: 1, label: "1 cup" }
+        ];
+        if (n < 0.22) {
+          const near = presets.find((p) => Math.abs(n - p.val) < 0.035);
+          if (near) return near.label;
+          const tbsp = Math.max(1, Math.round(n * 16));
+          return tbsp >= 4 ? formatCupMeasure(tbsp / 16) : `${tbsp} tbsp`;
+        }
+        const whole = Math.floor(n + 1e-6);
+        const rem = n - whole;
+        const remPreset = presets.find((p) => p.val >= 0.25 && Math.abs(rem - p.val) < 0.045);
+        if (whole > 0 && remPreset) return `${whole} ${remPreset.label}`;
+        if (whole > 0 && rem < 0.05) return whole === 1 ? "1 cup" : `${whole} cups`;
+        if (whole === 0 && remPreset) return remPreset.label;
+        const frac = formatFractionValue(n);
+        return `${frac} ${Number(n) > 1 ? "cups" : "cup"}`;
+      }
+
+      function formatIngredientQtyUnit(qty, unit) {
+        const cleanUnit = String(unit || "").trim();
+        const numQty = Number(qty);
+        const hasQty = qty !== undefined && qty !== null && qty !== "" && Number.isFinite(numQty) && numQty > 0;
+        if (!hasQty) return cleanUnit;
+        if (/^(cup|cups)$/i.test(cleanUnit)) {
+          return formatCupMeasure(numQty);
+        }
+        if (/^(tbsp|tbsps|tablespoon|tablespoons)$/i.test(cleanUnit)) {
+          if (numQty >= 16) return formatCupMeasure(numQty / 16);
+          return `${formatFractionValue(numQty)} tbsp`;
+        }
+        if (/^(tsp|tsps|teaspoon|teaspoons)$/i.test(cleanUnit)) {
+          if (numQty >= 3 && Math.abs((numQty % 3) - 0) < 0.15) {
+            return `${formatFractionValue(numQty / 3)} tbsp`;
+          }
+          return `${formatFractionValue(numQty)} tsp`;
+        }
+        if (/^(lb|lbs|pound|pounds)$/i.test(cleanUnit)) {
+          const frac = formatFractionValue(numQty);
+          return `${frac} ${numQty === 1 ? "lb" : "lbs"}`;
+        }
+        if (/^(oz|ounce|ounces)$/i.test(cleanUnit)) {
+          return `${formatFractionValue(numQty)} oz`;
+        }
+        const qtyStr = formatFractionValue(numQty);
+        if (!cleanUnit || /^unit$/i.test(cleanUnit)) return qtyStr;
+        if (/^whole$/i.test(cleanUnit)) return `${qtyStr} whole`;
+        return `${qtyStr} ${cleanUnit}`;
+      }
+
+      function estimateMealCookTimes(dishName, rec, ingredients = [], portions = 4) {
+        const explicitPrep = Number(rec?.prepMinutes);
+        const explicitCook = Number(rec?.cookMinutes);
+        if (Number.isFinite(explicitPrep) && explicitPrep >= 0 && Number.isFinite(explicitCook) && explicitCook >= 0) {
+          const prepMinutes = Math.round(explicitPrep);
+          const cookMinutes = Math.round(explicitCook);
+          return { prepMinutes, cookMinutes, totalMinutes: prepMinutes + cookMinutes };
+        }
+        const name = String(dishName || "").toLowerCase();
+        const scaleFactor = Math.max(0.85, Math.min(1.6, 1 + (Math.max(1, Number(portions) || 4) - 4) * 0.04));
+        let prep = 10, cook = 12;
+        if (/salad|wrap|parfait|dipper|sandwich|overnight/.test(name)) { prep = 10; cook = 0; }
+        else if (/oatmeal/.test(name)) { prep = 6; cook = 8; }
+        else if (/eggs|toast|omelet/.test(name)) { prep = 6; cook = 8; }
+        else if (/stir-fry|taco|burrito|fries|quesadilla/.test(name)) { prep = 14; cook = 16; }
+        else if (/salmon|sheet-pan|roast|burger/.test(name)) { prep = 12; cook = 22; }
+        else if (/soup|stew|chili|curry|pasta|rice|adobo/.test(name)) { prep = 12; cook = 28; }
+        const prepMinutes = Math.max(0, Math.round(prep * scaleFactor));
+        const cookMinutes = Math.max(0, Math.round(cook * scaleFactor));
+        return { prepMinutes, cookMinutes, totalMinutes: prepMinutes + cookMinutes };
+      }
+
+      function formatDurationMinutes(mins) {
+        const m = Math.max(0, Math.round(Number(mins) || 0));
+        if (m < 60) return `${m} min`;
+        const h = Math.floor(m / 60);
+        const rem = m % 60;
+        return rem ? `${h}h ${rem}m` : `${h}h`;
+      }
+
       function bindEvents() {
+        document.getElementById("btn-save-week-recipes")?.addEventListener("click", saveWeekRecipeSnapshot);
+        document.getElementById("btn-snapshot-week-recipes")?.addEventListener("click", saveWeekRecipeSnapshot);
+        document.getElementById("btn-clear-week-recipes")?.addEventListener("click", clearWeekRecipeSnapshot);
+        document.getElementById("btn-print-cooksheet")?.addEventListener("click", printCookSheet);
         // Bottom tabs
         document.querySelectorAll(".ios-tabbar .tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -5044,5 +5762,7 @@ function getPlannerDishNames(meal, currentDish = "") {
       });
     })();
   </script>
+
+    <div id="print-cooksheet-view" aria-hidden="true"></div>
 </body>
 </html>
