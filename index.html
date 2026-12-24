@@ -442,7 +442,7 @@
           margin-left: 0;
         }
         .cooksheet-recipe-card ul li::before {
-          content: "±0 ";
+          content: "• ";
           color: #475569;
           margin-right: 4px;
         }
@@ -5249,8 +5249,19 @@ function getPlannerDishNames(meal, currentDish = "") {
               ? `<ul>${ingredients.map((ing) => `<li>${escapeHtml(formatIngredientQtyUnit(ing.qty, ing.unit))}${formatIngredientQtyUnit(ing.qty, ing.unit) ? " " : ""}${escapeHtml(ing.name)}</li>`).join("")}</ul>`
               : "<p style=\"font-size:12px;color:#64748b;margin:0;\">No ingredient list available.</p>";
 
-            const timing = estimateRecipeStepTimes(item.dish, steps, ingredients, item.portions, rec);
-            const stepItems = `<ol>${timing.steps.map((st) => `<li>${escapeHtml(st.text)} <strong>(~${Math.round(st.minutes)} min)</strong></li>`).join("")}</ol>`;
+            const timing = (typeof estimateRecipeStepTimes === "function")
+              ? estimateRecipeStepTimes(item.dish, steps, ingredients, item.portions, rec)
+              : (typeof globalThis.estimateRecipeStepTimes === "function")
+                ? globalThis.estimateRecipeStepTimes(item.dish, steps, ingredients, item.portions, rec)
+                : (() => {
+                    const base = (typeof estimateMealCookTimes === "function")
+                      ? estimateMealCookTimes(item.dish, rec, ingredients, item.portions)
+                      : { prepMinutes: 10, cookMinutes: 15, totalMinutes: 25 };
+                    const list = Array.isArray(steps) && steps.length ? steps : ["Prepare and cook as planned."];
+                    const perStep = Math.max(2, Math.round(base.totalMinutes / list.length));
+                    return { ...base, steps: list.map((t) => ({ text: t, minutes: perStep })) };
+                  })();
+            const stepList = Array.isArray(timing?.steps) ? timing.steps : []; const stepItems = stepList.length ? `<ol>${stepList.map((st) => { const rawStep = typeof st === "string" ? st : (st?.text ?? st?.step ?? st?.instruction ?? st?.label ?? ""); const mins = typeof st === "object" && st !== null ? (st.minutes ?? st.mins ?? 0) : 0; return `<li>${escapeHtml(String(rawStep))} <strong>(~${Math.round(Number(mins) || 0)} min)</strong></li>`; }).join("")}</ol>` : `<ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
 
             return `<section class="cooksheet-recipe-card">
               <h4>${escapeHtml(item.meal)} — ${escapeHtml(item.dish)}</h4>
