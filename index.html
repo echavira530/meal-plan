@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1689,6 +1689,19 @@ function saveState() {
 
         }
 
+        if (window.TastyGroceries && typeof window.TastyGroceries.aggregateGroceries === "function") {
+          const agg = window.TastyGroceries.aggregateGroceries(state);
+          return (agg.items || []).map((item) => {
+            const storesArr = Array.isArray(item.stores) && item.stores.length ? item.stores : ["Trader Joe's", "Safeway", "Target"];
+            const stores = new Set(storesArr);
+            const preferredStore = state.storeFilter !== "ALL" && stores.has(state.storeFilter) ? state.storeFilter : storesArr[0] || "Safeway";
+            const factor = STORE_PRICE_FACTOR[preferredStore] || 1.0;
+            const packPrice = Number(item.packPrice) > 0 ? Number(item.packPrice) : 3.49;
+            const packsNeeded = Math.max(1, Number(item.packsNeeded) || 1);
+            const estTotal = Math.round(packsNeeded * packPrice * factor * 100) / 100;
+            return { ...item, stores, preferredStore, estTotal };
+          }).sort((a, b) => a.name.localeCompare(b.name));
+        }
         for (const item of state.manualItems || []) {
           const name = (item.name || "").trim();
           if (!name) continue;
