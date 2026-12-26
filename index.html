@@ -2170,6 +2170,12 @@ function getPlannerDishNames(meal, currentDish = "") {
             chip.addEventListener("click", () => setGroceryDayIncluded(d, !active));
             dayBar.appendChild(chip);
           }
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+          resetBtn.textContent = "All Days";
+          resetBtn.addEventListener("click", () => setAllGroceryDaysIncluded(true));
+          dayBar.appendChild(resetBtn);
         }
         const container = document.getElementById('grocery-groups-list');
         container.innerHTML = '';
@@ -2633,12 +2639,23 @@ function getPlannerDishNames(meal, currentDish = "") {
         for (const d of DAYS) {
           if (typeof state.includedGroceryDays[d] !== "boolean") state.includedGroceryDays[d] = true;
         }
+        if (!DAYS.some((d) => state.includedGroceryDays[d] === true)) {
+          for (const d of DAYS) state.includedGroceryDays[d] = true;
+        }
         return state.includedGroceryDays;
       }
 
       function setGroceryDayIncluded(day, included) {
         const daysMap = getIncludedGroceryDays();
         daysMap[day] = Boolean(included);
+        saveState();
+        renderGroceries();
+      }
+
+      function setAllGroceryDaysIncluded(included) {
+        const value = Boolean(included);
+        state.includedGroceryDays = {};
+        for (const d of DAYS) state.includedGroceryDays[d] = value;
         saveState();
         renderGroceries();
       }
