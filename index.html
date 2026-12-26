@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1037,12 +1037,14 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./recipes.js"></script>
+  <script src="./state.js"></script>
+  <script src="./groceries.js"></script>
   <script>
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "tastyschedule_rocksolid_v1";
-      const ACCOUNTS_STORAGE_KEY = "tastyschedule_accounts_v1";
+      const STORAGE_KEY = window.TastyState.STORAGE_KEY;
+      const ACCOUNTS_STORAGE_KEY = window.TastyState.ACCOUNTS_STORAGE_KEY;
       const ACTIVE_ACCOUNT_KEY = "tastyschedule_active_account_v1";
       (() => {
         try {
@@ -1526,61 +1528,24 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         }
         return out;
       }
+const stateDeps = { clone, defaultSchedule, INITIAL_RECIPES, DISCOVERY_CATALOG };
 
-      function createDefaultState() {
-        return {
-          activeTab: "recipes",
-          selectedDay: "Monday",
-          householdSize: 4,
-          allergies: [],
-          onlyAllergenSafe: false,
-          recipes: clone(INITIAL_RECIPES),
-          discovery: clone(DISCOVERY_CATALOG),
-          schedule: defaultSchedule(4),
-          manualItems: [],
-          checked: {},
-          savedCategory: "ALL",
-          savedQuery: "",
-          lookupQuery: "Chicken Adobo",
-          groceryGroupMode: "aisle",
-          aisleFilter: "ALL",
-          storeFilter: "ALL"
-        };
-      }
+function createDefaultState() {
+  return window.TastyState.createDefaultState(stateDeps);
+}
 
-      let state = createDefaultState();
-      let activeModalRecipeKey = null;
-      let builderIngredients = [];
+let state = createDefaultState();
+let activeModalRecipeKey = null;
+let builderIngredients = [];
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          const def = createDefaultState();
-          return {
-            ...def,
-            ...parsed,
-            householdSize: Math.min(25, Math.max(1, parseInt(parsed.householdSize, 10) || 4)),
-            recipes: { ...def.recipes, ...(parsed.recipes || {}) },
-            discovery: { ...def.discovery, ...(parsed.discovery || {}) },
-            schedule: parsed.schedule || def.schedule,
-            manualItems: Array.isArray(parsed.manualItems) ? parsed.manualItems : [],
-            checked: parsed.checked && typeof parsed.checked === "object" ? parsed.checked : {},
-            allergies: Array.isArray(parsed.allergies) ? parsed.allergies : []
-          };
-        } catch (_) {
-          return createDefaultState();
-        }
-      }
+function loadState() {
+  return window.TastyState.loadState(stateDeps);
+}
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (_) {
-          // Ignore storage restrictions
-        }
-      }
+function saveState() {
+  window.TastyState.saveState(state);
+}
+      
 
       function showToast(message, type = "info") {
         const container = document.getElementById("toast-container");
@@ -1724,6 +1689,19 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
 
         }
 
+        if (window.TastyGroceries && typeof window.TastyGroceries.aggregateGroceries === "function") {
+          const agg = window.TastyGroceries.aggregateGroceries(state);
+          return (agg.items || []).map((item) => {
+            const storesArr = Array.isArray(item.stores) && item.stores.length ? item.stores : ["Trader Joe's", "Safeway", "Target"];
+            const stores = new Set(storesArr);
+            const preferredStore = state.storeFilter !== "ALL" && stores.has(state.storeFilter) ? state.storeFilter : storesArr[0] || "Safeway";
+            const factor = STORE_PRICE_FACTOR[preferredStore] || 1.0;
+            const packPrice = Number(item.packPrice) > 0 ? Number(item.packPrice) : 3.49;
+            const packsNeeded = Math.max(1, Number(item.packsNeeded) || 1);
+            const estTotal = Math.round(packsNeeded * packPrice * factor * 100) / 100;
+            return { ...item, stores, preferredStore, estTotal };
+          }).sort((a, b) => a.name.localeCompare(b.name));
+        }
         for (const item of state.manualItems || []) {
           const name = (item.name || "").trim();
           if (!name) continue;
