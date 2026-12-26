@@ -3390,16 +3390,42 @@ function getPlannerDishNames(meal, currentDish = "") {
         });
 
         document.getElementById("btn-clear-groceries")?.addEventListener("click", () => {
+          let clearedManual = false;
           if (typeof state === "object" && state) {
             state.manualItems = [];
             for (const k of ["extraGroceries", "manualGroceries", "customGroceries", "addedGroceries"]) {
               if (Array.isArray(state[k])) state[k] = [];
             }
+            clearedManual = true;
+            const hasScheduledMeals = state.schedule && typeof state.schedule === "object" &&
+              Object.values(state.schedule).some((daySlots) =>
+                daySlots && typeof daySlots === "object" &&
+                Object.values(daySlots).some((slot) => slot && slot.dish)
+              );
+            if (hasScheduledMeals && window.confirm("Also clear scheduled meals for the week so the consolidated grocery list becomes empty?")) {
+              for (const dayKey of Object.keys(state.schedule)) {
+                const daySlots = state.schedule[dayKey];
+                if (daySlots && typeof daySlots === "object") {
+                  for (const mealKey of Object.keys(daySlots)) {
+                    if (daySlots[mealKey] && typeof daySlots[mealKey] === "object") {
+                      daySlots[mealKey].dish = null;
+                    }
+                  }
+                }
+              }
+              if (typeof renderPlanner === "function") renderPlanner();
+              if (typeof renderSavedWeekRecipes === "function") renderSavedWeekRecipes();
+              saveState();
+              if (typeof renderHeader === "function") renderHeader();
+              if (typeof renderGroceries === "function") renderGroceries();
+              showToast("Cleared manual groceries and scheduled meals.", "info");
+              return;
+            }
           }
           saveState();
           if (typeof renderHeader === "function") renderHeader();
           if (typeof renderGroceries === "function") renderGroceries();
-          showToast("Cleared manual groceries.", "info");
+          showToast(clearedManual ? "Cleared manual groceries." : "Nothing to clear.", "info");
         });
 
         document.getElementById("grocery-aisle-filter")?.addEventListener("change", (e) => {
