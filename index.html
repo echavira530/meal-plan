@@ -1102,6 +1102,7 @@
         const targetId = focusMode === "signin" ? "acct-email" : "acct-first-name";
         setTimeout(() => document.getElementById(targetId)?.focus(), 250);
       }
+      window.openAccountModal = openAccountModal;
 
       function requireAccountForAction(label, onAuthorized) {
         if (hasActiveAccount()) {
@@ -2745,7 +2746,10 @@ function getPlannerDishNames(meal, currentDish = "") {
               ingredients,
               instructions: (() => {
                 const rawSteps = Array.isArray(rec?.instructions) ? [...rec.instructions] : [];
-                return (typeof estimateRecipeStepTimes === "function" ? estimateRecipeStepTimes : globalThis.estimateRecipeStepTimes)(dishName, rawSteps, ingredients, portions, rec).steps;
+                const stepTimerFn = typeof estimateRecipeStepTimes === "function" ? estimateRecipeStepTimes : globalThis.estimateRecipeStepTimes;
+                return typeof stepTimerFn === "function"
+                  ? stepTimerFn(dishName, rawSteps, ingredients, portions, rec).steps
+                  : rawSteps;
               })()
             });
             totalMeals += 1;
