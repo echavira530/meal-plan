@@ -204,6 +204,18 @@
     return unit;
   }
 
+  function formatDisplayQty(row) {
+    if (row.key === "whole milk" && row.unit === "cups" && row.qty >= 16) {
+      const gallons = Math.floor(row.qty / 16);
+      const remCups = row.qty - gallons * 16;
+      if (remCups < 0.05) {
+        return `${gallons} gal`;
+      }
+      return `${gallons} gal + ${formatUsFraction(remCups)} ${formatUnitLabel("cups", remCups)}`;
+    }
+    return `${formatUsFraction(row.qty)} ${formatUnitLabel(row.unit, row.qty)}`;
+  }
+
   function aggregateGroceries(state) {
     const map = new Map();
     const includedDays = state.includedGroceryDays || {};
@@ -257,7 +269,7 @@
       return Object.assign({}, row, {
         packsNeeded,
         estCost,
-        displayQty: `${formatUsFraction(row.qty)} ${formatUnitLabel(row.unit, row.qty)}`
+        displayQty: formatDisplayQty(row)
       });
     });
 
