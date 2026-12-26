@@ -2631,34 +2631,7 @@ function getPlannerDishNames(meal, currentDish = "") {
         switchTab(state.activeTab);
       }
 
-      function getIncludedGroceryDays() {
-        if (!state.includedGroceryDays || typeof state.includedGroceryDays !== "object") {
-          state.includedGroceryDays = {};
-          for (const d of DAYS) state.includedGroceryDays[d] = true;
-        }
-        for (const d of DAYS) {
-          if (typeof state.includedGroceryDays[d] !== "boolean") state.includedGroceryDays[d] = true;
-        }
-        if (!DAYS.some((d) => state.includedGroceryDays[d] === true)) {
-          for (const d of DAYS) state.includedGroceryDays[d] = true;
-        }
-        return state.includedGroceryDays;
-      }
 
-      function setGroceryDayIncluded(day, included) {
-        const daysMap = getIncludedGroceryDays();
-        daysMap[day] = Boolean(included);
-        saveState();
-        renderGroceries();
-      }
-
-      function setAllGroceryDaysIncluded(included) {
-        const value = Boolean(included);
-        state.includedGroceryDays = {};
-        for (const d of DAYS) state.includedGroceryDays[d] = value;
-        saveState();
-        renderGroceries();
-      }
 
       function collectDayMealIngredients(day) {
         const items = [];
@@ -3520,6 +3493,41 @@ function getPlannerDishNames(meal, currentDish = "") {
       });
     })();
   </script>
+    <script type="module">
+      import {
+        DAYS,
+        MANUAL_GROCERY_KEYS,
+        persistState,
+        getIncludedGroceryDays,
+        setGroceryDayIncluded as setGroceryDayIncludedState,
+        setAllGroceryDaysIncluded as setAllGroceryDaysIncludedState,
+        clearManualGroceries,
+        hasScheduledMeals,
+        clearScheduledMeals,
+      } from "./js/state.js";
+
+      window.TastyStateModule = {
+        DAYS,
+        MANUAL_GROCERY_KEYS,
+        persistState,
+        getIncludedGroceryDays,
+        setGroceryDayIncluded: (day, included) => {
+          setGroceryDayIncludedState(day, included);
+          if (typeof window.renderGroceries === "function") window.renderGroceries();
+        },
+        setAllGroceryDaysIncluded: (included) => {
+          setAllGroceryDaysIncludedState(included);
+          if (typeof window.renderGroceries === "function") window.renderGroceries();
+        },
+        clearManualGroceries,
+        hasScheduledMeals,
+        clearScheduledMeals,
+      };
+
+      window.getIncludedGroceryDays = getIncludedGroceryDays;
+      window.setGroceryDayIncluded = window.TastyStateModule.setGroceryDayIncluded;
+      window.setAllGroceryDaysIncluded = window.TastyStateModule.setAllGroceryDaysIncluded;
+    </script>
 
     <div id="print-cooksheet-view" aria-hidden="true"></div>
 </body>
