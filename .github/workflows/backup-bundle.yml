@@ -1,4 +1,4 @@
-﻿name: Backup Repo Bundle
+name: Backup Repo Bundle
 
 on:
   schedule:
@@ -20,7 +20,7 @@ jobs:
           mkdir -p artifacts
           STAMP="$(date -u +%Y%m%d-%H%M)"
           BUNDLE_PATH="artifacts/meal-plan-${STAMP}.bundle"
-          git bundle create "$BUNDLE_PATH" main
+          git bundle create "$BUNDLE_PATH" HEAD main
           git bundle verify "$BUNDLE_PATH"
           ls -lh artifacts/
 
