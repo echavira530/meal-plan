@@ -8,25 +8,26 @@ on:
 jobs:
   bundle:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
-      - name: Checkout full history
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Create Git bundle
-        shell: pwsh
+      - name: Create and verify bundle
+        shell: bash
         run: |
-          $stamp = Get-Date -Format "yyyyMMdd-HHmm"
-          New-Item -ItemType Directory -Force -Path .\artifacts | Out-Null
-          git bundle create ".\artifacts\meal-plan-$stamp.bundle" --all
-          git bundle verify ".\artifacts\meal-plan-$stamp.bundle"
+          mkdir -p artifacts
+          STAMP="$(date -u +%Y%m%d-%H%M)"
+          BUNDLE_PATH="artifacts/meal-plan-${STAMP}.bundle"
+          git bundle create "$BUNDLE_PATH" main
+          git bundle verify "$BUNDLE_PATH"
+          ls -lh artifacts/
 
       - name: Upload bundle artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: meal-plan-git-bundle
           path: artifacts/*.bundle
+          if-no-files-found: error
           retention-days: 90
