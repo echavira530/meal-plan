@@ -1,0 +1,42 @@
+name: Encoding Guard
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/encoding-guard.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/encoding-guard.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-mojibake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan index.html for mojibake byte sequences
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ ! -f index.html ]; then
+            echo "index.html not found; skipping."
+            exit 0
+          fi
+
+          PATTERN='(\xC3\x82[\x80-\xBF]|\xC3\x83[\x80-\xBF]|\xC3\xA2(\xE2\x82\xAC|\xC5\x93|\xC2[\x80-\xBF])|\xE2\x80\x94\xE2\x80\xA2)'
+
+          if grep -nP "$PATTERN" index.html; then
+            echo "::error file=index.html::Mojibake sequence detected in index.html."
+            exit 1
+          fi
+
+          echo "index.html passed mojibake encoding check."
