@@ -21,44 +21,83 @@ function callSaveState() {
 export function computeGroceries() {
   const state = getState();
   if (!state) return [];
+
   const daysMap = getIncludedGroceryDays();
+  const tasty = globalThis.TastyGroceries;
+  const fast = typeof tasty?.aggregateGroceries === "function"
+    ? tasty.aggregateGroceries(state)
+    : null;
+
   const map = new Map();
 
-  for (const d of DAYS) {
-    if (!daysMap[d]) continue;
-    const plan = state.plan?.[d];
-    if (!plan) continue;
-    for (const slotKey of Object.keys(plan)) {
-      const slot = plan[slotKey];
-      const recName = slot?.dish;
-      if (!recName) continue;
-      const rec = typeof globalThis.findRecipe === "function" ? globalThis.findRecipe(recName) : null;
-      if (!rec?.ingredients) continue;
-      const scale = (state.householdSize || 1) / (rec.servings || 1);
-      for (const ing of rec.ingredients) {
-        const key = `${(ing.name || "").toLowerCase()}|${(ing.unit || "").toLowerCase()}`;
-        const existing = map.get(key);
-        const qty = (ing.qty || 0) * scale;
-        const estTotal = (ing.estCost || 0) * scale;
-        if (existing) {
-          existing.qty += qty;
-          existing.estTotal += estTotal;
-          existing.days.add(d);
-          if (ing.store) existing.stores.add(ing.store);
-        } else {
-          map.set(key, {
-            key,
-            name: ing.name,
-            unit: ing.unit || "",
-            aisle: ing.aisle || "Pantry",
-            qty,
-            estTotal,
-            days: new Set([d]),
-            stores: new Set(ing.store ? [ing.store] : []),
-          });
+  const normalizeStores = (stores) => {
+    if (stores instanceof Set) return Array.from(stores);
+    if (Array.isArray(stores)) return stores;
+    if (typeof stores === "string" && stores.trim()) return [stores.trim()];
+    return [];
+  };
+
+  const upsert = (raw, fallbackKeyPrefix = "item") => {
+    if (!raw || !raw.name) return;
+    const name = String(raw.name).trim();
+    const unit = String(raw.unit ?? "").trim();
+    const aisle = typeof tasty?.normalizeAisle === "function"
+      ? tasty.normalizeAisle(raw.aisle, name.toLowerCase())
+      : (raw.aisle || "Other");
+    const key = String(raw.key || `${fallbackKeyPrefix}:${name.toLowerCase()}|${unit.toLowerCase()}`);
+
+    const incomingStores = normalizeStores(raw.stores);
+    const existing = map.get(key);
+
+    if (!existing) {
+      map.set(key, {
+        ...raw,
+        key,
+        name,
+        unit,
+        aisle,
+        qty: typeof raw.qty === "number" ? raw.qty : Number(raw.qty) || 0,
+        stores: new Set(incomingStores),
+      });
+      return;
+    }
+
+    const incomingQty = typeof raw.qty === "number" ? raw.qty : Number(raw.qty);
+    if (Number.isFinite(incomingQty) && existing.unit === unit) {
+      existing.qty = (Number(existing.qty) || 0) + incomingQty;
+    }
+    for (const s of incomingStores) existing.stores.add(s);
+    if (typeof raw.packPrice === "number" && existing.packPrice == null) {
+      existing.packPrice = raw.packPrice;
+    }
+  };
+
+  if (Array.isArray(fast?.items) && fast.items.length > 0) {
+    for (const item of fast.items) upsert(item, "fast");
+  } else {
+    for (const d of DAYS) {
+      if (!daysMap[d]) continue;
+      const plan = state.plan?.[d];
+      if (!plan) continue;
+      for (const slotKey of Object.keys(plan)) {
+        const slot = plan[slotKey];
+        const recName = slot?.dish;
+        if (!recName) continue;
+        const rec = typeof globalThis.findRecipe === "function" ? globalThis.findRecipe(recName) : null;
+        if (!rec?.ingredients) continue;
+        const scale = (state.householdSize || 1) / (rec.servings || 1);
+        for (const ing of rec.ingredients) {
+          upsert({
+            ...ing,
+            qty: typeof ing.qty === "number" ? ing.qty * scale : ing.qty,
+          }, "plan");
         }
       }
     }
+  }
+
+  if (Array.isArray(state.manualItems)) {
+    for (const item of state.manualItems) upsert(item, "manual");
   }
 
   return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
