@@ -2523,7 +2523,7 @@ function getPlannerDishNames(meal, currentDish = "") {
               totalMinutes: times.totalMinutes,
               ingredients,
               instructions: (() => {
-                const rawSteps = Array.isArray(rec?.instructions) ? [...rec.instructions] : [];
+                const rawSteps = buildCookSheetSteps(dishName, ingredients, portions, rec);
                 const stepTimerFn = typeof estimateRecipeStepTimes === "function" ? estimateRecipeStepTimes : globalThis.estimateRecipeStepTimes;
                 return typeof stepTimerFn === "function"
                   ? stepTimerFn(dishName, rawSteps, ingredients, portions, rec).steps
@@ -2541,6 +2541,39 @@ function getPlannerDishNames(meal, currentDish = "") {
           totalMeals ? `Saved ${totalMeals} weekly meals to your Cook Sheet.` : "Saved empty weekly Cook Sheet snapshot.",
           "info"
         );
+      }
+      function buildCookSheetSteps(dishName, ingredients, portions, rec) {
+        const existing = Array.isArray(rec?.instructions)
+          ? rec.instructions.map((s) => String(s || "").trim()).filter(Boolean)
+          : (typeof rec?.instructions === "string" && rec.instructions.trim()
+              ? rec.instructions.split(/\r?\n|(?<=[.!?])\s+(?=[A-Z])/).map((s) => s.trim()).filter(Boolean)
+              : []);
+        if (existing.length) return existing;
+
+        const ingNames = (Array.isArray(ingredients) ? ingredients : [])
+          .map((i) => String(i?.name || "").trim())
+          .filter(Boolean);
+        const lower = String(dishName || "").toLowerCase();
+        const steps = [];
+
+        if (ingNames.length) {
+          steps.push(`Prep and measure ingredients: ${ingNames.slice(0, 5).join(", ")}${ingNames.length > 5 ? ", and remaining items" : ""}.`);
+        } else {
+          steps.push(`Prep cookware and measure ingredients for ${dishName || "the dish"} (${portions || 1} servings).`);
+        }
+
+        if (/wrap|taco|sandwich|quesadilla|bowl|salad/.test(lower)) {
+          steps.push("Warm tortillas, wraps, or base grains; prep proteins, veggies, and sauces separately.");
+          steps.push(`Assemble ${dishName || "each serving"} evenly, season to taste, and serve immediately.`);
+        } else if (/oat|porridge|rice|pasta|noodle|soup|stew/.test(lower)) {
+          steps.push("Bring liquid to a boil or gentle simmer, add the grain/base, and stir occasionally so nothing sticks.");
+          steps.push("Simmer until tender and liquid is absorbed or broth is flavorful; fold in aromatics and finish.");
+        } else {
+          steps.push("Preheat pan, oven, or air fryer; season the main ingredients and cook until browned and cooked through.");
+          steps.push("Rest briefly if needed, spoon over sides or sauces, and serve warm.");
+        }
+
+        return steps;
       }
 
       function clearWeekRecipeSnapshot() {
@@ -2704,7 +2737,7 @@ function getPlannerDishNames(meal, currentDish = "") {
               : (rec?.ingredients || []);
             const steps = (item.instructions && item.instructions.length)
               ? item.instructions
-              : (Array.isArray(rec?.instructions) ? rec.instructions : []);
+              : buildCookSheetSteps(item.dish, ingredients, item.portions, rec);
 
             const ingHtml = ingredients.length
               ? `<ul>${ingredients.map((ing) => `<li>${escapeHtml(formatIngredientQtyUnit(ing.qty, ing.unit))}${formatIngredientQtyUnit(ing.qty, ing.unit) ? " " : ""}${escapeHtml(ing.name)}</li>`).join("")}</ul>`
@@ -2726,7 +2759,7 @@ function getPlannerDishNames(meal, currentDish = "") {
                     const base = (typeof estimateMealCookTimes === "function")
                       ? estimateMealCookTimes(item.dish, rec, ingredients, item.portions)
                       : { prepMinutes: 10, cookMinutes: 15, totalMinutes: 25 };
-                    const list = Array.isArray(steps) && steps.length ? steps : ["Prepare and cook as planned."];
+                    const list = Array.isArray(steps) && steps.length ? steps : buildCookSheetSteps(item.dish, ingredients, item.portions, rec);
                     const perStep = Math.max(2, Math.round(base.totalMinutes / list.length));
                     return { ...base, steps: list.map((t) => ({ text: t, minutes: perStep })) };
                   })();
