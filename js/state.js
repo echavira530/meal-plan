@@ -29,6 +29,11 @@ function getStateRef() {
 export function persistState() {
   if (typeof globalThis.saveState === "function") {
     globalThis.saveState();
+    return;
+  }
+  const state = getStateRef();
+  if (state && globalThis.TastyState && typeof globalThis.TastyState.saveState === "function") {
+    globalThis.TastyState.saveState(state);
   }
 }
 

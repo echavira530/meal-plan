@@ -1537,6 +1537,8 @@ function createDefaultState() {
 
 let state = createDefaultState();
       window.state = state;
+      if (typeof saveState === "function") window.saveState = saveState;
+      if (typeof renderGroceries === "function") window.renderGroceries = renderGroceries;
 let activeModalRecipeKey = null;
 let builderIngredients = [];
 
@@ -3482,6 +3484,7 @@ function getPlannerDishNames(meal, currentDish = "") {
       document.addEventListener("DOMContentLoaded", () => {
         try {
           state = loadState();
+          window.state = state;
           bindEvents();
           renderAll();
         } catch (err) {
