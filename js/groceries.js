@@ -105,8 +105,12 @@ export function computeGroceries() {
 
 export function renderGroceries() {
   const state = getState();
-  const daysBar = document.getElementById("grocery-days");
-  const container = document.getElementById("grocery-groups");
+  const daysBar =
+    document.getElementById("grocery-day-toggles") ||
+    document.getElementById("grocery-days");
+  const container =
+    document.getElementById("grocery-groups-list") ||
+    document.getElementById("grocery-groups");
   if (!state || !container) return;
 
   const all = computeGroceries().map((item) => ({
