@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TastySchedule" />
   <meta name="theme-color" content="#f2f2f7" />
-  <title>TastySchedule â€” Weekly Meal Planner &amp; Smart Grocery List</title>
+  <title>TastySchedule — Weekly Meal Planner &amp; Smart Grocery List</title>
   <link rel="stylesheet" href="./assets/tailwind.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -443,7 +443,7 @@
           margin-left: 0;
         }
         .cooksheet-recipe-card ul li::before {
-          content: "â€¢ ";
+          content: "• ";
           color: #475569;
           margin-right: 4px;
         }
@@ -1321,7 +1321,7 @@
         panelCard?.classList.remove("hidden");
 
         if (acct.verified) {
-          statusText.textContent = "Email verified â€” full access enabled with no expiration.";
+          statusText.textContent = "Email verified — full access enabled with no expiration.";
           badge.textContent = "Verified";
           badge.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold";
           if (verifyBtn) verifyBtn.classList.add("hidden");
@@ -1742,7 +1742,7 @@ const filtered = all.filter((rec) => {
               ? "bg-[#ff3b30]/15 text-[#ff3b30] border-[#ff3b30]/40"
               : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
           }`;
-          btn.textContent = active ? `âœ• ${a}` : a;
+          btn.textContent = active ? `✕ ${a}` : a;
           btn.addEventListener("click", () => {
             if (active) {
               state.allergies = state.allergies.filter((x) => x !== a);
@@ -2052,7 +2052,7 @@ function getPlannerDishNames(meal, currentDish = "") {
         const totalEst = items.reduce((s, i) => s + i.estTotal, 0);
         sheet.innerHTML = `
           <div style="border-bottom:2px solid #16a34a;padding-bottom:10px;margin-bottom:14px;">
-            <h1 style="font-size:20px;font-weight:800;margin:0;color:#14532d;">TastySchedule â€” Weekly Grocery &amp; Meal Summary</h1>
+            <h1 style="font-size:20px;font-weight:800;margin:0;color:#14532d;">TastySchedule — Weekly Grocery &amp; Meal Summary</h1>
             <p style="font-size:12px;color:#475569;margin:4px 0 0;">${escapeHtml(document.getElementById("header-subtitle")?.textContent || "")} · ${items.length} items · Est. $${totalEst.toFixed(2)}</p>
           </div>
           ${AISLES.map((aisle) => {
@@ -2252,7 +2252,7 @@ function getPlannerDishNames(meal, currentDish = "") {
             <input type="text" placeholder="Ingredient" value="${escapeHtml(ing.name)}" class="col-span-5 h-10 px-2.5 rounded-xl bg-[#f8fafc] border border-slate-200 text-[13px] ing-name" />
             <input type="number" step="any" min="0.01" value="${escapeHtml(ing.qty)}" class="col-span-2 h-10 px-2 rounded-xl bg-[#f8fafc] border border-slate-200 text-[13px] ing-qty" />
             <input type="text" placeholder="unit" value="${escapeHtml(ing.unit)}" class="col-span-3 h-10 px-2 rounded-xl bg-[#f8fafc] border border-slate-200 text-[13px] ing-unit" />
-            <button type="button" class="col-span-2 h-10 rounded-xl bg-[#ff3b30]/10 text-[#ff3b30] text-[12px] font-bold remove-ing-btn">âœ•</button>
+            <button type="button" class="col-span-2 h-10 rounded-xl bg-[#ff3b30]/10 text-[#ff3b30] text-[12px] font-bold remove-ing-btn">✕</button>
           `;
           row.querySelector(".ing-name")?.addEventListener("input", (e) => { builderIngredients[idx].name = e.target.value; });
           row.querySelector(".ing-qty")?.addEventListener("input", (e) => { builderIngredients[idx].qty = parseFloat(e.target.value) || 1; });
@@ -2769,7 +2769,7 @@ function getPlannerDishNames(meal, currentDish = "") {
             const stepList = Array.isArray(timing?.steps) ? timing.steps : []; const stepItems = stepList.length ? `<ol>${stepList.map((st) => { const rawStep = typeof st === "string" ? st : (st?.text ?? st?.step ?? st?.instruction ?? st?.label ?? ""); const mins = typeof st === "object" && st !== null ? (st.minutes ?? st.mins ?? 0) : 0; return `<li>${escapeHtml(String(rawStep))} <strong>(~${Math.round(Number(mins) || 0)} min)</strong></li>`; }).join("")}</ol>` : `<ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
 
             return `<section class="cooksheet-recipe-card">
-              <h4>${escapeHtml(item.meal)} â€” ${escapeHtml(item.dish)}</h4>
+              <h4>${escapeHtml(item.meal)} — ${escapeHtml(item.dish)}</h4>
               <div class="cooksheet-recipe-meta">${escapeHtml(day)} · Scaled for ${escapeHtml(item.portions)} servings</div> <span class="cooksheet-times-line">· ${(() => { const t = (typeof item.totalMinutes === "number") ? { prepMinutes: item.prepMinutes ?? 0, cookMinutes: item.cookMinutes ?? 0, totalMinutes: item.totalMinutes } : estimateMealCookTimes(item.dish, rec, ingredients, item.portions); return `Prep ${Math.round(t.prepMinutes)}m / Cook ${Math.round(t.cookMinutes)}m (${formatDurationMinutes(t.totalMinutes)})`; })()}</span>
               <div class="cooksheet-recipe-label">Ingredients</div>
               ${ingItems}
