@@ -601,7 +601,7 @@
         <div id="recipe-bulk-bar" class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#f8fafc] border border-slate-200/80">
           <div class="flex flex-wrap items-center gap-2 text-[12px]">
             <span id="recipe-scope-label" class="font-bold text-slate-700">Guest Library View</span>
-            <span id="recipe-counts-label" class="text-slate-500">Â· Built-in &amp; Custom recipes</span>
+            <span id="recipe-counts-label" class="text-slate-500">· Built-in &amp; Custom recipes</span>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="btn-toggle-all-recipes" class="h-8 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[12px] font-bold transition">
@@ -678,7 +678,7 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- TAB 2: PLANNER (MONâ€“SUN)                                          -->
+    <!-- TAB 2: PLANNER (MON–SUN)                                          -->
     <!-- ================================================================= -->
     <section id="panel-planner" class="hidden space-y-4">
       <div class="ios-card p-4 sm:p-5 space-y-3">
@@ -723,7 +723,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-[19px] font-extrabold text-slate-900">Smart Groceries</h2>
-            <p id="grocery-cost-summary" class="text-[12px] text-slate-500 mt-0.5">Consolidated across Monâ€“Sun meals with store package sizing &amp; est. pricing.</p>
+            <p id="grocery-cost-summary" class="text-[12px] text-slate-500 mt-0.5">Consolidated across Mon–Sun meals with store package sizing &amp; est. pricing.</p>
           </div>
           <span id="grocery-done-pill" class="px-3 py-1 rounded-full bg-[#22b552]/15 text-[#167a37] text-[12px] font-bold">0 / 0 done</span>
         </div>
@@ -1442,14 +1442,14 @@ document.getElementById("account-register-form")?.addEventListener("submit", (e)
         if (acct) {
           scopeLabel.textContent = `${acct.email} Library`;
           countsLabel.textContent = hiddenAll
-            ? "Â· Built-in recipes hidden for this account"
-            : "Â· Built-in & Custom recipes active";
+            ? "· Built-in recipes hidden for this account"
+            : "· Built-in & Custom recipes active";
           toggleBtn.textContent = hiddenAll ? "Restore All" : "Remove All";
         } else {
           scopeLabel.textContent = "Guest Library View";
           countsLabel.textContent = hiddenAll
-            ? "Â· Built-in recipes hidden"
-            : "Â· Built-in & Custom recipes";
+            ? "· Built-in recipes hidden"
+            : "· Built-in & Custom recipes";
           toggleBtn.textContent = hiddenAll ? "Restore All" : "Remove All";
         }
       }
@@ -1721,7 +1721,7 @@ const filtered = all.filter((rec) => {
         const allergyPart = state.allergies.length ? `Allergy-Free (${state.allergies.join(", ")})` : "No Allergies";
         const peoplePart = `${state.householdSize} ${state.householdSize === 1 ? "Person" : "People"}`;
         const sub = document.getElementById("header-subtitle");
-        if (sub) sub.textContent = `${allergyPart} Â· ${peoplePart} Â· Monâ€“Sun`;
+        if (sub) sub.textContent = `${allergyPart} · ${peoplePart} · Mon–Sun`;
 
         const groc = computeGroceries();
         const badge = document.getElementById("nav-grocery-badge");
@@ -2038,7 +2038,7 @@ function getPlannerDishNames(meal, currentDish = "") {
               const meals = MEAL_TYPES.map((m) => state.schedule[d]?.[m]?.dish).filter(Boolean);
               return `<div class="rounded-xl bg-[#f8fafc] border border-slate-200/70 p-2.5">
                 <div class="font-extrabold text-slate-800 text-[12px]">${escapeHtml(d)}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">${meals.length ? escapeHtml(meals.join(" Â· ")) : "No meals assigned"}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${meals.length ? escapeHtml(meals.join(" · ")) : "No meals assigned"}</div>
               </div>`;
             }).join("")}
           </div>
@@ -2052,7 +2052,7 @@ function getPlannerDishNames(meal, currentDish = "") {
         sheet.innerHTML = `
           <div style="border-bottom:2px solid #16a34a;padding-bottom:10px;margin-bottom:14px;">
             <h1 style="font-size:20px;font-weight:800;margin:0;color:#14532d;">TastySchedule â€” Weekly Grocery &amp; Meal Summary</h1>
-            <p style="font-size:12px;color:#475569;margin:4px 0 0;">${escapeHtml(document.getElementById("header-subtitle")?.textContent || "")} Â· ${items.length} items Â· Est. $${totalEst.toFixed(2)}</p>
+            <p style="font-size:12px;color:#475569;margin:4px 0 0;">${escapeHtml(document.getElementById("header-subtitle")?.textContent || "")} · ${items.length} items · Est. $${totalEst.toFixed(2)}</p>
           </div>
           ${AISLES.map((aisle) => {
             const g = items.filter((i) => i.aisle === aisle);
@@ -2684,7 +2684,7 @@ function getPlannerDishNames(meal, currentDish = "") {
           </div>`);
         }
 
-        metaEl.textContent = `Snapshot from ${stamp} Â· ${count} scheduled meal${count === 1 ? "" : "s"} shown`;
+        metaEl.textContent = `Snapshot from ${stamp} · ${count} scheduled meal${count === 1 ? "" : "s"} shown`;
         listEl.innerHTML = chunks.length
           ? chunks.join("")
           : `<div class="text-[12px] text-slate-500 py-2">No saved recipes for ${escapeHtml(activeFilter)}.</div>`;
@@ -2769,7 +2769,7 @@ function getPlannerDishNames(meal, currentDish = "") {
 
             return `<section class="cooksheet-recipe-card">
               <h4>${escapeHtml(item.meal)} â€” ${escapeHtml(item.dish)}</h4>
-              <div class="cooksheet-recipe-meta">${escapeHtml(day)} Â· Scaled for ${escapeHtml(item.portions)} servings</div> <span class="cooksheet-times-line">Â· ${(() => { const t = (typeof item.totalMinutes === "number") ? { prepMinutes: item.prepMinutes ?? 0, cookMinutes: item.cookMinutes ?? 0, totalMinutes: item.totalMinutes } : estimateMealCookTimes(item.dish, rec, ingredients, item.portions); return `Prep ${Math.round(t.prepMinutes)}m / Cook ${Math.round(t.cookMinutes)}m (${formatDurationMinutes(t.totalMinutes)})`; })()}</span>
+              <div class="cooksheet-recipe-meta">${escapeHtml(day)} · Scaled for ${escapeHtml(item.portions)} servings</div> <span class="cooksheet-times-line">· ${(() => { const t = (typeof item.totalMinutes === "number") ? { prepMinutes: item.prepMinutes ?? 0, cookMinutes: item.cookMinutes ?? 0, totalMinutes: item.totalMinutes } : estimateMealCookTimes(item.dish, rec, ingredients, item.portions); return `Prep ${Math.round(t.prepMinutes)}m / Cook ${Math.round(t.cookMinutes)}m (${formatDurationMinutes(t.totalMinutes)})`; })()}</span>
               <div class="cooksheet-recipe-label">Ingredients</div>
               ${ingItems}
               <div class="cooksheet-recipe-label">Instructions</div>
@@ -3151,7 +3151,7 @@ function getPlannerDishNames(meal, currentDish = "") {
           }
           saveState();
           renderAll();
-          showToast("Auto-filled Mondayâ€“Sunday!", "success");
+          showToast("Auto-filled Monday–Sunday!", "success");
         });
 
         document.getElementById("btn-clear-day")?.addEventListener("click", () => {
