@@ -1538,7 +1538,6 @@ function createDefaultState() {
 let state = createDefaultState();
       window.state = state;
       if (typeof saveState === "function") window.saveState = saveState;
-      if (typeof renderGroceries === "function") window.renderGroceries = renderGroceries;
 let activeModalRecipeKey = null;
 let builderIngredients = [];
 
@@ -1648,102 +1647,6 @@ function saveState() {
         });
       }
 
-      function computeGroceries() {
-        const map = new Map();
-
-        const recipesHidden = typeof areRecipesHidden === "function" ? areRecipesHidden() : false;
-        if (!recipesHidden) {
-        for (const d of DAYS) {
-          for (const m of MEAL_TYPES) {
-            const slot = state.schedule?.[d]?.[m];
-            const rec = slot?.dish ? state.recipes[slot.dish] : null;
-            if (!rec || !getIncludedGroceryDays()[d]) continue;
-            const portions = Math.min(25, Math.max(1, Number(slot.portions) || state.householdSize));
-            const scale = portions / Math.max(1, Number(rec.baseServings) || 4);
-            for (const ing of rec.ingredients || []) {
-              const name = (ing.name || "").trim();
-              if (!name) continue;
-              const unit = (ing.unit || "unit").trim();
-              const key = `${name.toLowerCase()}__${unit.toLowerCase()}`;
-              const qty = (Number(ing.qty) || 0) * scale;
-              const aisle = ing.aisle || guessAisle(name);
-              const stores = Array.isArray(ing.stores) && ing.stores.length ? ing.stores : ["Safeway", "Trader Joe's", "Target"];
-              const packSize = Number(ing.packSize) > 0 ? Number(ing.packSize) : Math.max(1, Number(ing.qty) || 1);
-              const packPrice = Number(ing.packPrice) > 0 ? Number(ing.packPrice) : 3.99;
-
-              if (!map.has(key)) {
-                map.set(key, {
-                  key,
-                  name,
-                  unit,
-                  qty: 0,
-                  aisle,
-                  packSize,
-                  packUnit: ing.packUnit || unit,
-                  packPrice,
-                  stores: new Set(stores)
-                });
-              }
-              const entry = map.get(key);
-              entry.qty += qty;
-              stores.forEach((st) => entry.stores.add(st));
-            }
-          }
-        }
-
-        }
-
-        if (window.TastyGroceries && typeof window.TastyGroceries.aggregateGroceries === "function") {
-          const agg = window.TastyGroceries.aggregateGroceries(state);
-          return (agg.items || []).map((item) => {
-            const storesArr = Array.isArray(item.stores) && item.stores.length ? item.stores : ["Trader Joe's", "Safeway", "Target"];
-            const stores = new Set(storesArr);
-            const preferredStore = state.storeFilter !== "ALL" && stores.has(state.storeFilter) ? state.storeFilter : storesArr[0] || "Safeway";
-            const factor = STORE_PRICE_FACTOR[preferredStore] || 1.0;
-            const packPrice = Number(item.packPrice) > 0 ? Number(item.packPrice) : 3.49;
-            const packsNeeded = Math.max(1, Number(item.packsNeeded) || 1);
-            const estTotal = Math.round(packsNeeded * packPrice * factor * 100) / 100;
-            return { ...item, stores, preferredStore, estTotal };
-          }).sort((a, b) => a.name.localeCompare(b.name));
-        }
-        for (const item of state.manualItems || []) {
-          const name = (item.name || "").trim();
-          if (!name) continue;
-          const unit = (item.unit || "item").trim();
-          const key = `manual__${name.toLowerCase()}__${unit.toLowerCase()}`;
-          const aisle = item.aisle || guessAisle(name);
-          const stores = Array.isArray(item.stores) && item.stores.length ? item.stores : ["Trader Joe's", "Safeway", "Target"];
-          if (!map.has(key)) {
-            map.set(key, {
-              key,
-              name,
-              unit,
-              qty: 0,
-              aisle,
-              packSize: 1,
-              packUnit: unit,
-              packPrice: Number(item.packPrice) > 0 ? Number(item.packPrice) : 3.49,
-              stores: new Set(stores)
-            });
-          }
-          map.get(key).qty += Number(item.qty) || 1;
-        }
-
-        return Array.from(map.values()).map((item) => {
-          const packsNeeded = Math.max(1, Math.ceil(item.qty / Math.max(0.01, item.packSize)));
-          const preferredStore = state.storeFilter !== "ALL" && item.stores.has(state.storeFilter)
-            ? state.storeFilter
-            : Array.from(item.stores)[0] || "Safeway";
-          const factor = STORE_PRICE_FACTOR[preferredStore] || 1.0;
-          const estTotal = Math.round(packsNeeded * item.packPrice * factor * 100) / 100;
-          return {
-            ...item,
-            packsNeeded,
-            preferredStore,
-            estTotal
-          };
-        }).sort((a, b) => a.name.localeCompare(b.name));
-      }
 
       function getTopMatchingRecipes() {
         const query = (state.lookupQuery || "").trim().toLowerCase();
@@ -2119,124 +2022,6 @@ function getPlannerDishNames(meal, currentDish = "") {
         }
       }
 
-      function renderGroceries() {
-        const aisleSel = document.getElementById('grocery-aisle-filter');
-        const prevAisle = AISLES.includes(state.aisleFilter) || state.aisleFilter === 'ALL' ? state.aisleFilter : 'ALL';
-        state.aisleFilter = prevAisle;
-        aisleSel.innerHTML = '<option value="ALL">All Aisles</option>';
-        for (const a of AISLES) {
-          const opt = document.createElement('option');
-          opt.value = a;
-          opt.textContent = a;
-          if (a === prevAisle) opt.selected = true;
-          aisleSel.appendChild(opt);
-        }
-        document.getElementById('grocery-store-filter').value = state.storeFilter;
-
-        const all = computeGroceries().map((item) => ({
-          ...item,
-          aisle: normalizeAisle(item.aisle, item.name)
-        }));
-        const filtered = all.filter((item) => {
-          const okAisle = state.aisleFilter === 'ALL' || item.aisle === state.aisleFilter;
-          const okStore = state.storeFilter === 'ALL' || item.stores.has(state.storeFilter);
-          return okAisle && okStore;
-        });
-
-        const total = filtered.length;
-        const done = filtered.filter((i) => Boolean(state.checked[i.key])).length;
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        document.getElementById('grocery-done-pill').textContent = `${done} / ${total} done`;
-        document.getElementById('grocery-progress-bar').style.width = `${pct}%`;
-
-        buildPrintSheet(filtered);
-
-        const dayBar = document.getElementById("grocery-day-toggles");
-        if (dayBar) {
-          const daysMap = getIncludedGroceryDays();
-          dayBar.innerHTML = "";
-          const label = document.createElement("span");
-          label.className = "text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1";
-          label.textContent = "Days:";
-          dayBar.appendChild(label);
-          for (const d of DAYS) {
-            const active = Boolean(daysMap[d]);
-            const chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "h-7 px-2.5 rounded-full text-[11px] font-bold border transition " + (
-              active
-                ? "bg-[#22b552]/12 border-[#22b552]/40 text-[#167a37]"
-                : "bg-slate-100 border-slate-200 text-slate-400 line-through"
-            );
-            chip.textContent = d.slice(0, 3);
-            chip.title = active ? "Remove " + d + " from Groceries" : "Add " + d + " back to Groceries";
-            chip.addEventListener("click", () => setGroceryDayIncluded(d, !active));
-            dayBar.appendChild(chip);
-          }
-          const resetBtn = document.createElement("button");
-          resetBtn.type = "button";
-          resetBtn.className = "ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
-          resetBtn.textContent = "All Days";
-          resetBtn.addEventListener("click", () => setAllGroceryDaysIncluded(true));
-          dayBar.appendChild(resetBtn);
-        }
-        const container = document.getElementById('grocery-groups-list');
-        container.innerHTML = '';
-
-        if (!filtered.length) {
-          container.innerHTML = `<div class="ios-card p-6 text-center text-[13px] text-slate-500">No grocery items match the selected filter.</div>`;
-          return;
-        }
-
-        const targetAisles = state.aisleFilter === 'ALL' ? AISLES : [state.aisleFilter];
-        for (const aisle of targetAisles) {
-          const items = filtered.filter((i) => i.aisle === aisle);
-          if (!items.length) continue;
-
-          const aisleDoneCount = items.filter((i) => Boolean(state.checked[i.key])).length;
-          const groupCard = document.createElement('div');
-          groupCard.className = 'ios-card overflow-hidden';
-          groupCard.innerHTML = `
-            <div class="px-4 py-3 bg-[#f9f9fb] border-b border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#22b552] shrink-0"></span>
-                <h3 class="text-[12px] font-extrabold uppercase tracking-wider text-slate-700 truncate">${escapeHtml(aisle)}</h3>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-[11px] font-semibold text-slate-400">${aisleDoneCount}/${items.length} checked</span>
-                <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-700">${items.length} ${items.length === 1 ? 'item' : 'items'}</span>
-              </div>
-            </div>
-            <ul class="divide-y divide-slate-100"></ul>
-          `;
-
-          const ul = groupCard.querySelector('ul');
-          for (const item of items) {
-            const checked = Boolean(state.checked[item.key]);
-            const li = document.createElement('li');
-            li.className = 'px-4 py-3 flex items-start gap-3';
-            li.innerHTML = `
-              <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-5 h-5 rounded text-[#22b552] cursor-pointer" />
-              <div class="flex-1 min-w-0">
-                <div class="${checked ? 'line-through opacity-50' : ''}">
-                  <span class="text-[14px] font-extrabold text-[#167a37]">${escapeHtml(formatQty(item.qty))} ${escapeHtml(item.unit)}</span>
-                  <span class="text-[14px] font-bold text-slate-900 ml-1">${escapeHtml(item.name)}</span>
-                </div>
-                <div class="flex flex-wrap gap-1 mt-1.5">
-                  ${Array.from(item.stores).map((s) => `<span class="px-2 py-0.5 rounded-full bg-[#22b552]/12 text-[#167a37] text-[10px] font-bold">${escapeHtml(s)}</span>`).join('')}
-                </div>
-              </div>
-            `;
-            li.querySelector('input').addEventListener('change', (e) => {
-              state.checked[item.key] = e.target.checked;
-              saveState();
-              renderGroceries();
-            });
-            ul.appendChild(li);
-          }
-          container.appendChild(groupCard);
-        }
-      }
 
       function renderExportSummary() {
         const box = document.getElementById("export-week-preview");
@@ -3509,6 +3294,9 @@ function getPlannerDishNames(meal, currentDish = "") {
         hasScheduledMeals,
         clearScheduledMeals,
       } from "./js/state.js";
+      import { computeGroceries, renderGroceries } from "./js/groceries.js";
+      window.computeGroceries = computeGroceries;
+      window.renderGroceries = renderGroceries;
 
       window.TastyStateModule = {
         DAYS,
