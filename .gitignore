@@ -5,3 +5,5 @@ tastyschedule-backup-*.json
 # OS / editor artifacts
 .DS_Store
 Thumbs.db
+node_modules/
+package-lock.json

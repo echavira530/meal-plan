@@ -1,0 +1,24 @@
+{
+  "name": "mealplan-ios",
+  "version": "1.0.0",
+  "description": "",
+  "main": "groceries.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/echavira530/meal-plan.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/echavira530/meal-plan/issues"
+  },
+  "homepage": "https://github.com/echavira530/meal-plan#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
