@@ -1,0 +1,32 @@
+﻿name: Backup Repo Bundle
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create Git bundle
+        shell: pwsh
+        run: |
+          $stamp = Get-Date -Format "yyyyMMdd-HHmm"
+          New-Item -ItemType Directory -Force -Path .\artifacts | Out-Null
+          git bundle create ".\artifacts\meal-plan-$stamp.bundle" --all
+          git bundle verify ".\artifacts\meal-plan-$stamp.bundle"
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: meal-plan-git-bundle
+          path: artifacts/*.bundle
+          retention-days: 90
